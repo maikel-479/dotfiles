@@ -137,6 +137,10 @@
     rustup
     gcc
     gnumake
+    nushell
+    kitty
+    delta
+    aria2
     inputs.zed.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
