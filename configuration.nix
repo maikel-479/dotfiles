@@ -102,6 +102,14 @@
     bash
   ];
 
+  # Required by the host to evaluate this flake. One of Zed's cargo git
+  # dependencies (livekit-rust-sdks) tracks .wav files via Git LFS, and Nix
+  # invokes git's LFS smudge while fetching it during evaluation. Nix's git
+  # fetcher does not read ~/.gitconfig, so this must be an environment
+  # variable -- the .wav files are example assets and are not needed to
+  # compile Zed.
+  environment.variables.GIT_LFS_SKIP_SMUDGE = "1";
+
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."maikel" = {
     isNormalUser = true;

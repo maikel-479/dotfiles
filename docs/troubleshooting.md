@@ -31,11 +31,12 @@ Two different causes, both confusing:
 file without removing its entry from `imports` in `configuration.nix`. Nix
 reports the missing file rather than the bad import.
 
-## `git-lfs filter-process` errors
+## `git-lfs` errors
 
 ```
-error: could not read greeting from subprocess 'git-lfs filter-process'
-error: initialization for subprocess 'git-lfs filter-process' failed
+Downloading examples/play_from_disk/change-sophie.wav (570 KB)
+Error downloading object: ... Smudge error ...
+error: external filter 'git-lfs filter-process' failed
 fatal: examples/play_from_disk/change-sophie.wav: smudge filter lfs failed
 ```
 
@@ -48,19 +49,27 @@ Two requirements:
 1. `git-lfs` must be on `PATH` — it is, via `pkgs.nix`
 2. the LFS smudge must not actually download anything
 
-For (2), this machine has a no-op global smudge:
+For (2), `configuration.nix` sets:
 
-```bash
-git config --global filter.lfs.smudge "git-lfs smudge --skip -- %f"
+```nix
+environment.variables.GIT_LFS_SKIP_SMUDGE = "1";
 ```
 
-That leaves the `.wav` files as pointer text. They are example assets under
-`examples/play_from_disk/` and are not needed to compile Zed.
+The `.wav` files are example assets under `examples/play_from_disk/` and are
+not needed to compile Zed, so skipping the download is safe.
 
-Revert with:
+**Why an environment variable and not `~/.gitconfig`.** Nix's git fetcher runs
+in a sanitised environment and does not read your global git config. Setting
+`git config --global filter.lfs.smudge "git-lfs smudge --skip -- %f"` has no
+effect here — it appears to work only because the fetch is already cached, and
+the failure reappears once the cache is cleared.
+
+If you hit this error, the environment variable has not taken effect yet. It
+reaches `/etc/set-environment` only after a successful switch, so for the very
+first rebuild run:
 
 ```bash
-git config --global --unset filter.lfs.smudge
+GIT_LFS_SKIP_SMUDGE=1 sudo nixos-rebuild switch --flake .#volundr
 ```
 
 ## Builds hang or Zed compiles from source
@@ -89,16 +98,26 @@ block means compiling Zed from source — hundreds of Rust crates, many hours.
 ```
 The following settings require your decision:
 - extra-substituters = https://zed.cachix.org
+Do you want to allow configuration settings to be applied?
+(yes for now/Allow always/no/No to all)
 ```
 
-Answer `y`. To stop being asked, set:
+The accepted options are the **full words** or their numbers — `1`–`4`.
+Typing `y` does not select anything, which is why the prompt reappears on the
+next command.
+
+Choose **`Allow always`** (option `2`). "yes for now" only lasts for that one
+command, so you will be asked again every time.
+
+Two further settings stop this entirely:
 
 ```nix
-nix.settings.accept-flake-config = true;
+nix.settings.accept-flake-config = true;          # allow the prompt answer to persist
+nix.settings.trusted-users = [ "root" "maikel" ]; # permit restricted settings
 ```
 
-This takes effect after the next `switch`, since it has to reach
-`/etc/nix/nix.conf` first.
+Both are already set. They reach `/etc/nix/nix.conf` only after a successful
+`switch`, so until then the prompt continues.
 
 ## Stale flake tree after deleting a file
 

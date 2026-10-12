@@ -17,9 +17,8 @@
     git
     wget
 
-    # Required by the host to evaluate this flake: one of Zed's cargo git
-    # dependencies (livekit-rust-sdks) tracks .wav files via Git LFS, so
-    # `git fetch` fails without this filter on PATH.
+    # Required on PATH for the above flake to evaluate: see the
+    # GIT_LFS_SKIP_SMUDGE note in configuration.nix.
     git-lfs
 
     # Build toolchain
