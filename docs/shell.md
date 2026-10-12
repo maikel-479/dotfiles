@@ -1,18 +1,21 @@
 # Shell
 
-## nushell is your login shell
+## bash is the login shell, nushell is interactive
 
 `configuration.nix` sets:
 
 ```nix
-users.users.maikel.shell = pkgs.nushell;
-
+users.users.maikel.shell = pkgs.bash;
+programs.nushell.enable = true;
 environment.shells = with pkgs; [ nushell bash ];
 ```
 
+Nushell was the login shell briefly and broke Plasma session startup after
+SDDM login, so it was reverted. Non-POSIX login shells also break
+`ssh host command` and tooling that assumes sh.
+
 `environment.shells` is what tools consult when they need to find a shell
-(editor integrations, git hooks, some build scripts). bash is kept there
-deliberately as a fallback.
+(editor integrations, git hooks, some build scripts).
 
 ## Its config is managed by Nix
 

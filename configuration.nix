@@ -94,9 +94,7 @@
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
 
-  # Shells that tools may look for. Keep bash here deliberately: it is the
-  # fallback if nushell ever misbehaves.
-  #   sudo chsh -s /run/current-system/sw/bin/bash maikel
+  # Shells that tools may look for.
   environment.shells = with pkgs; [
     nushell
     bash
@@ -114,10 +112,10 @@
   users.users."maikel" = {
     isNormalUser = true;
     description = "Ademuyiwa Afolabi";
-    # Nushell as the login shell. Its config is managed by Home Manager in
-    # home.nix, so a syntax error is caught at build time rather than
-    # locking you out of a login shell.
-    shell = pkgs.nushell;
+    # Login shell stays bash. Nushell is available interactively via
+    # programs.nushell below. A non-POSIX login shell breaks Plasma session
+    # startup after SDDM login, plus ssh host command and tooling.
+    shell = pkgs.bash;
     extraGroups = [
       "networkmanager"
       "wheel"
@@ -139,6 +137,9 @@
 
   # Install firefox.
   programs.firefox.enable = true;
+
+  # Nushell for interactive use only, not as login shell.
+  programs.nushell.enable = true;
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;

@@ -51,9 +51,9 @@ It's the reason two people running this config get the same system.
 
 ## Your shell
 
-It's nushell, and its config is managed through `home.nix` so a typo gets
-caught before it can stop you logging in. bash is still installed as a
-fallback if you ever need it.
+Login shell is bash. Nushell is installed for interactive use (`programs.nushell`).
+Its config is still managed through `home.nix`, but it is not the login shell:
+nushell as login broke Plasma startup after SDDM login.
 
 ## More detail
 
