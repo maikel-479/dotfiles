@@ -30,6 +30,8 @@
     nushell
     kitty
     delta
+    starship
+    starship-jj
 
     # Downloading
     aria2
