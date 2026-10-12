@@ -1,6 +1,20 @@
 {
   description = "System configuration";
 
+  # Nix only reads nixConfig from the flake you invoke, never from its
+  # inputs. Zed's flake declares its own binary cache, but that declaration
+  # is silently ignored -- so we must repeat it here, otherwise Nix compiles
+  # Zed from source (hundreds of Rust crates) instead of downloading a
+  # prebuilt binary.
+  #
+  # Trusting a substituter means Nix will fetch and execute binaries from
+  # that server. This key is Zed's official published cache; remove both
+  # lines if you would rather build from source.
+  nixConfig = {
+    extra-substituters = [ "https://zed.cachix.org" ];
+    extra-trusted-public-keys = [ "zed.cachix.org-1:/pHQ6dpMsAZk2DiP4WCL0p9YDNKWj2Q5FL20bNmw1cU=" ];
+  };
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable"; # or nixpkgs/nixos-unstable
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";

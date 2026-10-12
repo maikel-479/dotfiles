@@ -69,8 +69,49 @@ are part of the same generation.
 
 ## Notes
 
-- `nix.settings.max-jobs = 1` and `cores = 4` are set in `configuration.nix`
-  because building zed from source is memory-hungry. Raise these once you
-  have confirmed your machine has RAM headroom.
-- `stateVersion` in `configuration.nix` should not be changed after install.
-  See the comment above it.
+### Zed builds from source without a binary cache
+
+Zed's flake declares its own binary cache in its `nixConfig` block, but **Nix
+ignores `nixConfig` in flake inputs** — it only reads it from the flake you
+actually invoke. Without repeating it here, Nix compiles Zed from source
+(hundreds of Rust crates) instead of downloading a prebuilt binary.
+
+If you ever remove the `nixConfig` block, expect multi-hour builds and raise
+`max-jobs` accordingly.
+
+### Git LFS is required to evaluate this flake
+
+One of Zed's cargo git dependencies (`livekit-rust-sdks`) tracks `.wav` files
+via Git LFS. When Nix fetches it during evaluation, `git` invokes the LFS
+smudge filter, so:
+
+1. `git-lfs` must be on `PATH` — it is, via `pkgs.nix`
+2. the LFS smudge must not actually download anything
+
+For (2), this machine has:
+
+```bash
+git config --global filter.lfs.smudge "git-lfs smudge --skip -- %f"
+```
+
+That replaces the LFS smudge with a no-op, so the `.wav` files stay as
+pointer files. They are example assets under `examples/play_from_disk/` and
+are not needed to compile Zed. Revert with:
+
+```bash
+git config --global --unset filter.lfs.smudge
+```
+
+If you ever hit `error: could not read greeting from subprocess
+'git-lfs filter-process'`, that setting has been lost.
+
+### Build settings
+
+`nix.settings.max-jobs = 1` and `cores = 4` are set in `configuration.nix`.
+With Zed coming from its binary cache these are less critical, but raise them
+if you rebuild something large and have RAM headroom.
+
+### State version
+
+`stateVersion` in `configuration.nix` should not be changed after install.
+See the comment above it.
