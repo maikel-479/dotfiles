@@ -97,6 +97,8 @@
       python315FreeThreading
       nil
       nixfmt
+      lilex
+      nerd-fonts.lilex
     #  thunderbird
     ];
   };
@@ -140,8 +142,9 @@
     nushell
     kitty
     delta
-    aria2
+    pkgs.aria2
     inputs.zed.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
