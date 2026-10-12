@@ -112,12 +112,26 @@ command, so you will be asked again every time.
 Two further settings stop this entirely:
 
 ```nix
-nix.settings.accept-flake-config = true;          # allow the prompt answer to persist
-nix.settings.trusted-users = [ "root" "maikel" ]; # permit restricted settings
+nix.settings.accept-flake-config = true;      # stop prompting
+nix.settings.trusted-users = [ "maikel" ];     # permit restricted settings
 ```
 
-Both are already set. They reach `/etc/nix/nix.conf` only after a successful
-`switch`, so until then the prompt continues.
+Both are set in `configuration.nix` and are live — verify with:
+
+```bash
+grep -E "accept-flake-config|trusted-users" /etc/nix/nix.conf
+```
+
+`trusted-users` concatenates with its `[ "root" ]` default, so list only the
+extra users. Writing `[ "root" "maikel" ]` produces `root root maikel`.
+
+Note that `trusted-users` grants the ability to set restricted settings,
+including substituting store paths. Adding a user is close to granting root —
+fine for your own account on a single-user machine, worth thinking twice
+before adding anyone else.
+
+Both settings reach `/etc/nix/nix.conf` only after a successful `switch`. On a
+fresh install you will still see the prompt until then.
 
 ## Stale flake tree after deleting a file
 
