@@ -1,0 +1,24 @@
+# Hyprland session alongside Plasma; pick one in SDDM.
+#
+# `inputs` must be declared here (not just in configuration.nix) because
+# NixOS filters module arguments by each module's own signature. The value
+# comes from `specialArgs` in flake.nix.
+{ pkgs, inputs, ... }:
+{
+  services.displayManager.sddm.enable = true;
+  programs.hyprland = {
+    enable = true;
+    xwayland.enable = true;
+  };
+  environment.systemPackages = with pkgs; [
+    grim
+    hyprcursor
+    hypridle
+    hyprlock
+    hyprsunset
+    qt6.qtdeclarative
+    slurp
+    # From flake inputs (upstream, tracks HEAD; nixpkgs' quickshell lags).
+    inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
+}

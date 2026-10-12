@@ -20,7 +20,11 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "volundr"; # Define your hostname.
-  networking.wireless.enable = true; # Enables wireless support via wpa_supplicant.
+  # Wi-Fi is handled by NetworkManager below, using wpa_supplicant as its
+  # DBus-controlled backend. nixpkgs enables networking.wireless itself
+  # for this; it manages nothing on its own, so there is no conflict.
+  # Only define networking.wireless.networks alongside NetworkManager if
+  # those interfaces are marked unmanaged -- otherwise evaluation fails.
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
@@ -35,8 +39,7 @@
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
   i18n.extraLocales = [
-    "en_NG/UTF-8"
-    "C.UTF-8/UTF-8"
+    "en_NG.UTF-8/UTF-8"
   ];
 
   i18n.extraLocaleSettings = {

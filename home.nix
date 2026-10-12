@@ -38,10 +38,10 @@
     # };
   };
 
-  # Nushell configuration. This is the login shell, so a syntax error here
-  # would normally leave you with no shell at all -- managing it through Nix
-  # means `nix flake check` catches it before activation, and
-  # `nixos-rebuild switch --rollback` can recover.
+  # Nushell configuration for interactive use (login shell is bash).
+  # A syntax error here would still break interactive shells, so
+  # managing it through Nix means `nix flake check` catches it before
+  # activation, and `nixos-rebuild switch --rollback` can recover.
   xdg.configFile."nushell/config.nu".text = ''
     # ~/.config/nushell/config.nu
     #
