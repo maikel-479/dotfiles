@@ -2,20 +2,25 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, pkgs, inputs, ... }:
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      ./pkgs.nix
-    ];
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
+{
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+    ./pkgs.nix
+  ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "volundr"; # Define your hostname.
-  networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+  networking.wireless.enable = true; # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
@@ -29,7 +34,10 @@
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
-  i18n.extraLocales = [ "en_NG/UTF-8" "C.UTF-8/UTF-8" ];
+  i18n.extraLocales = [
+    "en_NG/UTF-8"
+    "C.UTF-8/UTF-8"
+  ];
 
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "en_US.UTF-8";
@@ -65,7 +73,7 @@
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
-    # Bluetooth
+  # Bluetooth
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
 
@@ -91,9 +99,11 @@
   users.users."maikel" = {
     isNormalUser = true;
     description = "Ademuyiwa Afolabi";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
     packages = with pkgs; [
-      kdePackages.kate
       nixd
       python315FreeThreading
       nil
@@ -117,24 +127,34 @@
   # Use Lix instead of CppNix as the Nix implementation.
   nix.package = pkgs.lix;
 
-  nixpkgs.overlays = [ (final: prev: {
-    inherit (prev.lixPackageSets.stable)
-      nixpkgs-review
-      nix-eval-jobs
-      nix-fast-build
-      colmena;
-  }) ];
+  nixpkgs.overlays = [
+    (final: prev: {
+      inherit (prev.lixPackageSets.stable)
+        nixpkgs-review
+        nix-eval-jobs
+        nix-fast-build
+        colmena
+        ;
+    })
+  ];
 
   # Needed later (day 4 of the roadmap) when you move to flakes:
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   # Limit parallel compilation so Zed's Rust build fits in RAM
   nix.settings.max-jobs = 1;
   nix.settings.cores = 4;
 
   # Swap as a safety net for heavy builds
-  swapDevices = [ { device = "/swapfile"; size = 16384; } ];  # 16 GB
-
+  swapDevices = [
+    {
+      device = "/swapfile";
+      size = 16384;
+    }
+  ]; # 16 GB
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
@@ -153,7 +173,6 @@
     dates = "weekly";
     options = "--delete-older-than 14d";
   };
-
 
   # List services that you want to enable:
 

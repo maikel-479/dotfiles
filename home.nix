@@ -1,3 +1,17 @@
+# Home Manager configuration for maikel.
+#
+# This is imported by the NixOS module in flake.nix:
+#   home-manager.users.maikel = import ./home.nix;
+#
+# Scope: dotfiles and session state only.
+#
+# Deliberately NOT used for packages. environment.systemPackages in
+# pkgs.nix covers those, because if this file fails to build or activate,
+# anything in home.packages disappears and you lose your shell.
+#
+# `useGlobalPkgs = true` (set in flake.nix) makes `pkgs` below the same
+# nixpkgs instance the system uses, so there is no version skew between
+# the two profiles.
 { config, pkgs, ... }:
 
 {
@@ -6,67 +20,27 @@
   home.username = "maikel";
   home.homeDirectory = "/home/maikel";
 
-  # This value determines the Home Manager release that your configuration is
-  # compatible with. This helps avoid breakage when a new Home Manager release
-  # introduces backwards incompatible changes.
-  #
-  # You should not change this value, even if you update Home Manager. If you do
-  # want to update the value, then make sure to first check the Home Manager
-  # release notes.
-  home.stateVersion = "26.05"; # Please read the comment before changing.
+  # Do not change this unless you have read the Home Manager release notes:
+  # it records the release this config was written against, so that upstream
+  # can keep option semantics stable across releases.
+  home.stateVersion = "26.05";
 
-  # The home.packages option allows you to install Nix packages into your
-  # environment.
-  home.packages = [
-    # # Adds the 'hello' command to your environment. It prints a friendly
-    # # "Hello, world!" when run.
-    pkgs.hello
+  # No home.packages here on purpose -- see the note at the top of this file.
+  # Fonts are installed system-wide via fonts.packages in configuration.nix,
+  # since terminal emulators and editors run outside the Home Manager profile.
 
-    # # It is sometimes useful to fine-tune packages, for example, by applying
-    # # overrides. You can do that directly here, just don't forget the
-    # # parentheses. Maybe you want to install Nerd Fonts with a limited number of
-    # # fonts?
-    # (pkgs.nerd-fonts.override { fonts = [ "FantasqueSansMono" ]; })
-
-    # # You can also create simple shell scripts directly inside your
-    # # configuration. For example, this adds a command 'my-hello' to your
-    # # environment:
-    # (pkgs.writeShellScriptBin "my-hello" ''
-    #   echo "Hello, ${config.home.username}!"
-    # '')
-  ];
-
-  # Home Manager is pretty good at managing dotfiles. The primary way to manage
-  # plain files is through 'home.file'.
+  # Dotfiles are managed with home.file. Files land in the Nix store and are
+  # symlinked into place, so never edit them in place -- edit the source and
+  # rebuild, or the next activation will clobber your change.
   home.file = {
-    # # Building this configuration will create a copy of 'dotfiles/screenrc' in
-    # # the Nix store. Activating the configuration will then make '~/.screenrc' a
-    # # symlink to the Nix store copy.
-    # ".screenrc".source = dotfiles/screenrc;
-
-    # # You can also set the file content immediately.
-    # ".gradle/gradle.properties".text = ''
-    #   org.gradle.console=verbose
-    #   org.gradle.daemon.idletimeout=3600000
-    # '';
+    # ".config/nvim" = {
+    #   source = ./files/nvim;
+    # };
   };
 
-  # Home Manager can also manage your environment variables through
-  # 'home.sessionVariables'. These will be explicitly sourced when using a
-  # shell provided by Home Manager. If you don't want to manage your shell
-  # through Home Manager then you have to manually source 'hm-session-vars.sh'
-  # located at either
-  #
-  #  ~/.nix-profile/etc/profile.d/hm-session-vars.sh
-  #
-  # or
-  #
-  #  ~/.local/state/nix/profiles/profile/etc/profile.d/hm-session-vars.sh
-  #
-  # or
-  #
-  #  /etc/profiles/per-user/maikel/etc/profile.d/hm-session-vars.sh
-  #
+  # Exported into the session environment. Note that this only reaches
+  # processes started from a login session; for `sudo` or system services,
+  # use environment.variables in configuration.nix instead.
   home.sessionVariables = {
     EDITOR = "zed";
   };
