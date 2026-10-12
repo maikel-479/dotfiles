@@ -19,6 +19,10 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     zed.url = "github:zed-industries/zed";
     zen-browser.url = "github:0xc000022070/zen-browser-flake";
+    quickshell = {
+      url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -26,28 +30,28 @@
   };
 
   outputs =
-    {
-      self,
-      nixpkgs,
-      home-manager,
-      ...
-    }@inputs:
-    {
-      nixosConfigurations.volundr = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./configuration.nix
-          home-manager.nixosModules.home-manager
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              extraSpecialArgs = { inherit inputs; };
-              users.maikel = import ./home.nix;
-            };
-          }
-        ];
-      };
+  {
+    self,
+    nixpkgs,
+    home-manager,
+    ...
+  }@inputs:
+  {
+    nixosConfigurations.volundr = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = { inherit inputs; };
+      modules = [
+        ./configuration.nix
+        home-manager.nixosModules.home-manager
+        {
+          home-manager = {
+            useGlobalPkgs = true;
+            useUserPackages = true;
+            extraSpecialArgs = { inherit inputs; };
+            users.maikel = import ./home.nix;
+          };
+        }
+      ];
     };
+  };
 }
