@@ -5,7 +5,6 @@
 {
   config,
   pkgs,
-  inputs,
   ...
 }:
 {
@@ -13,6 +12,7 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./pkgs.nix
+    ./shell.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
@@ -95,10 +95,22 @@
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
 
+  # Shells that tools may look for. Keep bash here deliberately: it is the
+  # fallback if nushell ever misbehaves.
+  #   sudo chsh -s /run/current-system/sw/bin/bash maikel
+  environment.shells = with pkgs; [
+    nushell
+    bash
+  ];
+
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."maikel" = {
     isNormalUser = true;
     description = "Ademuyiwa Afolabi";
+    # Nushell as the login shell. Its config is managed by Home Manager in
+    # home.nix, so a syntax error is caught at build time rather than
+    # locking you out of a login shell.
+    shell = pkgs.nushell;
     extraGroups = [
       "networkmanager"
       "wheel"
@@ -138,14 +150,17 @@
     })
   ];
 
-  # Needed later (day 4 of the roadmap) when you move to flakes:
+  # Required for flake usage.
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
   ];
+  nix.settings.accept-flake-config = true;
 
-  # Limit parallel compilation so Zed's Rust build fits in RAM
-  nix.settings.max-jobs = 1;
+  # Parallel build limits, sized for 16 cores / 16 GB RAM: up to 4 builds at
+  # once, 4 threads each. Do not set these to "auto" -- that equals the core
+  # count (16) and will OOM this machine on a heavy build.
+  nix.settings.max-jobs = 4;
   nix.settings.cores = 4;
 
   # Swap as a safety net for heavy builds

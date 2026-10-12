@@ -16,8 +16,7 @@
   };
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable"; # or nixpkgs/nixos-unstable
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     zed.url = "github:zed-industries/zed";
     zen-browser.url = "github:0xc000022070/zen-browser-flake";
     home-manager = {
