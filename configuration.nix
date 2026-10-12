@@ -28,17 +28,18 @@
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
+  i18n.supportedLocales = [ "en_NG.UTF-8/UTF-8" "C.UTF-8/UTF-8" ];
 
   i18n.extraLocaleSettings = {
-    LC_ADDRESS = "en_NG";
-    LC_IDENTIFICATION = "en_NG";
-    LC_MEASUREMENT = "en_NG";
-    LC_MONETARY = "en_NG";
-    LC_NAME = "en_NG";
-    LC_NUMERIC = "en_NG";
-    LC_PAPER = "en_NG";
-    LC_TELEPHONE = "en_NG";
-    LC_TIME = "en_NG";
+    LC_ADDRESS = "en_US.UTF-8";
+    LC_IDENTIFICATION = "en_US.UTF-8";
+    LC_MEASUREMENT = "en_US.UTF-8";
+    LC_MONETARY = "en_US.UTF-8";
+    LC_NAME = "en_US.UTF-8";
+    LC_NUMERIC = "en_US.UTF-8";
+    LC_PAPER = "en_US.UTF-8";
+    LC_TELEPHONE = "en_US.UTF-8";
+    LC_TIME = "en_US.UTF-8";
   };
 
   # Enable the X11 windowing system.
@@ -115,6 +116,13 @@
 
   # Needed later (day 4 of the roadmap) when you move to flakes:
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  # Limit parallel compilation so Zed's Rust build fits in RAM
+  nix.settings.max-jobs = 1;
+  nix.settings.cores = 4;
+
+  # Swap as a safety net for heavy builds
+  swapDevices = [ { device = "/swapfile"; size = 16384; } ];  # 16 GB
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
