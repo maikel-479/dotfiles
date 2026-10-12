@@ -12,7 +12,6 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./pkgs.nix
-    ./shell.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
@@ -156,6 +155,15 @@
     "flakes"
   ];
   nix.settings.accept-flake-config = true;
+
+  # Restricted settings (substituters, trusted-public-keys) are ignored
+  # unless the invoking user is trusted. Without maikel here, the Zed
+  # binary cache declared in flake.nix is silently dropped for any non-sudo
+  # `nix build`, and Zed gets compiled from source.
+  nix.settings.trusted-users = [
+    "root"
+    "maikel"
+  ];
 
   # Parallel build limits, sized for 16 cores / 16 GB RAM: up to 4 builds at
   # once, 4 threads each. Do not set these to "auto" -- that equals the core
