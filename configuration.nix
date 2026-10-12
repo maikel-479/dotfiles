@@ -54,6 +54,7 @@
   services.xserver.xkb = {
     layout = "us";
     variant = "";
+    options = "lv3:ralt_switch";
   };
 
   # Make the text console (TTY) follow the xkb layout above.
@@ -103,6 +104,14 @@
 
   # Use Lix instead of CppNix as the Nix implementation.
   nix.package = pkgs.lix;
+
+  nixpkgs.overlays = [ (final: prev: {
+    inherit (prev.lixPackageSets.stable)
+      nixpkgs-review
+      nix-eval-jobs
+      nix-fast-build
+      colmena;
+  }) ];
 
   # Needed later (day 4 of the roadmap) when you move to flakes:
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
