@@ -168,10 +168,9 @@
   # unless the invoking user is trusted. Without maikel here, the Zed
   # binary cache declared in flake.nix is silently dropped for any non-sudo
   # `nix build`, and Zed gets compiled from source.
-  nix.settings.trusted-users = [
-    "root"
-    "maikel"
-  ];
+  # This option concatenates with its default of [ "root" ], so list only
+  # the extra users -- repeating "root" would duplicate it.
+  nix.settings.trusted-users = [ "maikel" ];
 
   # Parallel build limits, sized for 16 cores / 16 GB RAM: up to 4 builds at
   # once, 4 threads each. Do not set these to "auto" -- that equals the core
