@@ -22,6 +22,10 @@ There is no other benefit to splitting them on a single-user machine. Home
 Manager's `home.packages` is the right tool when you want one home config
 portable across several machines, or when you are not on NixOS at all.
 
+Desktop modules under `modules/` follow the same rule: `hyprland.nix`
+installs its tools via `environment.systemPackages`, and Quickshell comes
+from the `quickshell` flake input. `home.packages` stays empty everywhere.
+
 ## Adding a package
 
 Add it to the matching group in `pkgs.nix`.

@@ -67,7 +67,7 @@ Commit `flake.lock` after every update.
 ## Formatting
 
 ```bash
-nixfmt configuration.nix pkgs.nix home.nix flake.nix
+nixfmt configuration.nix pkgs.nix home.nix flake.nix modules/*.nix
 nixfmt --check configuration.nix                # verify without writing
 ```
 
@@ -83,7 +83,8 @@ error: getting status of '.../pkgs.nix': No such file or directory
 ```
 
 If you create a new file that `flake.nix` or a module imports, `git add` it
-before rebuilding.
+before rebuilding. The desktop modules under `modules/` arrived exactly
+this way — imported but untracked produces the same confusing error.
 
 ## Garbage collection
 
