@@ -93,6 +93,10 @@
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
       kdePackages.kate
+      nixd
+      python315FreeThreading
+      nil
+      nixfmt
     #  thunderbird
     ];
   };
@@ -130,6 +134,9 @@
     neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     git
     wget
+    rustup
+    gcc
+    gnumake
     inputs.zed.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
@@ -140,6 +147,8 @@
   #   enable = true;
   #   enableSSHSupport = true;
   # };
+
+  programs.nix-ld.enable = true;
 
   # List services that you want to enable:
 
