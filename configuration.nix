@@ -7,6 +7,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./pkgs.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -14,7 +15,7 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "volundr"; # Define your hostname.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+  networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
@@ -97,11 +98,15 @@
       python315FreeThreading
       nil
       nixfmt
-      lilex
-      nerd-fonts.lilex
-    #  thunderbird
     ];
   };
+
+  fonts.packages = with pkgs; [
+    lilex
+    nerd-fonts.lilex
+    geist-font
+    nerd-fonts.geist-mono
+  ];
 
   # Install firefox.
   programs.firefox.enable = true;
@@ -130,22 +135,6 @@
   # Swap as a safety net for heavy builds
   swapDevices = [ { device = "/swapfile"; size = 16384; } ];  # 16 GB
 
-  # List packages installed in system profile.
-  # You can use https://search.nixos.org/ to find more packages (and options).
-  environment.systemPackages = with pkgs; [
-    neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-    git
-    wget
-    rustup
-    gcc
-    gnumake
-    nushell
-    kitty
-    delta
-    pkgs.aria2
-    inputs.zed.packages.${pkgs.stdenv.hostPlatform.system}.default
-    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-  ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
@@ -156,6 +145,15 @@
   # };
 
   programs.nix-ld.enable = true;
+
+  boot.loader.systemd-boot.configurationLimit = 10;
+
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+
 
   # List services that you want to enable:
 
