@@ -1,6 +1,6 @@
 # Shell
 
-## bash is the login shell, nushell is interactive
+## Bash is the login shell, nushell is interactive
 
 `configuration.nix` sets:
 
@@ -10,16 +10,16 @@ programs.nushell.enable = true;
 environment.shells = with pkgs; [ nushell bash ];
 ```
 
-Nushell was the login shell briefly and broke Plasma session startup after
-SDDM login, so it was reverted. Non-POSIX login shells also break
-`ssh host command` and tooling that assumes sh.
+Nushell was the login shell for a short time. Plasma did not start
+after SDDM login. The login shell is bash again. Non-POSIX login
+shells also break `ssh host command` and tools that expect `sh`.
 
-`environment.shells` is what tools consult when they need to find a shell
+`environment.shells` is the list that tools consult for a shell
 (editor integrations, git hooks, some build scripts).
 
-## Its config is managed by Nix
+## Nix manages the nushell configuration
 
-`~/.config/nushell/config.nu` is defined in `home.nix` via:
+`~/.config/nushell/config.nu` comes from `home.nix`:
 
 ```nix
 xdg.configFile."nushell/config.nu".text = ''
@@ -27,38 +27,36 @@ xdg.configFile."nushell/config.nu".text = ''
 '';
 ```
 
-This is the important part. If you hand-managed that file and it developed a
-syntax error, nushell would refuse to start — and because it is your **login**
-shell, you would have no shell at all.
+With a syntax error in this file, nushell does not start. Under Nix
+management, `nix flake check` finds the error before activation, and
+`nixos-rebuild switch --rollback` restores a version that works.
 
-Managed through Nix, `nix flake check` catches the error before activation, and
-`nixos-rebuild switch --rollback` restores a known-good version.
+Never change `config.nu` directly. It is a link into `/nix/store`.
+The next activation discards direct changes. Change `home.nix`
+instead.
 
-Never edit `config.nu` directly. It is a symlink into `/nix/store`; edits are
-silently discarded on the next activation. Edit `home.nix` instead.
+## Recovery without a working shell
 
-## Lockout recovery
-
-If you ever end up at a TTY with no working shell (`Ctrl+Alt+F2`):
+If no shell works at a TTY (`Ctrl+Alt+F2`):
 
 ```bash
 sudo chsh -s /run/current-system/sw/bin/bash maikel
 ```
 
-Then log out and back in, or reopen your terminal.
+Log out and log in again, or reopen the terminal.
 
 ## Bash aliases do not work in terminals
 
-A previous `shell.nix` set:
+A deleted `shell.nix` file set:
 
 ```nix
 programs.bash.shellAliases = { ll = "ls -l"; ".." = "cd ../"; };
 ```
 
-The option is valid and the aliases merged correctly with NixOS's defaults
-(`l`, `ls`). But they never appeared in a terminal window.
+The option was valid. The aliases merged correctly with the NixOS
+defaults (`l`, `ls`). No terminal window showed them.
 
-The reason is where NixOS puts them — **`/etc/bashrc`**, not
+NixOS writes these aliases to **`/etc/bashrc`**, not to
 `/etc/profile.d`:
 
 ```
@@ -66,25 +64,26 @@ login shell (ssh, Ctrl+Alt+F2)
   → /etc/profile → ". /etc/bashrc"      ✓ aliases load
 
 terminal from Plasma (kitty, konsole)
-  → ~/.bashrc                            ✗ /etc/bashrc never sourced
+  → ~/.bashrc                            ✗ /etc/bashrc never loads
 ```
 
-`/etc/profile` is read only by login shells. A terminal emulator starts a
-non-login interactive shell, which reads `~/.bashrc`. Since `~/.bashrc` does
-not source `/etc/bashrc`, the aliases are never loaded.
+`/etc/profile` is read by login shells only. A terminal emulator
+starts a non-login interactive shell. That shell reads `~/.bashrc`.
+`~/.bashrc` does not read `/etc/bashrc`. The aliases thus never load.
 
-Two consequences:
+This has two consequences:
 
-- NixOS bash aliases only work over `ssh` or on a raw TTY.
-- nushell ignores `/etc/bashrc` entirely, so they could never apply there.
+- NixOS bash aliases work over `ssh` or on a raw TTY only.
+- Nushell ignores `/etc/bashrc` completely. The aliases could never
+  apply there.
 
-That file was deleted. Use nushell aliases in `home.nix` instead.
+That file is deleted. Use nushell aliases in `home.nix` instead.
 
-If you want bash aliases to work in terminals, the `~/.bashrc` needs:
+To use bash aliases in terminals, `~/.bashrc` needs this line:
 
 ```bash
 [ -f /etc/bashrc ] && . /etc/bashrc
 ```
 
-Better to manage that `~/.bashrc` through Home Manager too, so it cannot drift
-from your config.
+It is better to manage `~/.bashrc` through Home Manager too. The file
+then cannot differ from your configuration.

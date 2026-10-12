@@ -1,30 +1,33 @@
 # Overview
 
-What each file in this repo does.
+This document describes each file in this repository.
 
-**`flake.nix`** names the inputs (nixpkgs, Home Manager, Zed, Zen Browser,
-Quickshell), defines the `volundr` system, and lists the modules that make
-it up. A new file must be wired in here or from another module, and
-`git add`-ed — flakes ignore untracked files.
+**`flake.nix`** declares the inputs (nixpkgs, Home Manager, Zed, Zen
+Browser, Quickshell). It defines the `volundr` system. It lists the
+modules that form the system. A new file must enter this list, or enter
+the list of another module. The file must also enter git tracking.
+Flakes ignore files without git tracking.
 
-**`configuration.nix`** is the system itself: bootloader, networking,
-audio, user account, fonts, login shell. It imports
+**`configuration.nix`** is the system configuration: bootloader,
+networking, audio, user account, fonts, login shell. It imports
 `hardware-configuration.nix`, `pkgs.nix`, and the active desktop module
 from `modules/`.
 
-**`pkgs.nix`** holds every system-wide package. It lives in its own file
-because it needs Zed and Zen Browser from the flake inputs, which only
-works if the file declares `inputs` in its own argument list.
+**`pkgs.nix`** contains all system-wide packages. It is a separate file
+because it uses Zed and Zen Browser from the flake inputs. This use is
+possible only if the file declares `inputs` in its own argument list.
 
-**`home.nix`** is Home Manager's half: dotfiles, session variables,
-nushell config. Deliberately *not* where packages live — see
+**`home.nix`** is the Home Manager configuration: dotfiles, session
+variables, nushell configuration. It must not contain packages — see
 [packages.md](packages.md).
 
-**`modules/`** holds one file per desktop environment. `plasma.nix`
-(SDDM + Plasma 6) is imported and active. `hyprland.nix` is ready but not
-imported — add it to `imports` in `configuration.nix` and SDDM offers both
-sessions at login. `gnome.nix` (GDM + GNOME) exists but is not enabled.
+**`modules/`** contains one file for each desktop environment.
+`plasma.nix` (SDDM + Plasma 6) is imported and active. `hyprland.nix`
+is ready but not imported. Add it to `imports` in `configuration.nix`
+to offer both sessions at SDDM login. `gnome.nix` (GDM + GNOME) is
+present but not active.
 
-**`hardware-configuration.nix`** was written by the installer. Don't edit it.
+**`hardware-configuration.nix`** comes from the installer. Do not change it.
 
-**`flake.lock`** pins exact versions of every input. Commit it, never edit it.
+**`flake.lock`** locks the exact version of each input. Commit the file.
+Never edit it directly.

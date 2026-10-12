@@ -1,8 +1,8 @@
 # My Nix System 
 
-This is my NixOS configuration, written as a flake.
+This is my NixOS configuration. It is written as a flake.
 
-> **Note**: I'm just learning nix for the first time, right after distro hopping.
+> **Note**: I am learning Nix for the first time, after distro hopping.
 
 ## Rebuild
 
@@ -11,18 +11,18 @@ cd ~/.config/system
 sudo nixos-rebuild switch --flake .#volundr
 ```
 
-That's the fix-it command. What it does, dry-runs, rollback, and updating:
-[docs/rebuilding.md](docs/rebuilding.md).
+This command builds the configuration and activates it. For dry-runs,
+rollback, and updates, read [docs/rebuilding.md](docs/rebuilding.md).
 
-Login shell is bash, nushell is for interactive use —
-[docs/shell.md](docs/shell.md) explains why.
+Bash is the login shell. Nushell is for interactive use.
+[docs/shell.md](docs/shell.md) gives the reason.
 
 ## More detail
 
 | | |
 |---|---|
 | [docs/overview.md](docs/overview.md) | What each file in this repo does |
-| [docs/rebuilding.md](docs/rebuilding.md) | Rebuild, dry-run, rollback, updating, formatting |
+| [docs/rebuilding.md](docs/rebuilding.md) | Rebuild, dry-run, rollback, update, formatting |
 | [docs/packages.md](docs/packages.md) | Where packages go and why |
-| [docs/shell.md](docs/shell.md) | Nushell setup, lockout recovery, why bash aliases didn't work |
-| [docs/troubleshooting.md](docs/troubleshooting.md) | Errors you might hit, and what actually fixes them |
+| [docs/shell.md](docs/shell.md) | Nushell setup, shell recovery, bash aliases |
+| [docs/troubleshooting.md](docs/troubleshooting.md) | Errors and their fixes |

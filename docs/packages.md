@@ -1,58 +1,62 @@
 # Packages
 
-## Where they go
+## Package locations
 
-| List | Installs to | Available to | Survives a Home Manager failure |
+| List | Installation target | Users | Remains after a Home Manager failure |
 | --- | --- | --- | --- |
 | `environment.systemPackages` (`pkgs.nix`) | `/run/current-system/sw/bin` | you, root, `sudo`, systemd **system** units | yes |
 | `users.users.maikel.packages` (`configuration.nix`) | `/etc/profiles/per-user/maikel/bin` | you only, **not** root | yes |
 | `home.packages` (`home.nix`) | `~/.local/state/nix/profiles/profile/bin` | you only | **no** |
 
-## Why everything is in `pkgs.nix`
+## All packages live in `pkgs.nix`
 
-On this single-user machine, packages live in `environment.systemPackages` and
-`home.nix` has no `home.packages` at all.
+This machine has one user. All packages live in
+`environment.systemPackages`. `home.nix` contains no `home.packages`.
 
-The reason is failure behaviour. If `home.nix` fails to build or activate,
-everything in `home.packages` disappears at once — including your shell and
-terminal. With packages in the system profile, a broken Home Manager change is
-an inconvenience instead of a lockout.
+The reason is failure behavior. If `home.nix` fails to build or fails
+to activate, all entries in `home.packages` disappear at the same time.
+The shell and the terminal disappear with them. Packages in the system
+profile stay available. A defective Home Manager change is then an
+inconvenience, not a loss of access.
 
-There is no other benefit to splitting them on a single-user machine. Home
-Manager's `home.packages` is the right tool when you want one home config
-portable across several machines, or when you are not on NixOS at all.
+There is no other difference on a single-user machine. `home.packages`
+is the correct tool to share one home configuration across machines,
+or to use Home Manager without NixOS.
 
-Desktop modules under `modules/` follow the same rule: `hyprland.nix`
-installs its tools via `environment.systemPackages`, and Quickshell comes
-from the `quickshell` flake input. `home.packages` stays empty everywhere.
+Desktop modules in `modules/` obey the same rule. `hyprland.nix`
+installs its tools through `environment.systemPackages`. Quickshell
+comes from the `quickshell` flake input. `home.packages` stays empty
+in all files.
 
-## Adding a package
+## How to add a package
 
-Add it to the matching group in `pkgs.nix`.
+Add the package to the applicable group in `pkgs.nix`.
 
-The recovery set — `neovim`, `git`, `wget`, `git-lfs` — stays in the system
-profile permanently. That is your way back in if a rebuild goes wrong.
+Never remove the recovery set from the system profile: `neovim`,
+`git`, `wget`, `git-lfs`. These tools restore access after a
+defective rebuild.
 
 ## `useGlobalPkgs` and `useUserPackages`
 
-Set in `flake.nix`, leave them alone:
+These options are set in `flake.nix`. Do not change them:
 
 ```nix
 useGlobalPkgs = true;   # home.nix's `pkgs` is the system's pkgs
 useUserPackages = true;  # Home Manager's profile joins the user profile
 ```
 
-Without `useGlobalPkgs`, Home Manager resolves its own nixpkgs and you can end
-up with two different builds of the same package in two profiles.
+Without `useGlobalPkgs`, Home Manager uses a separate nixpkgs. The
+system can then contain two different builds of one package in two
+profiles.
 
 ## Development tools
 
-`nixd`, `nil`, `nixfmt` and `python315FreeThreading` are in
-`users.users.maikel.packages`. Either location works for these — they are
-yours alone and nothing system-wide calls them.
+`nixd`, `nil`, `nixfmt`, and `python315FreeThreading` live in
+`users.users.maikel.packages`. Either location is correct for these
+tools. They belong to this user only. No system process calls them.
 
-Note that `kate` is deliberately **not** listed there. The Plasma module
-already installs it system-wide, and listing it twice was a duplication.
+`kate` is absent from that list. The Plasma module installs it
+system-wide. A second entry duplicates it.
 
 ## Build parallelism
 
@@ -61,6 +65,6 @@ nix.settings.max-jobs = 4;   # simultaneous builds
 nix.settings.cores = 4;      # threads per build
 ```
 
-Sized for 16 cores / 16 GB RAM. Do not set these to `"auto"` — that equals the
-core count (16), meaning 16 concurrent builds, which will OOM this machine on a
-heavy build.
+These values fit 16 cores and 16 GB of RAM. Do not set them to
+`"auto"`. `"auto"` selects the core count (16). Sixteen concurrent
+builds exhaust the memory of this machine during a large build.

@@ -1,6 +1,6 @@
-# Rebuilding
+# Rebuild
 
-All commands run from the flake directory:
+Run all commands from the flake directory:
 
 ```bash
 cd ~/.config/system
@@ -9,35 +9,39 @@ cd ~/.config/system
 ## The three commands
 
 ```bash
-nix flake check                                # evaluate only — instant, no sudo
-nixos-rebuild dry-build --flake .#volundr      # build everything, activate nothing — no sudo
-sudo nixos-rebuild switch --flake .#volundr    # build and activate — sudo required
+nix flake check                                # evaluation only, fast, no sudo
+nixos-rebuild dry-build --flake .#volundr      # full build, no activation, no sudo
+sudo nixos-rebuild switch --flake .#volundr    # build and activation, sudo is mandatory
 ```
 
-Use them in that order. `nix flake check` catches the large majority of
-mistakes (typos, undefined variables, bad option names) in seconds.
-`dry-build` catches compile failures without touching your live system, so
-you are never gambling on activation.
+Use the commands in this order.
 
-`sudo` is only needed for `switch` and `rollback`, which write to `/boot`,
-`/etc` and the system profile. Everything else runs through the Nix daemon as
-your own user.
+1. Run `nix flake check`. It finds most defects (incorrect words,
+   undefined variables, incorrect option names) in seconds.
+2. Run `nixos-rebuild dry-build --flake .#volundr`. It finds build
+   failures. It does not touch the live system.
+3. Run `sudo nixos-rebuild switch --flake .#volundr`. It activates
+   the new configuration.
+
+`sudo` is necessary only for `switch` and `rollback`. These commands
+write to `/boot`, `/etc`, and the system profile. All other commands
+run through the Nix daemon as your own user.
 
 ## `--flake .#volundr` is mandatory
 
-`.` means "the flake in this directory". `#volundr` selects the output named
-`volundr` from `nixosConfigurations`.
+`.` selects the flake in this directory. `#volundr` selects the
+`volundr` output from `nixosConfigurations`.
 
-Without `--flake`, `nixos-rebuild` falls back to a legacy code path that looks
-for a config at the `nixos-config` entry in `NIX_PATH`. That entry does not
-exist here, so you get:
+Without `--flake`, `nixos-rebuild` uses the legacy path. It searches
+for a configuration at the `nixos-config` entry in `NIX_PATH`. That
+entry is absent here. The result is this error:
 
 ```
 error: file 'nixos-config' was not found in the Nix search path
 ```
 
-This is the most common flake mistake. There is no way to avoid it — the bare
-command never looks at your flake.
+This is the most common flake defect. The bare command never reads
+your flake.
 
 ## Rollback
 
@@ -45,46 +49,47 @@ command never looks at your flake.
 sudo nixos-rebuild switch --rollback
 ```
 
-Because Home Manager is part of the same system generation, this reverts your
-dotfiles and nushell config along with the system. This is the main advantage
-of the NixOS module over a standalone Home Manager install.
+Home Manager is part of the same system generation. The rollback
+thus reverts dotfiles and the nushell configuration with the system.
+This common generation is the main advantage of the NixOS module
+over a standalone Home Manager installation.
 
-## Updating inputs
+## How to update inputs
 
 ```bash
-nix flake update              # bump every input
-nix flake update nixpkgs      # bump one input
+nix flake update              # update all inputs
+nix flake update nixpkgs      # update one input
 sudo nixos-rebuild switch --flake .#volundr
 ```
 
-`nixpkgs` follows `nixos-unstable`, which tracks master. `flake.lock` pins
-exact revisions, so ordinary rebuilds are reproducible — but `nix flake update`
-pulls in whatever master has that day and will occasionally break something.
-Roll back if it does.
+`nixpkgs` follows `nixos-unstable`, which tracks the master branch.
+`flake.lock` locks exact revisions. Ordinary rebuilds are thus
+reproducible. `nix flake update` fetches the current master state.
+That state sometimes breaks the build. Roll back in that case.
 
-Commit `flake.lock` after every update.
+Commit `flake.lock` after each update.
 
 ## Formatting
 
 ```bash
 nixfmt configuration.nix pkgs.nix home.nix flake.nix modules/*.nix
-nixfmt --check configuration.nix                # verify without writing
+nixfmt --check configuration.nix                # verification without changes
 ```
 
-Run `nixfmt` before every commit.
+Run `nixfmt` before each commit.
 
-## Flakes only read git-tracked files
+## Flakes read git-tracked files only
 
-A file that is not tracked by git is invisible to `nix flake`. This produces a
-confusing error:
+A file without git tracking is invisible to `nix flake`. The result
+is this error:
 
 ```
 error: getting status of '.../pkgs.nix': No such file or directory
 ```
 
-If you create a new file that `flake.nix` or a module imports, `git add` it
-before rebuilding. The desktop modules under `modules/` arrived exactly
-this way — imported but untracked produces the same confusing error.
+If a module imports a new file, run `git add` on that file before
+a rebuild. The desktop modules in `modules/` arrived exactly this
+way. An imported but untracked file produces the same error.
 
 ## Garbage collection
 
@@ -92,11 +97,11 @@ this way — imported but untracked produces the same confusing error.
 nix-collect-garbage
 ```
 
-Runs automatically weekly, deleting store paths unused for 14 days
-(`nix.gc` in `configuration.nix`). Old system generations stay valid for
-`--rollback`.
+Collection is automatic each week. It deletes store paths that are
+unused for 14 days (`nix.gc` in `configuration.nix`). Old system
+generations stay valid for `--rollback`.
 
-## Looking things up
+## How to find options
 
 ```bash
 nixos-option home-manager.users.maikel    # search NixOS options
