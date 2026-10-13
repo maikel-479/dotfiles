@@ -54,11 +54,6 @@
     // yanked text can be pasted into other apps. Without it, yank only fills
     // Zed's internal clipboard.
     "use_system_clipboard": "on_yank",
-    "cursor_shape": {
-      "insert": "bar",
-      "visual": "block",
-      "normal": "hollow"
-    },
     // Only meaningful together with "relative_line_numbers": "enabled" below:
     // it flips the gutter to relative while in insert mode and back to
     // absolute on return to normal mode.
@@ -79,6 +74,10 @@
     "provider": "copilot"
   },
   "show_edit_predictions": false,
+  "cursor_blink": true,
+  "cursor_animation": {
+    "enabled": true,
+  },
 
   // --- Panels ----------------------------------------------------------------
   "project_panel": {
