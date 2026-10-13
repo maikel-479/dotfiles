@@ -55,9 +55,15 @@ profiles.
 
 ## Development tools
 
-`nixd`, `nil`, `nixfmt`, and `python315FreeThreading` live in
-`users.users.maikel.packages`. Either location is correct for these
-tools. They belong to this user only. No system process calls them.
+`github-copilot-cli`, `nixd`, `nil`, `nixfmt`, and
+`python315FreeThreading` live in `users.users.maikel.packages`.
+Either location is correct for these tools. They belong to this
+user only. No system process calls them.
+
+`github-copilot-cli` is the exception that is not a language
+server. The Zed settings file sets the edit prediction provider to
+`copilot`. Zed runs this binary, so the binary must be on the
+system.
 
 `kate` is absent from that list. The Plasma module installs it
 system-wide. A second entry duplicates it.

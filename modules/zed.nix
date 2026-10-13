@@ -7,6 +7,7 @@
   # Nix language servers and formatters. Zed calls these for
   # Nix files, so they live here with the editor, not in pkgs.nix.
   users.users.maikel.packages = with pkgs; [
+    github-copilot-cli
     nixd
     nil
     nixfmt
