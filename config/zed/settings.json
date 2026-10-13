@@ -6,48 +6,118 @@
 // To see all of Zed's default settings without changing your
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
+//
+// Managed by Nix: this file is symlinked into ~/.config/zed from
+// /nix/store, so edit it here and re-activate Home Manager.
+// (modules/zed.nix points at ../config/zed, not ../files/zed.)
+//
+// Note: these comments are hand-written and do not survive a save from
+// Zed's own settings editor, which rewrites this file from its in-memory
+// model and drops every comment. Re-activation restores this copy. The
+// keymap next door is immune to that — Zed never rewrites keymap.json.
 {
+  // --- Fonts & metrics -------------------------------------------------------
+  // Two faces on purpose: `ui_font_family` is proportional and covers
+  // chrome (tabs, the project panel, menus), while `buffer_font_family` is
+  // the Nerd Font build so editor glyphs and file icons resolve.
   "ui_font_family": "Lilex",
+  "ui_font_size": 16,
+  "buffer_font_family": "Lilex Nerd Font Mono",
+  "buffer_font_size": 15,
+
+  // --- Appearance ------------------------------------------------------------
+  // "system" tracks the OS light/dark setting; the two variants below are
+  // provided by the `hadal-theme` extension, so they only resolve while
+  // that extension is installed.
+  "theme": {
+    "mode": "system",
+    "light": "Hadal Shallows",
+    "dark": "Hadal Midnight"
+  },
+  // Inactive as written: hadal-theme declares `icon_themes = []`, so these
+  // names match no icon theme and Zed falls back to its default. Harmless,
+  // but it reads as configured when it isn't — worth either pointing this
+  // at a real icon theme (the `flow-icons-private` extension is installed)
+  // or deleting the block.
+  "icon_theme": {
+    "mode": "system",
+    "light": "Hadal Shallows",
+    "dark": "Hadal Midnight"
+  },
+
+  // --- Editor behaviour ------------------------------------------------------
+  // Every context in keymap.json is built around VimControl, so this has to
+  // stay on for those bindings to resolve at all.
+  "vim_mode": true,
+  "vim": {
+    // "on_yank" makes a vim yank also write to the system clipboard, so
+    // yanked text can be pasted into other apps. Without it, yank only fills
+    // Zed's internal clipboard.
+    "use_system_clipboard": "on_yank",
+    "cursor_shape": {
+      "insert": "bar",
+      "visual": "block",
+      "normal": "hollow"
+    },
+    // Only meaningful together with "relative_line_numbers": "enabled" below:
+    // it flips the gutter to relative while in insert mode and back to
+    // absolute on return to normal mode.
+    "toggle_relative_line_numbers": true,
+    "use_smartcase_find": true
+  },
+  "show_completions_on_input": true,
+  "relative_line_numbers": "enabled",
+  // Save when the buffer loses focus. There is no timer-based autosave
+  // ("after_delay") — nothing is written on a delay while you keep typing.
+  "autosave": "on_focus_change",
+
+  // --- Edit predictions ------------------------------------------------------
+  // Needs the github-copilot-cli binary, which modules/zed.nix installs.
+  // Predictions are configured but hidden by default; `u p` in keymap.json
+  // toggles them (workspace::ToggleEditPrediction).
+  "edit_predictions": {
+    "provider": "copilot"
+  },
+  "show_edit_predictions": false,
+
+  // --- Panels ----------------------------------------------------------------
   "project_panel": {
     "bold_folder_labels": false,
     "entry_spacing": "comfortable",
     "file_icons": true
   },
   "terminal": {
+    // Drops the breadcrumb row so the terminal is just the shell.
     "toolbar": {
       "breadcrumbs": false
     },
-    "cursor_shape": "bar"
+    "cursor_shape": "bar",
+    "blinking": "on"
   },
-  "proxy": "",
-  "buffer_font_family": "Lilex Nerd Font Mono",
-  "edit_predictions": {
-    "provider": "copilot"
-  },
-  "show_edit_predictions": false,
+
+  // --- Agent servers ---------------------------------------------------------
+  // The agent panel talks to Opencode over ACP. "custom" means Zed launches
+  // the command itself rather than loading an extension — if Zed is restarted
+  // or the binary moves, this is the entry to re-check.
   "agent_servers": {
     "Opencode": {
       "command": "/home/maikel/.opencode/bin/opencode2",
       "args": ["acp"],
-      "type": "custom",
+      "type": "custom"
     }
   },
-  "theme": {
-    "mode": "system",
-    "light": "Hadal Shallows",
-    "dark": "Hadal Midnight",
-  },
-  "icon_theme": {
-    "mode": "system",
-    "light": "Hadal Shallows",
-    "dark": "Hadal Midnight"
-  },
+
+  // --- Network & sessions ----------------------------------------------------
+  // Empty string, i.e. "no proxy" in intent — but "" isn't a parseable URI,
+  // so Zed may log a warning while loading it. Safer to delete the key and
+  // let the default apply unless a proxy is actually needed.
+  "proxy": "",
+  // Skips the per-worktree trust prompt, including in worktrees Zed didn't
+  // create. Convenient under Nix, where every activation hands you a fresh
+  // worktree path; it does mean newly cloned repositories are trusted too.
   "session": {
     "trust_all_worktrees": true
   },
-  "vim_mode": true,
-  "ui_font_size": 16,
-  "buffer_font_size": 15,
-  "cli_default_open_behavior": "existing_window",
-  "autosave":"on_focus_change",
+  // `zed .` reuses a running window instead of spawning a second one.
+  "cli_default_open_behavior": "existing_window"
 }
