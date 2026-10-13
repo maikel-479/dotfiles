@@ -65,6 +65,14 @@
   // Save when the buffer loses focus. There is no timer-based autosave
   // ("after_delay") — nothing is written on a delay while you keep typing.
   "autosave": "on_focus_change",
+  "tabs": {
+    "close_position": "right",
+    "file_icons": false,
+    "git_status": false,
+    "activate_on_close": "history",
+    "show_close_button": "hover",
+    "show_diagnostics": "off"
+  },
 
   // --- Edit predictions ------------------------------------------------------
   // Needs the github-copilot-cli binary, which modules/zed.nix installs.

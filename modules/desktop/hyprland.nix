@@ -22,6 +22,7 @@
     qt6.qtdeclarative
     slurp
     matugen
+    hyprlauncher
     # From flake inputs (upstream, tracks HEAD; nixpkgs' quickshell lags).
     inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
