@@ -49,8 +49,8 @@
     # Downloading
     aria2
 
-    # From flake inputs
+    # From flake inputs (Zen Browser comes from its Home Manager
+    # module instead -- see modules/zen-browser.nix)
     inputs.zed.packages.${pkgs.stdenv.hostPlatform.system}.default
-    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }

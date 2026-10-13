@@ -32,6 +32,10 @@ present but not active.
 servers and formatters that Zed calls, and the managed Zed
 configuration files from `config/zed/`.
 
+**`modules/zen-browser.nix`** drives Zen through the zen-browser
+flake's Home Manager module. It adopts the existing daily profile
+and turns on the Sine engine. Mod IDs come from the Sine store.
+
 **`modules/command/`** holds one file for each shell. `nushell.nix`
 manages `config/nushell/` (`config.nu`, `env.nu`). `bash.nix`
 manages `config/global/bashrc.sh` as `~/.bashrc`.

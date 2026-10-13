@@ -28,6 +28,10 @@ installs its tools through `environment.systemPackages`. Quickshell
 comes from the `quickshell` flake input. `home.packages` stays empty
 in all files.
 
+Zen Browser is the exception. It comes from its flake's Home Manager
+module (see `modules/zen-browser.nix`), which installs it into the
+user profile with the Sine engine.
+
 ## How to add a package
 
 Add the package to the applicable group in `pkgs.nix`.

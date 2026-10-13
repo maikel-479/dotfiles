@@ -14,6 +14,7 @@
     ./pkgs.nix
     ./modules/desktop/plasma.nix
     ./modules/zed.nix
+    ./modules/zen-browser.nix
     ./modules/command/nushell.nix
     ./modules/command/bash.nix
   ];
