@@ -10,6 +10,15 @@ let
   # the link would point at the store instead of the checkout. Update
   # this if the repository moves.
   repository = "/home/maikel/.config/system";
+
+  # Home Manager ships config.lib.file.mkOutOfStoreSymlink for this,
+  # but it is reachable only from inside a Home Manager module. This
+  # is a NixOS module, so the one-liner is inlined here: a store path
+  # whose content is a symlink to a file outside the store, which
+  # activation then links into place instead of copying.
+  linkOutOfStore =
+    name: path:
+    pkgs.runCommandLocal name { } "ln -s ${pkgs.lib.escapeShellArg "${repository}/${path}"} $out";
 in
 {
   # Nix language servers and formatters. Zed calls these for
@@ -23,25 +32,18 @@ in
   ];
 
   home-manager.users.maikel.xdg.configFile = {
-    # Managed copy. The file is a link into /nix/store and is
-    # read-only. Edit config/zed/settings.json in this repository
-    # and run home-manager switch to apply it.
+    # Live link to the repository. Zed can write this file, so the
+    # theme toggle and the settings editor work; their changes land
+    # here as ordinary edits. Review with git diff and commit.
     #
-    # The read-only link is deliberate. Zed rewrites this file
-    # from its own settings editor, which drops every comment.
-    # Keeping the copy in the store stops that rewrite and
-    # restores the file on every activation.
-    "zed/settings.json".source = ../config/zed/settings.json;
+    # Cost, accepted deliberately: the first save from Zed's editor
+    # rewrites this file and drops every comment in it. The rationale
+    # that must survive lives in this module, not in settings.json.
+    "zed/settings.json".source = linkOutOfStore "zed-settings-symlink" "config/zed/settings.json";
 
-    # Out-of-store link to the repository. Edit the file in place
-    # and save. No activation is needed. Zed never rewrites the
-    # keymap file, so no content is lost.
-    #
-    # Home Manager has a helper for this, but it is reachable only
-    # from inside a Home Manager module. This is a NixOS module, so
-    # the helper is inlined here.
-    "zed/keymap.json".source =
-      pkgs.runCommandLocal "zed-keymap-symlink" { }
-        "ln -s ${pkgs.lib.escapeShellArg "${repository}/config/zed/keymap.json"} $out";
+    # Live link to the repository. Edit in place and save; no
+    # activation needed. Zed never rewrites the keymap file, so its
+    # comments are safe here.
+    "zed/keymap.json".source = linkOutOfStore "zed-keymap-symlink" "config/zed/keymap.json";
   };
 }

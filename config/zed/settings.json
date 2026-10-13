@@ -7,14 +7,16 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 //
-// Managed by Nix: this file is symlinked into ~/.config/zed from
-// /nix/store, so edit it here and re-activate Home Manager.
-// (modules/zed.nix points at ../config/zed, not ../files/zed.)
+// Live link: ~/.config/zed/settings.json points here (see
+// modules/zed.nix), so Zed itself can write this file. The theme
+// toggle and the settings editor work, and their changes land here
+// as ordinary edits — review them with git diff and commit.
 //
 // Note: these comments are hand-written and do not survive a save from
 // Zed's own settings editor, which rewrites this file from its in-memory
-// model and drops every comment. Re-activation restores this copy. The
-// keymap next door is immune to that — Zed never rewrites keymap.json.
+// model and drops every comment. The rationale that matters is kept in
+// modules/zed.nix, which Zed never touches. The keymap next door is
+// immune to that — Zed never rewrites keymap.json.
 {
   // --- Fonts & metrics -------------------------------------------------------
   // Two faces on purpose: `ui_font_family` is proportional and covers
@@ -84,7 +86,7 @@
   "show_edit_predictions": false,
   "cursor_blink": true,
   "cursor_animation": {
-    "enabled": true,
+    "enabled": true
   },
 
   // --- Panels ----------------------------------------------------------------
