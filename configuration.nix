@@ -3,7 +3,6 @@
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
 {
-  config,
   pkgs,
   ...
 }:
@@ -14,6 +13,7 @@
     ./modules/fonts.nix
     ./pkgs.nix
     ./modules/plasma.nix
+    ./modules/zed.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
@@ -116,12 +116,6 @@
     extraGroups = [
       "networkmanager"
       "wheel"
-    ];
-    packages = with pkgs; [
-      nixd
-      python315FreeThreading
-      nil
-      nixfmt
     ];
   };
 

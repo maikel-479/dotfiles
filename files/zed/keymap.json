@@ -1,0 +1,322 @@
+// User keybindings — highest precedence; loaded after all base keymaps
+// (default-linux, vim) and override.json.
+//
+// Keep bindings here grouped by area so they're easy to find and disable.
+// Contexts are matched one level at a time, so vim contexts must be combined
+// with `Editor` or used on their own (see zed.dev/docs/vim).
+//
+// Debugging tip: `dev: open key context view` in the command palette shows the
+// active context stack, and the pending-keystrokes indicator in the status bar
+// lists which bindings a pending chord can still match.
+[
+  // --- Vim: escape alternatives ---------------------------------------------
+  // `jk` / `kj` to leave insert mode without reaching for escape.
+  //
+  // These only work in insert/replace mode: in normal mode `j` and `k` are
+  // bound to vim::Down / vim::Up, so the Vim layer consumes the first key and
+  // the chord never completes.
+  //
+  // Cost: typing a literal `jk` in text now waits out the 1s chord timeout.
+  {
+    "context": "vim_mode == insert || vim_mode == replace",
+    "bindings": {
+      "j k": "vim::NormalBefore",
+      "k j": "vim::NormalBefore",
+    },
+  },
+  // --- Vim: help / hover ------------------------------------------------------
+  // `g h` pinned to whatever `shift-k` does in the base keymap: editor::Hover.
+  //
+  // In real Vim, shift-k is `:help` — documentation for the word under the
+  // cursor. Zed has no `:help` action, so LSP hover is the equivalent (and it
+  // renders nothing when no language server is running for the buffer).
+  //
+  // Pinned here so the mapping survives a base-keymap update.
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      "g h": "editor::Hover",
+    },
+  },
+  // --- Vim: move lines --------------------------------------------------------
+  // `shift-k` / `shift-j` move the current line — or the lines covered by a
+  // visual selection — up and down.
+  //
+  // Replaces, in normal + visual mode:
+  //   shift-j  vim::JoinLines   (vim's `J`)
+  //   shift-k  editor::Hover    (vim's `K`; hover is kept on `g h` above)
+  //
+  // Same actions already reachable via `alt-up` / `alt-down` and `[ e` / `] e`.
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      "shift-k": "editor::MoveLineUp",
+      "shift-j": "editor::MoveLineDown",
+    },
+  },
+  // --- Leader key: `,` (global) ----------------------------------------------
+  // No "context" key => active everywhere: any pane, any dock, the terminal,
+  // and every vim mode. Keep this list short and pane-agnostic.
+  //
+  // Caveat: `,` is unbound in insert mode, so nothing blocks the chord — but a
+  // comma that could start a chord waits out the 1s timeout before it is typed,
+  // and `, z` zooms instead of typing. Commas are everywhere in code, so prefer
+  // `shift-escape` (the base binding for the same action) while typing, or drop
+  // this block's context to `Dock || (Editor && vim_mode != insert)` to keep
+  // insert mode typing at full speed.
+  {
+    "bindings": {
+      ", z": "workspace::ToggleZoom", // maximize/restore the focused pane
+    },
+  },
+  // --- Leader key: `,` (editors, vim modes) ---------------------------------
+  // Scoped to VimControl (normal / visual / operator) so `,` types normally in
+  // insert mode — these chords never apply there.
+  //
+  // Add leader chords by prefixing them with `, `, e.g. `", f": "file_finder::Toggle"`.
+  // The pending-keystrokes indicator in the status bar lists the chords that can
+  // still match (also available via `alt-/` = which_key::ShowPendingBindings).
+  //
+  // Trade-off: bare `,` is vim::RepeatFindReversed in the base keymap, and Zed
+  // waits the 1s chord timeout before falling back to it.
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      // Kept on `alt-;` rather than moving to `alt-,`: `alt-,` is already
+      // editor::GoToPreviousHunk in the base keymap. Say the word and I'll move
+      // the palette onto the leader as `, ,` instead.
+      "alt-;": "command_palette::Toggle",
+      // --- leader chords ---
+      ", f": "file_finder::Toggle",         // fuzzy file finder (ctrl-p)
+      ", /": "pane::DeploySearch",          // project-wide search
+      ", e": "project_panel::ToggleFocus",  // file explorer (project panel)
+      ", a": "agent::ToggleFocus",          // agent panel (ctrl-?)
+      ", r": "projects::OpenRecent",        // recent projects (ctrl-alt-o)
+      ", t": "terminal_panel::Toggle",      // terminal panel (ctrl-`)
+      ", l": "lsp_tool::ToggleMenu",        // language servers (ctrl-alt-l)
+      // --- git ---
+      ", g": "git_panel::ToggleFocus",      // git panel (ctrl-shift-g)
+      ", g b": "git::Branch",               // branch picker (alt-ctrl-shift-b)
+      ", g w": "git::Worktree",             // worktree picker (alt-ctrl-shift-w)
+      ", g c": "git::Commit",               // commit (opens the commit modal)
+      ", g a": "git::Amend",                // amend the last commit
+      ", g f": "git::Fetch",                // fetch
+      ", g p": "git::Push",                 // push
+      ", g l": "git::Pull",                 // pull
+      ", g s": "git::StageAll",             // stage every change
+      ", g u": "git::UnstageAll",           // unstage everything
+      ", g d": "git::OpenFileDiff",         // solo diff of this file
+      ", g m": "git::OpenModifiedFiles",    // open all modified files
+      ", g h": "git::Blame",                // blame this file (alt-g b)
+      ", g r": "git::Restore",              // restore the hunk at the cursor
+      ", g t": "git::ViewStash",            // stash picker
+      ", g n": "git::CreatePullRequest",    // PR for the current branch
+      ", g i": "git::Init",                 // init a repository here
+      ", \\": "pane::SplitRight",           // split right (ctrl-\)
+      ", -": "pane::SplitDown",             // split down (ctrl-k down)
+      ", ]": "workspace::ToggleRightDock",  // right dock (ctrl-alt-b)
+      ", [": "workspace::ToggleLeftDock",   // left dock (ctrl-b)
+    },
+  },
+  // --- Prefix key: `u` (appearance & predictions) ----------------------------
+  // The second special key, next to the `,` leader.
+  //
+  // `u` is vim::Undo, so these chords sit on top of it: press `u` and stop and
+  // Zed waits the 1s chord timeout before the undo fires. Same trade-off as `,`
+  // and bare `ctrl-k` further down.
+  //
+  // Note: the edit-prediction toggle is `workspace::ToggleEditPrediction` —
+  // there is no `editor::` action by that name, so an `editor::` binding would
+  // silently never resolve.
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      "u t": "theme::ToggleMode",               // light <-> dark (ctrl-k ctrl-shift-t)
+      "u h": "theme_selector::Toggle",          // pick a colour theme (ctrl-k ctrl-t)
+      "u i": "icon_theme_selector::Toggle",     // pick an icon theme
+      "u p": "workspace::ToggleEditPrediction", // edit predictions on/off
+    },
+  },
+  // --- Terminal ---------------------------------------------------------------
+  // `alt-t` opens a new centre terminal in the current window.
+  //
+  // Scope note: this replaces `task::Rerun`, which sat on `alt-t` at the
+  // Workspace level. `!Terminal` keeps the Terminal-context binding alive, so
+  // `alt-t` inside the terminal panel still means `terminal::RerunTask`.
+  {
+    "context": "Workspace && !Terminal",
+    "bindings": {
+      "alt-t": "workspace::NewCenterTerminal",
+    },
+  },
+  // `, t` from inside a dock — the editor-scoped leader can't reach it, since
+  // VimControl only exists on Editor nodes. Dock covers the terminal panel, the
+  // project panel and the agent panel.
+  //
+  // Deliberately not the context-free block: that would also make `, t` fire in
+  // insert mode, which would eat the sequence in code like `f(a, t)`.
+  {
+    "context": "Dock",
+    "bindings": {
+      ", t": "terminal_panel::Toggle",
+    },
+  },
+  // --- File explorer (project panel) -----------------------------------------
+  // netrw-style single-key file management, scoped to `ProjectPanel &&
+  // not_editing` so these letters still type into the panel's filter field or
+  // an inline rename box.
+  //
+  // Replaces, from the base vim keymap:
+  //   d  project_panel::NewDirectory        -> project_panel::Delete
+  //   o  project_panel::OpenSplitHorizontal -> project_panel::RevealInFileManager
+  //   x  project_panel::RevealInFileManager -> project_panel::Cut
+  //
+  // NewDirectory survives on `n d`, and the horizontal split moved to `shift-o`,
+  // which was free in this context. `%` still creates a file.
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "d": "project_panel::Delete",
+      "r": "project_panel::Rename",
+      "a": "project_panel::NewFile",
+      "n": "project_panel::NewDirectory",
+      "x": "project_panel::Cut",
+      "y": "project_panel::Paste",
+      "o": "project_panel::RevealInFileManager",
+      "shift-h": "project_panel::OpenSplitHorizontal",
+      "shift-v": "project_panel::OpenSplitVertical",
+      "l": "project_panel::Open"
+    },
+  },
+  // --- Git panel (changes list) ---------------------------------------------
+  // The git actions handled by the panel element rather than by the workspace,
+  // so they only work from here. The context string is the one the base keymap
+  // uses for its own git-panel bindings.
+  //
+  // Everything on the `, g` leader is workspace-registered and fires from any
+  // surface; these four are the panel-local remainder, so undoing things lives
+  // next to the list you are undoing in rather than on the leader.
+  {
+    "context": "GitPanel && ChangesList && !GitBranchSelector && !GitRepositorySelector",
+    "bindings": {
+      "r": "git::RestoreFile",                // discard changes to this file
+      "shift-h": "git::FileHistory",          // history of this file
+      "shift-d": "git::RestoreTrackedFiles",  // discard every tracked change
+      "t": "git::TrashUntrackedFiles",        // send untracked files to the trash
+    },
+  },
+  // --- Pane & dock navigation ------------------------------------------------
+  // alt+h/j/k/l and ctrl+h/j/k/l jump focus to the neighbouring pane *or* dock
+  // (project panel, terminal, agent panel) in that direction.
+  //
+  // ctrl-w h/j/k/l already did this between panes; the Dock block below extends
+  // it into the docks, as described in zed.dev/docs/vim.
+  {
+    "context": "Editor && VimControl && !menu",
+    "bindings": {
+      "alt-h": "workspace::ActivatePaneLeft",
+      "alt-j": "workspace::ActivatePaneDown",
+      "alt-k": "workspace::ActivatePaneUp",
+      "alt-l": "workspace::ActivatePaneRight",
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight",
+    },
+  },
+  // Same in insert mode, but alt only: ctrl-h is what many terminals send for
+  // backspace, so stealing it there would break deleting.
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {
+      "alt-h": "workspace::ActivatePaneLeft",
+      "alt-j": "workspace::ActivatePaneDown",
+      "alt-k": "workspace::ActivatePaneUp",
+      "alt-l": "workspace::ActivatePaneRight",
+    },
+  },
+  // In the terminal, only the alt half survives. ctrl-h is backspace, ctrl-j is
+  // accept-line, ctrl-k kills the readline line and ctrl-l clears the screen —
+  // and the base Terminal block forwards ctrl-b/c/e/o/q/w/r but not those four,
+  // so they would otherwise be swallowed by pane navigation.
+  {
+    "context": "Dock",
+    "bindings": {
+      "alt-h": "workspace::ActivatePaneLeft",
+      "alt-j": "workspace::ActivatePaneDown",
+      "alt-k": "workspace::ActivatePaneUp",
+      "alt-l": "workspace::ActivatePaneRight",
+    },
+  },
+  {
+    "context": "Dock && !Terminal",
+    "bindings": {
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      // ctrl-w hjkl, but reachable from inside a dock
+      "ctrl-w h": "workspace::ActivatePaneLeft",
+      "ctrl-w j": "workspace::ActivatePaneDown",
+      "ctrl-w k": "workspace::ActivatePaneUp",
+      "ctrl-w l": "workspace::ActivatePaneRight",
+    },
+  },
+  // --- Rebanked defaults -----------------------------------------------------
+  // ctrl-h/j/k/l used to mean buffer-replace / bottom-dock / (nothing) /
+  // select-line in the base keymaps. These are their new homes.
+  {
+    "context": "Editor && VimControl && !menu",
+    "bindings": {
+      "ctrl-shift-h": "buffer_search::DeployReplace", // was ctrl-h
+      "alt-shift-l": "editor::SelectLine",            // was ctrl-l
+    },
+  },
+  {
+    "bindings": {
+      "ctrl-alt-shift-j": "workspace::ToggleBottomDock", // was ctrl-j
+    },
+  },
+  // {
+  //   "context": "Workspace",
+  //   "bindings": {
+  //     ":": "command_palette::Toggle"
+  //   }
+  // },
+  // {
+  //   "context": "Workspace",
+  //   "unbind": {
+  //     "ctrl-shift-p": "command_palette::Toggle"
+  //   }
+  // },
+  {
+    "context": "Editor && extension == md",
+    "bindings": {
+      ", p": "markdown::OpenPreviewToTheSide"
+    }
+  },
+  {
+    "context": "Editor && (extension == csv || extension == tsv || extension == ssv || extension == psv || extension == jsonl || extension == ndjson)",
+    "bindings": {
+      ", p": "tabular_data::OpenPreviewToTheSide"
+    }
+  },
+  {
+    "context": "Editor && extension == svg",
+    "bindings": {
+      ", p": "svg::OpenPreviewToTheSide"
+    }
+  },
+  {
+    "context": "(VimControl && !menu) || (!Editor && !Terminal)",
+    "bindings": {
+      ", q": "pane::CloseActiveItem"
+    }
+  },
+  // {
+  //   "context": "(VimControl && !menu) || (!Editor && !Terminal)",
+  //   "unbind": {
+  //     "ctrl-w q": "pane::CloseActiveItem"
+  //   }
+  // }
+]

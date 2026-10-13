@@ -27,6 +27,10 @@ is ready but not imported. Add it to `imports` in `configuration.nix`
 to offer both sessions at SDDM login. `gnome.nix` (GDM + GNOME) is
 present but not active.
 
+**`modules/zed.nix`** holds the Zed editor setup: the Nix language
+servers and formatters that Zed calls, and the managed Zed
+configuration files from `files/zed/`.
+
 **`hardware-configuration.nix`** comes from the installer. Do not change it.
 
 **`flake.lock`** locks the exact version of each input. Commit the file.

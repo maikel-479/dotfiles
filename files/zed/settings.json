@@ -1,0 +1,53 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "ui_font_family": "Lilex",
+  "project_panel": {
+    "bold_folder_labels": false,
+    "entry_spacing": "comfortable",
+    "file_icons": true
+  },
+  "terminal": {
+    "toolbar": {
+      "breadcrumbs": false
+    },
+    "cursor_shape": "bar"
+  },
+  "proxy": "",
+  "buffer_font_family": "Lilex Nerd Font Mono",
+  "edit_predictions": {
+    "provider": "copilot"
+  },
+  "show_edit_predictions": false,
+  "agent_servers": {
+    "Opencode": {
+      "command": "opencode",
+      "args": ["acp"],
+      "type": "custom",
+    }
+  },
+  "theme": {
+    "mode": "system",
+    "light": "Hadal Shallows",
+    "dark": "Hadal Midnight",
+  },
+  "icon_theme": {
+    "mode": "system",
+    "light": "Hadal Shallows",
+    "dark": "Hadal Midnight"
+  },
+  "session": {
+    "trust_all_worktrees": true
+  },
+  "vim_mode": true,
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+  "cli_default_open_behavior": "existing_window",
+  "autosave":"on_focus_change",
+}
