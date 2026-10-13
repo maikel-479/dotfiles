@@ -19,12 +19,13 @@ shells also break `ssh host command` and tools that expect `sh`.
 
 ## Nix manages the nushell configuration
 
-`~/.config/nushell/config.nu` comes from `home.nix`:
+`~/.config/nushell/config.nu` comes from `modules/command/nushell.nix`:
 
 ```nix
-xdg.configFile."nushell/config.nu".text = ''
-  ...
-'';
+home-manager.users.maikel.xdg.configFile = {
+  "nushell/config.nu".source = ../../config/nushell/config.nu;
+  "nushell/env.nu".source = ../../config/nushell/env.nu;
+};
 ```
 
 With a syntax error in this file, nushell does not start. Under Nix
@@ -32,7 +33,7 @@ management, `nix flake check` finds the error before activation, and
 `nixos-rebuild switch --rollback` restores a version that works.
 
 Never change `config.nu` directly. It is a link into `/nix/store`.
-The next activation discards direct changes. Change `home.nix`
+The next activation discards direct changes. Change `config/nushell/`
 instead.
 
 ## Recovery without a working shell
@@ -77,7 +78,8 @@ This has two consequences:
 - Nushell ignores `/etc/bashrc` completely. The aliases could never
   apply there.
 
-That file is deleted. Use nushell aliases in `home.nix` instead.
+That file is deleted. Define nushell aliases in
+`config/nushell/config.nu` instead.
 
 To use bash aliases in terminals, `~/.bashrc` needs this line:
 
@@ -85,5 +87,6 @@ To use bash aliases in terminals, `~/.bashrc` needs this line:
 [ -f /etc/bashrc ] && . /etc/bashrc
 ```
 
-It is better to manage `~/.bashrc` through Home Manager too. The file
+That line belongs in `config/global/bashrc.sh`.
+`modules/command/bash.nix` manages `~/.bashrc` from that file. The file
 then cannot differ from your configuration.

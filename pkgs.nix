@@ -44,6 +44,7 @@
     atuin
     yazi
     yaziPlugins.git
+    fastfetch
 
     # Downloading
     aria2

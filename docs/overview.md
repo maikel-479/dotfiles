@@ -17,9 +17,10 @@ from `modules/`.
 because it uses Zed and Zen Browser from the flake inputs. This use is
 possible only if the file declares `inputs` in its own argument list.
 
-**`home.nix`** is the Home Manager configuration: dotfiles, session
-variables, nushell configuration. It must not contain packages — see
-[packages.md](packages.md).
+**`home.nix`** is the Home Manager configuration: dotfiles and
+session variables. It must not contain packages — see
+[packages.md](packages.md). Shell configuration lives in
+`modules/command/`, with sources in `config/`.
 
 **`modules/desktop/`** contains one file for each desktop session.
 `plasma.nix` (SDDM + Plasma 6) is imported and active. `hyprland.nix`
