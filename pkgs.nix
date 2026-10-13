@@ -14,8 +14,8 @@
   environment.systemPackages = with pkgs; [
     # Recovery set -- never move these out of the system profile.
     neovim
-    git
     wget
+    git
 
     # Required on PATH for the above flake to evaluate: see the
     # GIT_LFS_SKIP_SMUDGE note in configuration.nix.
@@ -29,9 +29,21 @@
     # Shell and terminal
     nushell
     kitty
-    delta
     starship
-    starship-jj
+
+    # CLI tools
+    bat
+    fd
+    delta
+    ripgrep
+    jq
+    eza
+    tree
+    fzf
+    zoxide
+    atuin
+    yazi
+    yaziPlugins.git
 
     # Downloading
     aria2
