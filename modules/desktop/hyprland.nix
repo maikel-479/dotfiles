@@ -8,6 +8,9 @@
   services.displayManager.sddm.enable = true;
   programs.hyprland = {
     enable = true;
+    # Recommended launch method: runs the session under systemd via
+    # UWSM. Per the NixOS wiki "Hyprland" installation section.
+    withUWSM = true;
     xwayland.enable = true;
   };
   environment.systemPackages = with pkgs; [

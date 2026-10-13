@@ -13,6 +13,8 @@
     ./modules/fonts.nix
     ./pkgs.nix
     ./modules/desktop/plasma.nix
+    ./modules/desktop/hyprland.nix
+    ./modules/desktop/nvidia.nix
     ./modules/zed.nix
     ./modules/zen-browser.nix
     ./modules/command/nushell.nix
