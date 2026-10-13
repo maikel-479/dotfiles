@@ -1,5 +1,22 @@
 # Troubleshooting
 
+## Home Manager refuses files: `would be clobbered`
+
+Home Manager never overwrites a file that it did not create. The
+activation fails and names each file:
+
+```
+Existing file '/home/maikel/.bashrc' would be clobbered
+```
+
+This occurs on the first switch after a file enters management. The
+system generation still activates. Only the Home Manager files stay
+unchanged.
+
+`flake.nix` sets `home-manager.backupFileExtension = "backup"`. The
+next activation moves each existing file to `*.backup` and links the
+managed copy. Delete the `*.backup` files after verification.
+
 ## `undefined variable 'inputs'`
 
 A module uses `inputs` but does not declare it in its argument list:

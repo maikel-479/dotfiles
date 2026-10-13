@@ -47,6 +47,10 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
+              # First activation moves aside files that Home Manager
+              # did not create (.bashrc, nushell config.nu): it refuses
+              # to overwrite them without this.
+              backupFileExtension = "backup";
               extraSpecialArgs = { inherit inputs; };
               users.maikel = import ./home.nix;
             };
