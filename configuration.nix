@@ -12,8 +12,10 @@
     ./hardware-configuration.nix
     ./modules/fonts.nix
     ./pkgs.nix
-    ./modules/plasma.nix
+    ./modules/desktop/plasma.nix
     ./modules/zed.nix
+    ./modules/command/nushell.nix
+    ./modules/command/bash.nix
   ];
 
   # Use the systemd-boot EFI boot loader.

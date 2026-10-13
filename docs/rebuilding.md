@@ -72,7 +72,7 @@ Commit `flake.lock` after each update.
 ## Formatting
 
 ```bash
-nixfmt configuration.nix pkgs.nix home.nix flake.nix modules/*.nix
+nixfmt configuration.nix pkgs.nix home.nix flake.nix modules/*.nix modules/desktop/*.nix
 nixfmt --check configuration.nix                # verification without changes
 ```
 

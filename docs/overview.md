@@ -21,7 +21,7 @@ possible only if the file declares `inputs` in its own argument list.
 variables, nushell configuration. It must not contain packages — see
 [packages.md](packages.md).
 
-**`modules/`** contains one file for each desktop environment.
+**`modules/desktop/`** contains one file for each desktop session.
 `plasma.nix` (SDDM + Plasma 6) is imported and active. `hyprland.nix`
 is ready but not imported. Add it to `imports` in `configuration.nix`
 to offer both sessions at SDDM login. `gnome.nix` (GDM + GNOME) is
@@ -29,7 +29,11 @@ present but not active.
 
 **`modules/zed.nix`** holds the Zed editor setup: the Nix language
 servers and formatters that Zed calls, and the managed Zed
-configuration files from `files/zed/`.
+configuration files from `config/zed/`.
+
+**`modules/command/`** holds one file for each shell. `nushell.nix`
+manages `config/nushell/` (`config.nu`, `env.nu`). `bash.nix`
+manages `config/global/bashrc.sh` as `~/.bashrc`.
 
 **`hardware-configuration.nix`** comes from the installer. Do not change it.
 
