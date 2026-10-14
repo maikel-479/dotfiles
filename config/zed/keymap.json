@@ -88,6 +88,7 @@
       "alt-;": "command_palette::Toggle",
       // --- leader chords ---
       ", f": "file_finder::Toggle",         // fuzzy file finder (ctrl-p)
+      ", d": "diagnostics::Deploy",      // open diagnostics (ctrl-shift-m)
       ", /": "pane::DeploySearch",          // project-wide search
       ", e": "project_panel::ToggleFocus",  // file explorer (project panel)
       ", a": "agent::ToggleFocus",          // agent panel (ctrl-?)

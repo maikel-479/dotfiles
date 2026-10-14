@@ -32,7 +32,7 @@
   // provided by the `hadal-theme` extension, so they only resolve while
   // that extension is installed.
   "theme": {
-    "mode": "system",
+    "mode": "dark",
     "light": "Hadal Shallows",
     "dark": "Hadal Midnight"
   },
@@ -42,7 +42,7 @@
   // at a real icon theme (the `flow-icons-private` extension is installed)
   // or deleting the block.
   "icon_theme": {
-    "mode": "system",
+    "mode": "dark",
     "light": "Hadal Shallows",
     "dark": "Hadal Midnight"
   },
@@ -110,6 +110,9 @@
   // or the binary moves, this is the entry to re-check.
   "agent_servers": {
     "Opencode": {
+      "default_config_options": {
+        "model": "opencode/muse-spark-1.3-contributor-free"
+      },
       "command": "/home/maikel/.opencode/bin/opencode2",
       "args": ["acp"],
       "type": "custom"
