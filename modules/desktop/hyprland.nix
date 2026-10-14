@@ -23,6 +23,12 @@
     slurp
     matugen
     hyprlauncher
+    # Per https://wiki.hypr.land/configuring/extra/performance/: gamescope
+    # fixes most Wayland/Hyprland issues with games, especially Proton ones.
+    gamescope
+    # Referenced by the media/brightness keybinds in config/hypr/config/bind.lua.
+    playerctl
+    brightnessctl
     # From flake inputs (upstream, tracks HEAD; nixpkgs' quickshell lags).
     inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];

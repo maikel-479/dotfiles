@@ -55,4 +55,17 @@
   # Electron apps default to X11; this makes them use Wayland under
   # Hyprland. From the NixOS wiki Hyprland troubleshooting section.
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
+  # Stable DRM symlinks for Hyprland's AQ_DRM_DEVICES (see
+  # https://wiki.hypr.land/configuring/extra/multi-gpu/ and
+  # config/hypr/config/env.lua). /dev/dri/card* numbers are reassigned
+  # across boots, and the by-path names contain colons, which clash with
+  # AQ_DRM_DEVICES' ':' separator -- so neither is usable directly.
+  # Provides /dev/dri/intel-igpu (0000:00:02.0) and
+  # /dev/dri/nvidia-dgpu (0000:01:00.0). Verify after rebuilding with:
+  #   ls -l /dev/dri/intel-igpu /dev/dri/nvidia-dgpu
+  services.udev.extraRules = ''
+    KERNEL=="card*", KERNELS=="0000:00:02.0", SUBSYSTEM=="drm", SUBSYSTEMS=="pci", SYMLINK+="dri/intel-igpu"
+    KERNEL=="card*", KERNELS=="0000:01:00.0", SUBSYSTEM=="drm", SUBSYSTEMS=="pci", SYMLINK+="dri/nvidia-dgpu"
+  '';
 }
