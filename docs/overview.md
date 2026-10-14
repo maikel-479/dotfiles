@@ -1,6 +1,37 @@
 # Overview
 
-This document describes each file in this repository.
+This document describes each file in this repository. Code files carry
+only a one-line pointer (e.g. `# See docs/system/flake.md`); rationale
+lives in the pages below.
+
+## System (`docs/system/`)
+
+| File | Docs |
+|---|---|
+| `flake.nix` | [system/flake.md](system/flake.md): inputs, Zed cache, outputs |
+| `configuration.nix` | [system/configuration.md](system/configuration.md): boot, network, locale, shells, Nix tuning |
+| `home.nix` | [system/home.md](system/home.md): dotfiles, Hyprland live link, session vars |
+| `modules/desktop/nvidia.nix` | [system/nvidia.md](system/nvidia.md): RTX 5050 + iGPU, PRIME offload |
+| `modules/desktop/hyprland.nix`, `plasma.nix`, `gnome.nix`, `modules/fonts.nix` | [system/desktop.md](system/desktop.md) |
+| `modules/zed.nix`, `modules/zen-browser.nix`, `modules/command/`, `config/nushell/`, `config/global/` | [system/apps.md](system/apps.md) |
+
+## Zed (`docs/zed/`)
+
+`modules/zed.nix` holds the Nix language servers and the live-linked
+`config/zed/` files. [zed/settings.md](zed/settings.md) documents every
+`settings.json` key (fonts, theme, vim, predictions, agent ACP, proxy).
+[zed/keymap.md](zed/keymap.md) documents every `keymap.json` section
+(`, ` leader, `u` prefix, docks, git panel).
+
+## Hyprland (`docs/hypr/`)
+
+Live-linked `config/hypr/` (no rebuild; see [system/home.md](system/home.md)).
+[hypr/overview.md](hypr/overview.md) maps the seven modules;
+[hypr/bindings.md](hypr/bindings.md), [hypr/look.md](hypr/look.md),
+[hypr/rules.md](hypr/rules.md), [hypr/env.md](hypr/env.md),
+[hypr/input.md](hypr/input.md) cover binds, theme, rules, env, input.
+
+## Legacy short versions
 
 **`flake.nix`** declares the inputs (nixpkgs, Home Manager, Zed, Zen
 Browser, Quickshell). It defines the `volundr` system. It lists the

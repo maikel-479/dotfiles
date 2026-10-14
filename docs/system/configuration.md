@@ -1,0 +1,69 @@
+# System configuration
+
+Source: `configuration.nix`. Ref: `configuration.nix(5)`,
+https://search.nixos.org/options, `nixos-help`. Full option index in
+`docs/overview.md`; packages in `docs/packages.md`; rebuild/rollback in
+`docs/rebuilding.md`; caches/trust/LFS in `docs/troubleshooting.md`.
+
+## Imports
+
+Hardware scan, `modules/fonts.nix`, `pkgs.nix`, desktops
+(`plasma` active; `hyprland` ready — add to `imports` for SDDM choice;
+`gnome` present inactive), `nvidia`, `zed`, `zen-browser`,
+`command/nushell`, `command/bash`. See `docs/system/desktop.md`,
+`docs/system/apps.md`, `docs/system/nvidia.md`.
+
+## Boot, networking, locale
+
+- `systemd-boot` + EFI variables; `configurationLimit 10`.
+- Host `volundr`. Wi-Fi via NetworkManager with wpa_supplicant backend;
+  nixpkgs enables `networking.wireless` itself for this (manages nothing,
+  no conflict). Only set `networking.wireless.networks` alongside
+  NetworkManager for unmanaged interfaces, else evaluation fails. Proxy
+  keys kept as commented template. `networkmanager.enable = true`.
+- Time `Africa/Lagos`. Locale `en_US.UTF-8` + `en_NG`, `C.UTF-8`;
+  per-category `LC_*` overrides in `extraLocaleSettings`.
+
+## Hardware and desktop services
+
+X11 enabled (safe to disable on Wayland-only), console follows XKB,
+CUPS printing, Bluetooth (+ `blueman` for KDE tray), PipeWire
+(ALSA incl. 32-bit, Pulse; JACK commented opt-in), libinput touchpad.
+
+## Shells, user, tools
+
+- `environment.shells = [ nushell bash ]` — the list tools consult.
+- `GIT_LFS_SKIP_SMUDGE = 1` via `environment.variables`: Zed's
+  `livekit-rust-sdks` tracks `.wav` example assets via Git LFS and Nix's
+  git fetcher (which ignores `~/.gitconfig`) invokes the smudge during
+  evaluation — must be an env var. See troubleshooting `git-lfs`.
+- User `maikel` (`Ademuyiwa Afolabi`), login shell bash. Non-POSIX login
+  shells break Plasma-after-SDDM startup, `ssh host command`, and tooling
+  — Nushell is interactive-only (`programs.nushell.enable`). See
+  `docs/shell.md`.
+- `programs.firefox.enable`, `allowUnfree = true`, Nix impl `lix`
+  (overlay re-exports `nixpkgs-review`, `nix-eval-jobs`,
+  `nix-fast-build`, `colmena` from `lixPackageSets.stable`),
+  `experimental-features = [ nix-command flakes ]`,
+  `accept-flake-config = true` (silences substituter prompts).
+
+## Build tuning, swap, GC
+
+- `trusted-users = [ maikel ]` (concatenates with default `[ root ]` —
+  don't repeat `root`): without it the Zed cache is silently dropped for
+  non-sudo builds and Zed compiles from source.
+- `max-jobs 4`, `cores 4` for 16c/16GB: `auto` (= 16) OOMs heavy builds.
+- 16 GB `/swapfile` safety net. `nix-ld` enabled. GC weekly,
+  `--delete-older-than 14d` (generations stay rollbackable).
+
+## Commented templates (kept)
+
+`programs.mtr`, `programs.gnupg.agent (+SSH)`, OpenSSH daemon, firewall
+ports / disable, `system.copySystemConfiguration`.
+
+## State version
+
+`system.stateVersion = "26.05"`: records the release this machine was
+installed against for data-compat (databases etc.). Never change after
+install — it does not upgrade the system (see the upgrading manual) and a
+lower value does not mean unsupported. See `man configuration.nix`.
