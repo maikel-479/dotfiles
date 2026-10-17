@@ -94,17 +94,26 @@ way. An imported but untracked file produces the same error.
 ## Garbage collection
 
 ```bash
-nix-collect-garbage
+nix store gc
 ```
 
 Collection is automatic each week. It deletes store paths that are
 unused for 14 days (`nix.gc` in `configuration.nix`). Old system
 generations stay valid for `--rollback`.
 
+`nix store gc` never deletes generations. To mimic the old
+`nix-collect-garbage -d`, wipe history first, then collect:
+
+```bash
+nix profile wipe-history                                        # user profile
+sudo nix profile wipe-history --profile /nix/var/nix/profiles/system  # system generations
+nix store gc
+```
+
 ## How to find options
 
 ```bash
-nixos-option home-manager.users.maikel    # search NixOS options
-nixos-option                              # interactive browser
+nix eval .#nixosConfigurations.volundr.config.home-manager.users.maikel  # value of an option
+nix eval .#nixosConfigurations.volundr.options.services.pipewire.enable.description  # its documentation
 man configuration.nix
 ```

@@ -1,0 +1,17 @@
+// See docs/zed/settings.md. Project-local: `hl` is injected at runtime by Hyprland.
+{
+  "lsp": {
+    "lua-language-server": {
+      "settings": {
+        "Lua": {
+          "diagnostics": {
+            "globals": ["hl"]
+          },
+          "workspace": {
+            "library": ["/run/current-system/sw/share/hypr/stubs"]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,5 +1,18 @@
 // See docs/zed/settings.md.
 {
+  "agent": {
+    "default_model": {
+      "provider": "opencode",
+      "model": "zen/muse-spark-1.2",
+      "enable_thinking": true,
+      "effort": "xhigh"
+    },
+    "favorite_models": [],
+    "model_parameters": [],
+    "sandbox_permissions": {
+      "allow_unsandboxed": true
+    }
+  },
   "outline_panel": {
     "multi_buffer_hide_symbols": false
   },
@@ -59,7 +72,7 @@
   "agent_servers": {
     "Opencode": {
       "default_config_options": {
-        "model": "opencode/muse-spark-1.3-contributor-free"
+        "model": "opencode/muse-spark-1.3"
       },
       "command": "/home/maikel/.opencode/bin/opencode2",
       "args": ["acp"],

@@ -31,7 +31,8 @@ reading the release notes.
   generated on first run. No Home Manager Hyprland module on purpose —
   its systemd integration conflicts with the UWSM launch in
   `modules/desktop/hyprland.nix`. See `docs/hypr/overview.md`.
-- Shell setup lives in `modules/command/` from `config/` sources.
+- Shell dotfiles (`config/nushell/`, `config/global/bashrc.sh`) are
+  wired directly here from `config/` sources.
 - `home.sessionVariables.EDITOR = zed` — reaches login-session processes
   only; for `sudo`/services use `environment.variables` in
   `configuration.nix`.

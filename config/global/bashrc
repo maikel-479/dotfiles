@@ -1,0 +1,13 @@
+export PATH=/home/maikel/.opencode/bin:$PATH
+eval -- "$(/run/current-system/sw/bin/starship init bash --print-full-init)"
+eval "$(zoxide init --cmd cd bash)"
+eval "$(atuin init bash --disable-up-arrow)"
+eval "$(atuin gen-completions --shell bash)"
+
+alias ls=eza
+alias oc=opencode2
+alias ai="atuin ai inline"
+alias config="nvim /home/${USER}/.config/system/config/global/bashrc"
+alias reload="source /home/${USER}/.config/system/config/global/bashrc"
+alias gc="git clone --recurse-submodules"
+alias y=yazi

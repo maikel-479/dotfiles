@@ -19,12 +19,12 @@ shells also break `ssh host command` and tools that expect `sh`.
 
 ## Nix manages the nushell configuration
 
-`~/.config/nushell/config.nu` comes from `modules/command/nushell.nix`:
+`~/.config/nushell/config.nu` comes from `home.nix`:
 
 ```nix
-home-manager.users.maikel.xdg.configFile = {
-  "nushell/config.nu".source = ../../config/nushell/config.nu;
-  "nushell/env.nu".source = ../../config/nushell/env.nu;
+xdg.configFile = {
+  "nushell/config.nu".source = ./config/nushell/config.nu;
+  "nushell/env.nu".source = ./config/nushell/env.nu;
 };
 ```
 
@@ -88,5 +88,5 @@ To use bash aliases in terminals, `~/.bashrc` needs this line:
 ```
 
 That line belongs in `config/global/bashrc.sh`.
-`modules/command/bash.nix` manages `~/.bashrc` from that file. The file
-then cannot differ from your configuration.
+`home.nix` manages `~/.bashrc` from that file (`home.file.".bashrc"`).
+The file then cannot differ from your configuration.

@@ -13,7 +13,7 @@ lives in the pages below.
 | `home.nix` | [system/home.md](system/home.md): dotfiles, Hyprland live link, session vars |
 | `modules/desktop/nvidia.nix` | [system/nvidia.md](system/nvidia.md): RTX 5050 + iGPU, PRIME offload |
 | `modules/desktop/hyprland.nix`, `plasma.nix`, `gnome.nix`, `modules/fonts.nix` | [system/desktop.md](system/desktop.md) |
-| `modules/zed.nix`, `modules/zen-browser.nix`, `modules/command/`, `config/nushell/`, `config/global/` | [system/apps.md](system/apps.md) |
+| `modules/zed.nix`, `modules/zen-browser.nix`, `config/nushell/`, `config/global/` | [system/apps.md](system/apps.md) |
 
 ## Zed (`docs/zed/`)
 
@@ -50,8 +50,9 @@ possible only if the file declares `inputs` in its own argument list.
 
 **`home.nix`** is the Home Manager configuration: dotfiles and
 session variables. It must not contain packages — see
-[packages.md](packages.md). Shell configuration lives in
-`modules/command/`, with sources in `config/`.
+[packages.md](packages.md). Shell dotfiles (`config/nushell/`,
+`config/global/bashrc.sh`) are wired directly here, with sources in
+`config/`.
 
 **`modules/desktop/`** contains one file for each desktop session.
 `plasma.nix` (SDDM + Plasma 6) is imported and active. `hyprland.nix`
@@ -67,9 +68,9 @@ configuration files from `config/zed/`.
 flake's Home Manager module. It adopts the existing daily profile
 and turns on the Sine engine. Mod IDs come from the Sine store.
 
-**`modules/command/`** holds one file for each shell. `nushell.nix`
-manages `config/nushell/` (`config.nu`, `env.nu`). `bash.nix`
-manages `config/global/bashrc.sh` as `~/.bashrc`.
+**`modules/command/tools/starship.nix`** is currently not imported
+and therefore inactive. Either import it or remove it — see
+[system/apps.md](system/apps.md).
 
 **`hardware-configuration.nix`** comes from the installer. Do not change it.
 

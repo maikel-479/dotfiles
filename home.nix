@@ -1,24 +1,33 @@
 # See docs/system/home.md.
 { config, ... }:
-
+let
+  name = "maikel";
+in
 {
-  home.username = "maikel";
-  home.homeDirectory = "/home/maikel";
-
-  home.stateVersion = "26.05";
-
-  home.file = {
-    # ".config/nvim" = {
-    #   source = ./files/nvim;
-    # };
+  home = {
+    username = name;
+    homeDirectory = "/home/${name}";
+    stateVersion = "26.05";
+    file = {
+      # ".config/nvim" = {
+      #   source = ./files/nvim;
+      # };
+      ".bashrc".source = ./config/global/bashrc;
+    };
+    sessionVariables = {
+      EDITOR = "zed";
+    };
   };
 
-  xdg.configFile."hypr".source =
-    config.lib.file.mkOutOfStoreSymlink "/home/maikel/.config/system/config/hypr";
-
-  home.sessionVariables = {
-    EDITOR = "zed";
+  xdg.configFile = {
+    "hypr".source = config.lib.file.mkOutOfStoreSymlink "/home/${name}/.config/system/config/hypr";
+    "nushell/config.nu".source = ./config/nushell/config.nu;
+    "nushell/env.nu".source = ./config/nushell/env.nu;
+    "starship.toml".source = ./config/starship.toml;
   };
 
-  programs.home-manager.enable = true;
+  programs = {
+    home-manager.enable = true;
+    starship.enable = true;
+  };
 }

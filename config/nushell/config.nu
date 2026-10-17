@@ -10,3 +10,8 @@ $env.config = {
 }
 
 alias ai = atuin ai inline
+
+source ~/.local/share/nushell/vendor/autoload/completion/atuin.nu
+
+source ~/.local/share/nushell/vendor/autoload/starship.nu
+source ~/.local/share/nushell/vendor/autoload/atuin.nu

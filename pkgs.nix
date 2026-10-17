@@ -31,10 +31,11 @@
     fastfetch
     github-cli
 
-    aria2
+    aria2 # cmd: aria2c
 
     libreoffice
 
     inputs.zed.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.toofan.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }

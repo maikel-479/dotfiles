@@ -31,7 +31,7 @@ Adopts `profiles."Default Profile"` (`path "63fjfzf6.Default Profile"`,
 `isDefault`) so settings land in the daily profile; `sine.enable`.
 Mod IDs: https://github.com/sineorg/store/tree/main/mods.
 
-## Nushell (`modules/command/nushell.nix`, `config/nushell/`)
+## Nushell (`home.nix`, `config/nushell/`)
 
 `xdg.configFile` maps `config.nu` + `env.nu` (store copies — edit the
 repo source, see `docs/shell.md`). `config.nu`: no banner, `buffer_editor
@@ -39,7 +39,7 @@ zed`, sqlite history (`max_size 1_000_000`, `sync_on_enter`, `isolation`),
 `alias ai = atuin ai inline`. `env.nu`: `std/util path add` for
 `~/.local/bin` and `~/.cargo/bin`.
 
-## Bash (`modules/command/bash.nix`, `config/global/bashrc.sh`)
+## Bash (`home.nix`, `config/global/bashrc.sh`)
 
 Manages `~/.bashrc` from `bashrc.sh`: opencode bin on `PATH`, starship
 init, `zoxide init --cmd cd`, `alias ls=eza`. `~/.bashrc` must source
