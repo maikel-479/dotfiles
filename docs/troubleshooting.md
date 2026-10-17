@@ -13,9 +13,14 @@ This occurs on the first switch after a file enters management. The
 system generation still activates. Only the Home Manager files stay
 unchanged.
 
-`flake.nix` sets `home-manager.backupFileExtension = "backup"`. The
-next activation moves each existing file to `*.backup` and links the
-managed copy. Delete the `*.backup` files after verification.
+`flake.nix` sets `home-manager.backupCommand = "true"`. The move to
+`*.backup` is then a no-op, and the activation links the managed copy
+in place.
+
+Do not set `backupFileExtension` for this. Zen writes `~/.gtkrc-2.0` on
+every run. The first activation moves that file to `*.backup`, and the
+next activation fails again because the backup exists. A file that the
+browser rewrites always returns to this error.
 
 ## `undefined variable 'inputs'`
 
@@ -179,6 +184,60 @@ nix build .#nixosConfigurations.volundr.config.system.build.toplevel --dry-run
 The last command prints the full build plan. It shows how many
 derivations the build produces and how many it fetches. Use it to
 confirm the effect of a change before a commit.
+
+## Plasma boots to a blank screen
+
+The session starts, the password works, and the display stays black.
+
+```
+kwin_wayland: Failed to load overview: .../DesktopBar.qml: module "kvantum" is not installed
+plasmashell: Error loading the wallpaper ... ImageStackView.qml: module "kvantum" is not installed
+```
+
+Check the Qt style Stylix selected:
+
+```bash
+grep -E "QT_STYLE_OVERRIDE|QT_QPA_PLATFORMTHEME" ~/.config/environment.d/10-home-manager.conf
+```
+
+`QT_STYLE_OVERRIDE=kvantum` is the cause. Kvantum provides a Qt *widget*
+style plugin (`libkvantum.so`) but no QML module, so Qt Quick Controls
+cannot resolve it and every Plasma surface fails to load.
+
+**Do not fix this by installing the Kvantum package.** It is already
+installed, and installing it again changes nothing — the widget plugin and
+the QML module are different things. Confirm with:
+
+```bash
+find "$(readlink -f /etc/profiles/per-user/$USER/lib/qt-6/plugins/styles/libkvantum.so | cut -d/ -f1-5)" -name '*.qml'
+```
+
+The real cause is `targets.qt.enable = false` in `modules/stylix.nix`.
+Stylix gates its desktop auto-detection behind that option, so disabling it
+leaves `targets.qt.platform` at the `qtct` default, which maps to Kvantum.
+Home Manager keeps its own `enable` (`autoEnable = nixosConfig != null`), so
+it stays on and applies the broken style.
+
+Remove the option and let Stylix detect Plasma. Override
+`targets.qt.platform` only when the detected value is wrong. Verify before
+rebuilding:
+
+```bash
+nix eval --impure --expr '
+  let f = builtins.getFlake "git+file:///home/maikel/.config/system";
+  in f.nixosConfigurations.volundr.config.home-manager.users.maikel.qt.style.name'
+```
+
+`"breeze"` is correct for Plasma. The value only reaches your session after
+a successful `switch`, since the environment file is generated then.
+
+## `undefined variable 'kvantum'` in `pkgs.nix`
+
+nixpkgs has no top-level `kvantum` attribute. Use the namespaced one:
+
+```nix
+qt6Packages.qtstyleplugin-kvantum
+```
 
 ## Rollback
 

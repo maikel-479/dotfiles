@@ -23,6 +23,10 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    stylix = {
+      url = "github:nix-community/stylix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     toofan = {
       url = "github:vyrx-dev/toofan";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -32,8 +36,10 @@
   outputs =
     {
       self,
+      stylix,
       nixpkgs,
       home-manager,
+      zen-browser,
       ...
     }@inputs:
     {
@@ -41,6 +47,7 @@
         system = "x86_64-linux";
         specialArgs = { inherit inputs; };
         modules = [
+          stylix.nixosModules.stylix
           ./configuration.nix
           home-manager.nixosModules.home-manager
           {
@@ -48,7 +55,14 @@
               useGlobalPkgs = true;
               useUserPackages = true;
               sharedModules = [ inputs.zen-browser.homeModules.beta ];
-              backupFileExtension = "backup";
+              # Zen writes ~/.gtkrc-2.0 on every run, and Home Manager
+              # refuses to overwrite a file it did not create. With only
+              # backupFileExtension set, the first activation moved that
+              # file to *.backup and every later activation then failed
+              # because the backup already existed. backupCommand replaces
+              # the move with a no-op, so activation always succeeds.
+              # Managed sources live in git, so no backup is needed.
+              backupCommand = "true";
               extraSpecialArgs = { inherit inputs; };
               users.maikel = import ./home.nix;
             };

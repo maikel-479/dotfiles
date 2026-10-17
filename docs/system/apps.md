@@ -31,6 +31,14 @@ Adopts `profiles."Default Profile"` (`path "63fjfzf6.Default Profile"`,
 `isDefault`) so settings land in the daily profile; `sine.enable`.
 Mod IDs: https://github.com/sineorg/store/tree/main/mods.
 
+`unwrappedPackage` supplies the `beta-unwrapped` derivation to drop the
+Sine bootloader from the package. That bootloader is `config.js` in
+`lib/zen-bin-*`, and it runs at every start, including with
+`--safe-mode` and with an empty profile. Symptom of the defect: the
+process starts, draws no window, and never exits. The Sine engine and
+mod files under `chrome/` remain, so mods still apply. The Sine
+section in Settings is gone.
+
 ## Nushell (`home.nix`, `config/nushell/`)
 
 `xdg.configFile` maps `config.nu` + `env.nu` (store copies — edit the
