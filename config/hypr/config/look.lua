@@ -15,7 +15,7 @@ hl.config({
 
         allow_tearing = false,
 
-        layout = "master",
+        layout = "scrolling",
     },
 
     decoration = {
@@ -95,7 +95,7 @@ hl.config({
 hl.config({
     master = {
         mfact      = 0.55,
-        new_status = "slave",
+        -- new_status = "slave",
         orientation = "left",
         focus_master_on_close = true,
     },

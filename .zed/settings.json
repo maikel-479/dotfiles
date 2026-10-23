@@ -1,5 +1,11 @@
 // See docs/zed/settings.md. Project-local: `hl` is injected at runtime by Hyprland.
 {
+  "indent_guides": {
+    "background_coloring": "disabled",
+    "coloring": "indent_aware"
+  },
+  "hard_tabs": false,
+  "tab_size": 4,
   "lsp": {
     "lua-language-server": {
       "settings": {

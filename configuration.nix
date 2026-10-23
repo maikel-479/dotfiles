@@ -1,5 +1,10 @@
 # See docs/system/configuration.md.
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   locale = "en_US.UTF-8";
 in
@@ -7,11 +12,12 @@ in
   imports = [
     ./hardware-configuration.nix
     ./modules/desktop/nvidia.nix
-    ./modules/fonts.nix
+    ./modules/stylix.nix
     ./modules/desktop/plasma.nix
     ./modules/desktop/hyprland.nix
     ./modules/zed.nix
     ./modules/zen-browser.nix
+    ./modules/dev.nix
     ./pkgs.nix
   ];
 
@@ -36,12 +42,19 @@ in
     # firewall.enable = false;
   };
 
-
   time.timeZone = "Africa/Lagos";
 
   i18n = {
     defaultLocale = locale;
 
+    # en_US.UTF-8 everywhere, no en_NG. Two reasons:
+    # 1. Plasma wrote `LANG=en_NG` into `~/.config/plasma-localerc`, and
+    #    that per-user override beats `/etc/locale.conf` for every session.
+    # 2. The `en_NG/UTF-8` entry in the glibc locale archive does not load:
+    #    `setlocale(LC_ALL, "en_NG")` fails with ENOENT even though the name
+    #    is in the archive, so every session warned with
+    #    "cannot change locale (en_NG): No such file or directory".
+    # The Plasma override is reset to en_US.UTF-8 in `plasma-localerc`.
     extraLocales = [
       "${locale}/UTF-8"
       "C.UTF-8/UTF-8"
@@ -101,6 +114,10 @@ in
     extraGroups = [
       "networkmanager"
       "wheel"
+      # brightnessctl's udev rule chgrp's /sys/class/backlight/*/brightness
+      # to `video`; without this the XF86MonBrightness* binds fail with
+      # "Permission denied".
+      "video"
     ];
   };
 
@@ -156,7 +173,6 @@ in
   # };
 
   # services.openssh.enable = true;
-
 
   # system.copySystemConfiguration = true;
 

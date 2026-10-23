@@ -1,5 +1,7 @@
 // See docs/zed/settings.md.
 {
+  "format_on_save": "modifications",
+  "tab_size": 4,
   "agent": {
     "default_model": {
       "provider": "opencode",
@@ -28,9 +30,9 @@
     "dark": "Hadal Midnight"
   },
   "icon_theme": {
-    "mode": "dark",
-    "light": "Hadal Shallows",
-    "dark": "Hadal Midnight"
+    "mode": "light",
+    "light": "Hadal Midnight",
+    "dark": "Hadal Deep"
   },
   "vim_mode": true,
   "vim": {
@@ -50,7 +52,7 @@
     "show_diagnostics": "off"
   },
   "edit_predictions": {
-    "provider": "copilot"
+    "provider": "mercury"
   },
   "show_edit_predictions": false,
   "cursor_blink": true,
@@ -63,6 +65,7 @@
     "file_icons": true
   },
   "terminal": {
+    "font_family": "GeistMono Nerd Font Mono",
     "toolbar": {
       "breadcrumbs": false
     },
@@ -72,7 +75,7 @@
   "agent_servers": {
     "Opencode": {
       "default_config_options": {
-        "model": "opencode/muse-spark-1.3"
+        "model": "opencode/glm-5.3-flash-free"
       },
       "command": "/home/maikel/.opencode/bin/opencode2",
       "args": ["acp"],

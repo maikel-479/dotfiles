@@ -1,0 +1,93 @@
+# <type>(<scope>): <subject> (Max 50 characters)
+# |<----  Using a Maximum Of 50 Characters  ---->|
+
+
+# Explain why this change is being made
+# |<----   Try To Limit Each Line to a Maximum Of 72 Characters   ---->|
+
+# Provide links or keys to any relevant tickets, articles or other resources
+# Example: GitHub issue #23
+
+# --- COMMIT END ---
+# Type can be:
+#    feat     (new feature)
+#    fix      (bug fix)
+#    refactor (refactoring code without changing functionality)
+#    style    (formatting, missing semi colons, etc; no code change)
+#    docs     (changes to documentation)
+#    test     (adding or refactoring tests; no production code change)
+#    chore    (updating build tasks, package manager configs, etc)
+#    perf     (performance improvements)
+#    ci       (continuous integration related)
+#    build    (build system or external dependencies)
+#    revert   (reverting a previous commit)
+# --------------------
+# Scope is optional and can be anything specifying the place of the commit change.
+# Examples: auth, api, ui, database, config, etc.
+# --------------------
+# Subject line (first line):
+#   * Use imperative mood ("Add feature" not "Added feature")
+#   * Don't capitalize first letter
+#   * No period at the end
+#   * Maximum 50 characters
+# --------------------
+# Body:
+#   * Explain WHAT and WHY (not HOW - code shows that)
+#   * Wrap at 72 characters
+#   * Separate subject from body with a blank line
+#   * Use bullet points with a hyphen or asterisk
+# --------------------
+# Footer (optional):
+#   * Reference issues: "Fixes #123" or "Closes #123"
+#   * Breaking changes: "BREAKING CHANGE: description"
+#   * Reviewed-by: Name <email>
+#   * Refs: #123
+# --------------------
+# Remember:
+#   * If applied, this commit will <subject line>
+#   * Answer: Why is this change necessary?
+#   * Answer: How does it address the issue?
+#   * Answer: What side effects does this change have?
+# --------------------
+# Examples:
+#
+# feat(auth): add OAuth2 login support
+#
+# Implement OAuth2 authentication flow to allow users to login
+# using their social media accounts. This addresses user feedback
+# requesting easier login options.
+#
+# - Add OAuth2 client configuration
+# - Create callback handler for token exchange
+# - Update login UI with social login buttons
+#
+# Closes #234
+#
+# --------------------
+#
+# fix(api): prevent race condition in user creation
+#
+# Add mutex lock to user creation endpoint to prevent duplicate
+# users when multiple requests arrive simultaneously.
+#
+# The race condition occurred when:
+# - Multiple requests hit the endpoint at once
+# - Database uniqueness check wasn't atomic
+# - First request hadn't completed before second started
+#
+# Fixes #456
+#
+# --------------------
+#
+# docs: update README with new installation steps
+#
+# --------------------
+#
+# refactor(database)!: migrate from MongoDB to PostgreSQL
+#
+# BREAKING CHANGE: Database schema has completely changed.
+# All existing data must be migrated using the provided migration script.
+#
+# Migration guide: docs/migration-to-postgres.md
+#
+# Refs: #789

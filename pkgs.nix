@@ -14,9 +14,14 @@
 
     nushell
     kitty
-    starship
+
+    # Kvantum manager and themes. The attribute is `qtstyleplugin-kvantum`
+    # under `qt6Packages`; a bare `kvantum` does not exist in nixpkgs and
+    # fails evaluation with "undefined variable 'kvantum'".
+    qt6Packages.qtstyleplugin-kvantum
 
     bat
+    chafa
     fd
     delta
     ripgrep
@@ -30,6 +35,8 @@
     yaziPlugins.git
     fastfetch
     github-cli
+    tmux
+    herdr
 
     aria2 # cmd: aria2c
 

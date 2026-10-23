@@ -27,7 +27,18 @@ Allowed: `grim` + `xdg-desktop-portal-hyprland` for `screencopy`
 
 ## Autostart
 
-Ref: https://wiki.hypr.land/Configuring/Basics/Autostart/. Currently a
-template only — uncomment and adapt the `hyprland.start` handler for
-notification daemons, status bars, or launch-on-login apps
-(`nm-applet`, `waybar & hyprpaper & firefox` in the example).
+Ref: https://wiki.hypr.land/Configuring/Basics/Autostart/. A template for
+launch-on-login apps (notification daemons, status bars,
+`nm-applet`, `waybar & hyprpaper & firefox`) remains commented out.
+
+The `hyprland.start` handler is **live** for one purpose: starting
+`nixos-fake-graphical-session.target`, which is what activates
+`graphical-session.target` and with it
+`xdg-desktop-portal.service`. The handler is not a launcher — it issues
+`systemctl --user start nixos-fake-graphical-session.target` and imports
+the session environment so the portal selects the Hyprland backend. The
+target is inactive otherwise, so the portal never starts and Zed cannot
+open files. Use the *fake* target: `graphical-session.target` itself
+carries `RefuseManualStart=yes` and refuses a direct start. See
+`docs/troubleshooting.md` for the full diagnosis. Do not remove the
+handler.

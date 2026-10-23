@@ -68,6 +68,21 @@ system.
 `kate` is absent from that list. The Plasma module installs it
 system-wide. A second entry duplicates it.
 
+`devenv` also lives in `users.users.maikel.packages`, from
+`modules/dev.nix`. `direnv` is in no list: `programs.direnv`
+installs it into the system profile itself. Do not add it to
+`pkgs.nix` as well — see [system/dev.md](system/dev.md).
+
+Never add a language runtime (`nodejs`, `python3`, `rustc`) for a
+project's benefit. Projects pin their own dependencies in their own
+flake, and a system-wide copy shadows that pin. `modules/dev.nix`
+deliberately installs none.
+
+If a tool is installed by hand with `nix profile install` and also
+belongs in this configuration, remove the profile copy after
+activating. `~/.nix-profile` precedes the system profile in `PATH`,
+so it silently wins, and it survives a rebuild.
+
 ## Build parallelism
 
 ```nix

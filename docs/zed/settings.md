@@ -19,7 +19,7 @@ Two faces on purpose:
 - `ui_font_family = "Lilex"` — proportional, covers chrome (tabs, project
   panel, menus).
 - `buffer_font_family = "Lilex Nerd Font Mono"` — Nerd Font build so editor
-  glyphs and file icons resolve. Installed via `modules/fonts.nix`.
+  glyphs and file icons resolve. Installed via `modules/stylix.nix`.
 
 Sizes: UI 16, buffer 15. Ref: https://zed.dev/docs/configuring-zed
 (`buffer_font_family`, `ui_font_family`).

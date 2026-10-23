@@ -7,22 +7,31 @@ https://search.nixos.org/options, `nixos-help`. Full option index in
 
 ## Imports
 
-Hardware scan, `modules/fonts.nix`, `pkgs.nix`, desktops
-(`plasma` active; `hyprland` ready — add to `imports` for SDDM choice;
-`gnome` present inactive), `nvidia`, `zed`, `zen-browser`,
-`command/nushell`, `command/bash`. See `docs/system/desktop.md`,
-`docs/system/apps.md`, `docs/system/nvidia.md`.
+Hardware scan, `modules/stylix.nix`, `pkgs.nix`, desktops
+(`plasma` and `hyprland` active; `gnome` present inactive), `nvidia`,
+`zed`, `zen-browser`, `dev`. See `docs/system/desktop.md`,
+`docs/system/apps.md`, `docs/system/nvidia.md`,
+[docs/system/dev.md](dev.md).
 
 ## Boot, networking, locale
 
-- `systemd-boot` + EFI variables; `configurationLimit 10`.
+- GRUB (EFI, `nodev`, os-prober) + EFI variables; `configurationLimit 10`.
 - Host `volundr`. Wi-Fi via NetworkManager with wpa_supplicant backend;
   nixpkgs enables `networking.wireless` itself for this (manages nothing,
   no conflict). Only set `networking.wireless.networks` alongside
   NetworkManager for unmanaged interfaces, else evaluation fails. Proxy
   keys kept as commented template. `networkmanager.enable = true`.
-- Time `Africa/Lagos`. Locale `en_US.UTF-8` + `en_NG`, `C.UTF-8`;
+- Time `Africa/Lagos`. Locale `en_US.UTF-8` + `C.UTF-8`;
   per-category `LC_*` overrides in `extraLocaleSettings`.
+  `en_US.UTF-8` all the way — no `en_NG`. Plasma had written
+  `LANG=en_NG` into `~/.config/plasma-localerc`, and that per-user
+  override beats `/etc/locale.conf` for every session, so every process
+  warned with `cannot change locale (en_NG): No such file or directory`.
+  The `en_NG/UTF-8` archive entry did not even load: `setlocale(LC_ALL,
+  "en_NG")` failed with ENOENT although the name was in the archive.
+  `plasma-localerc` and `user-dirs.locale` are both set to `en_US.UTF-8`;
+  a Plasma session started before that change still carries `LANG=en_NG`
+  until logout.
 
 ## Hardware and desktop services
 

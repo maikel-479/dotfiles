@@ -1,0 +1,6 @@
+# Local secrets; never commit.
+.env
+
+# Nix build result symlinks are machine-local artifacts.
+result
+result-*

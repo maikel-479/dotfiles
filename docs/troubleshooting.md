@@ -239,6 +239,145 @@ nixpkgs has no top-level `kvantum` attribute. Use the namespaced one:
 qt6Packages.qtstyleplugin-kvantum
 ```
 
+## Zed: extension install fails with `libtinfo.so.6`
+
+```
+Failed to install dev extension: compiling grammar '<name>'
+failed to compile <name> parser with clang:
+  ~/.local/share/zed/extensions/build/wasi-sdk/bin/clang:
+  error while loading shared libraries: libtinfo.so.6: cannot open shared
+  object file: No such file or directory
+```
+
+Zed's bundled WASI SDK `clang` is not Nix-patched, so it cannot load
+`libstdc++.so.6` or `libtinfo.so.6`. `LD_LIBRARY_PATH` does not help — Zed
+clears it before starting the server. See
+[zed/extensions.md](zed/extensions.md) for the RPATH fix.
+
+## Zed: `Could not activate remote peer 'org.freedesktop.portal.Desktop'`
+
+```
+org.freedesktop.zbus.Error: Could not activate remote peer
+'org.freedesktop.portal.Desktop': startup job failed
+```
+
+Zed opens files and resolves links through the desktop portal. The portal
+is not running, so that name is absent from the session bus.
+
+The package is installed and present in the system closure. That is not
+the fault. `xdg-desktop-portal.service` fails on every attempt:
+
+```bash
+journalctl --user -u xdg-desktop-portal.service
+```
+
+```
+xdg-desktop-portal.service: Job xdg-desktop-portal.service/start failed
+with result 'dependency'.
+```
+
+`Dependency failed` means the job never reached the binary. Two
+properties of the unit cause it.
+
+**`Requisite=graphical-session.target`.** `Requisite` fails the start
+job outright when the target is not *already* active — unlike `Requires`,
+it does not pull the target in and wait. Check it:
+
+```bash
+systemctl --user is-active graphical-session.target
+```
+
+It reports `inactive`, because Hyprland can run outside a
+display-manager session and nothing then ever activates the target. The
+target carries `RefuseManualStart=yes`, so it cannot simply be started
+by name:
+
+```
+Failed to start graphical-session.target: Operation refused, unit
+graphical-session.target may be requested by dependency only
+```
+
+**No `[Install]` section.** The unit has none, and no symlink exists in
+any `.wants/` directory:
+
+```bash
+systemctl --user cat xdg-desktop-portal.service | grep -A2 '\[Install\]'
+find /etc/systemd/user ~/.config/systemd/user -name '*xdg-desktop-portal*'
+```
+
+So nothing requests the service even once the target is active. The
+obvious `systemctl --user enable` does not help either — it reports
+`The unit files have no installation config`.
+
+### The fix
+
+Start **`nixos-fake-graphical-session.target`**, not
+`graphical-session.target`. NixOS defines it in
+`nixos/modules/services/x11/display-managers/default.nix` as
+`BindsTo=graphical-session.target`, and a `BindsTo` dependency *is* a
+valid start request — so it activates the real target while
+`RefuseManualStart=yes` still blocks a direct manual start. Do not
+override `RefuseManualStart` to work around this; the supported target
+already exists.
+
+NixOS deliberately excludes Hyprland from its `fakeSession` wrapper,
+which treats `Hyprland` as systemd-aware and expects the session to
+establish the target itself (as UWSM does). Starting Hyprland directly
+from a TTY bypasses that, so the session must do it.
+
+`config/hypr/config/auto.lua` runs the start on `hyprland.start`, and
+imports the session environment first so the portal loads the **Hyprland**
+backend instead of falling back to GTK:
+
+```lua
+hl.on("hyprland.start", function ()
+  hl.exec_cmd("systemctl --user import-environment XDG_CURRENT_DESKTOP XDG_SESSION_TYPE "
+    .. "WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE DISPLAY")
+  hl.exec_cmd("systemctl --user start nixos-fake-graphical-session.target")
+end)
+```
+
+The one declaration this needs is in
+`modules/desktop/hyprland.nix`, supplying the request that the missing
+`[Install]` section would otherwise provide:
+
+```nix
+systemd.user.targets.graphical-session.unitConfig.Wants = [
+  "xdg-desktop-portal.service"
+];
+```
+
+Verify:
+
+```bash
+systemctl --user is-active graphical-session.target xdg-desktop-portal.service
+dbus-send --session --dest=org.freedesktop.DBus --print-reply \
+  --type=method_call /org/freedesktop/DBus org.freedesktop.DBus.ListNames |
+  grep org.freedesktop.portal.Desktop
+```
+
+Both units report `active`, the bus lists the name, and the
+`xdg-desktop-portal-hyprland` and `-gtk` backends run alongside it.
+
+**Do not leave a hand-written drop-in in
+`~/.config/systemd/user/graphical-session.target.d/`.** A user unit in
+`~/.config/systemd/user` takes precedence over the identical unit in
+`/etc/systemd/user`, so it silently shadows the one NixOS generates.
+Remove it once the flake has been switched. Verify which file is in
+effect:
+
+```bash
+systemctl --user cat graphical-session.target | grep -i 'override\|drop'
+```
+
+**The session does not run under UWSM even though `withUWSM = true`** in
+`modules/desktop/hyprland.nix`. No UWSM variable is present in the
+`systemd --user` environment, and the Hyprland process is a direct child
+of the tty rather than of `uwsm`. Launching the session as
+`uwsm app -- Hyprland` is the supported route, and UWSM would then
+establish the graphical session itself — which may remove the need for
+the handler in `auto.lua` entirely. This has not been tested.
+
 ## Rollback
 
 ```bash

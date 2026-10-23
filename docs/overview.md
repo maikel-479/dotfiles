@@ -12,7 +12,8 @@ lives in the pages below.
 | `configuration.nix` | [system/configuration.md](system/configuration.md): boot, network, locale, shells, Nix tuning |
 | `home.nix` | [system/home.md](system/home.md): dotfiles, Hyprland live link, session vars |
 | `modules/desktop/nvidia.nix` | [system/nvidia.md](system/nvidia.md): RTX 5050 + iGPU, PRIME offload |
-| `modules/desktop/hyprland.nix`, `plasma.nix`, `gnome.nix`, `modules/fonts.nix` | [system/desktop.md](system/desktop.md) |
+| `modules/desktop/hyprland.nix`, `plasma.nix`, `gnome.nix`, `modules/stylix.nix` | [system/desktop.md](system/desktop.md) |
+| `modules/dev.nix` | [system/dev.md](system/dev.md): per-project dev shells — direnv, nix-direnv, devenv |
 | `modules/zed.nix`, `modules/zen-browser.nix`, `config/nushell/`, `config/global/` | [system/apps.md](system/apps.md) |
 
 ## Zed (`docs/zed/`)
@@ -22,6 +23,8 @@ lives in the pages below.
 `settings.json` key (fonts, theme, vim, predictions, agent ACP, proxy).
 [zed/keymap.md](zed/keymap.md) documents every `keymap.json` section
 (`, ` leader, `u` prefix, docks, git panel).
+[zed/extensions.md](zed/extensions.md) covers dev-extension installs and the
+NixOS fix for the WASI SDK grammar build failing on `libtinfo.so.6`.
 
 ## Hyprland (`docs/hypr/`)
 
@@ -33,11 +36,11 @@ Live-linked `config/hypr/` (no rebuild; see [system/home.md](system/home.md)).
 
 ## Legacy short versions
 
-**`flake.nix`** declares the inputs (nixpkgs, Home Manager, Zed, Zen
-Browser, Quickshell). It defines the `volundr` system. It lists the
-modules that form the system. A new file must enter this list, or enter
-the list of another module. The file must also enter git tracking.
-Flakes ignore files without git tracking.
+**`flake.nix`** declares the inputs (nixpkgs, Home Manager, Stylix,
+Zed, Zen Browser, Quickshell, Darkly, Toofan). It defines the `volundr`
+system. It lists the modules that form the system. A new file must enter
+this list, or enter the list of another module. The file must also enter
+git tracking. Flakes ignore files without git tracking.
 
 **`configuration.nix`** is the system configuration: bootloader,
 networking, audio, user account, fonts, login shell. It imports
@@ -51,14 +54,13 @@ possible only if the file declares `inputs` in its own argument list.
 **`home.nix`** is the Home Manager configuration: dotfiles and
 session variables. It must not contain packages — see
 [packages.md](packages.md). Shell dotfiles (`config/nushell/`,
-`config/global/bashrc.sh`) are wired directly here, with sources in
+`config/global/bashrc`) are wired directly here, with sources in
 `config/`.
 
 **`modules/desktop/`** contains one file for each desktop session.
-`plasma.nix` (SDDM + Plasma 6) is imported and active. `hyprland.nix`
-is ready but not imported. Add it to `imports` in `configuration.nix`
-to offer both sessions at SDDM login. `gnome.nix` (GDM + GNOME) is
-present but not active.
+`plasma.nix` (SDDM + Plasma 6) and `hyprland.nix` (SDDM + Hyprland)
+are both imported and active. `gnome.nix` (GDM + GNOME) is present but
+not active.
 
 **`modules/zed.nix`** holds the Zed editor setup: the Nix language
 servers and formatters that Zed calls, and the managed Zed
@@ -68,9 +70,11 @@ configuration files from `config/zed/`.
 flake's Home Manager module. It adopts the existing daily profile
 and turns on the Sine engine. Mod IDs come from the Sine store.
 
-**`modules/command/tools/starship.nix`** is currently not imported
-and therefore inactive. Either import it or remove it — see
-[system/apps.md](system/apps.md).
+**`modules/dev.nix`** enables `direnv` with `nix-direnv`, so each
+project's own `flake.nix` / `devenv.nix` loads on `cd`, and installs
+`devenv` for the user. No language runtime goes in the system
+profile — projects pin their own. See
+[system/dev.md](system/dev.md).
 
 **`hardware-configuration.nix`** comes from the installer. Do not change it.
 

@@ -10,6 +10,18 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     zed.url = "github:zed-industries/zed";
+    # Darkly Qt style for Plasma; used by modules/desktop/plasma.nix.
+    # inputs.nixpkgs.follows is required: without it Darkly pins its own
+    # nixpkgs, which flake.lock had stuck on a March 2025 revision
+    # (5e5402ecbcb2). That built darkly6.so against Qt 6.8.2 while this
+    # system runs Qt 6.11.2, and Qt6 plugins are locked to the Qt minor
+    # they were compiled against, so the style could never load and any
+    # app that selected it aborted. Following the system nixpkgs keeps
+    # Darkly on the same Qt/KF6 as Plasma.
+    darkly = {
+      url = "github:Bali10050/Darkly";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";

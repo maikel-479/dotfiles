@@ -33,10 +33,15 @@ in
     "nushell/config.nu".source = ./config/nushell/config.nu;
     "nushell/env.nu".source = ./config/nushell/env.nu;
     "starship.toml".source = ./config/starship.toml;
+    "git/config".source = ./config/git/config;
+    "git/commit-template.txt".source = ./config/git/commit-template.txt;
   };
 
   programs = {
     home-manager.enable = true;
+    # `programs.git` is intentionally off: enabling it makes Home Manager
+    # write its own ~/.config/git/config, which would collide with the
+    # managed file above. Git itself comes from pkgs.nix.
     # starship.enable = true;
   };
 }

@@ -47,10 +47,11 @@ zed`, sqlite history (`max_size 1_000_000`, `sync_on_enter`, `isolation`),
 `alias ai = atuin ai inline`. `env.nu`: `std/util path add` for
 `~/.local/bin` and `~/.cargo/bin`.
 
-## Bash (`home.nix`, `config/global/bashrc.sh`)
+## Bash (`home.nix`, `config/global/bashrc`)
 
-Manages `~/.bashrc` from `bashrc.sh`: opencode bin on `PATH`, starship
-init, `zoxide init --cmd cd`, `alias ls=eza`. `~/.bashrc` must source
-`/etc/bashrc` for NixOS aliases in terminals — see `docs/shell.md`.
-First activation backs up the unmanaged file (`backupFileExtension`, see
-`docs/system/flake.md` + troubleshooting).
+Manages `~/.bashrc` from `bashrc`: opencode bin on `PATH`, starship
+init, `zoxide init --cmd cd`, `alias ls=eza`. The file sources
+`/etc/bashrc` for NixOS aliases and `programs.bash.interactiveShellInit`
+hooks in terminals — see `docs/shell.md`.
+First activation replaces the unmanaged file (the `backupCommand` no-op,
+see `docs/system/flake.md` + troubleshooting).

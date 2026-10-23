@@ -9,6 +9,11 @@ $env.config = {
   }
 }
 
+# starship is installed with `cargo install` because the prompt timeout fix
+# is not in nixpkgs; it is intentionally not in `pkgs.nix`. The PATH entry
+# below makes the cargo copy win over any system copy.
+$env.PATH = ($env.PATH | prepend $"($env.HOME)/.cargo/bin")
+
 alias ai = atuin ai inline
 
 source ~/.local/share/nushell/vendor/autoload/completion/atuin.nu

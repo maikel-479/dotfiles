@@ -1,8 +1,20 @@
+# Load NixOS's system-wide interactive shell setup. It is not sourced
+# automatically for a Home Manager-provided ~/.bashrc, and without it
+# `programs.bash.interactiveShellInit` hooks (direnv) and the NixOS
+# aliases never run in terminals.
+[ -f /etc/bashrc ] && . /etc/bashrc
+
 export PATH=/home/maikel/.opencode/bin:$PATH
-eval -- "$(/run/current-system/sw/bin/starship init bash --print-full-init)"
+export PATH=/home/maikel/.mimocode/bin:$PATH
+# starship is installed with `cargo install` because the prompt timeout fix
+# is not in nixpkgs; it is intentionally not in `pkgs.nix`. The PATH entry
+# below makes the cargo copy win over any system copy.
+export PATH="$HOME/.cargo/bin:$PATH"
+eval -- "$(/home/maikel/.cargo/bin/starship init bash --print-full-init)"
 eval "$(zoxide init --cmd cd bash)"
 eval "$(atuin init bash --disable-up-arrow)"
 eval "$(atuin gen-completions --shell bash)"
+. "/home/maikel/.config/vite-plus/env"
 
 alias ls=eza
 alias oc=opencode2
@@ -11,3 +23,4 @@ alias config="nvim /home/${USER}/.config/system/config/global/bashrc"
 alias reload="source /home/${USER}/.config/system/config/global/bashrc"
 alias gc="git clone --recurse-submodules"
 alias y=yazi
+[ ! -f "$HOME/.x-cmd.root/X" ] || . "$HOME/.x-cmd.root/X"
