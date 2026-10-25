@@ -37,10 +37,17 @@
     github-cli
     tmux
     herdr
+    uv
+    uv-sort
+
+    # AI agents
+    mistral-vibe
 
     aria2 # cmd: aria2c
+    vlc
 
     libreoffice
+    appflowy
 
     inputs.zed.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.toofan.packages.${pkgs.stdenv.hostPlatform.system}.default
