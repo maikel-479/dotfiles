@@ -14,6 +14,7 @@
 
     nushell
     kitty
+    ghostty
 
     # Kvantum manager and themes. The attribute is `qtstyleplugin-kvantum`
     # under `qt6Packages`; a bare `kvantum` does not exist in nixpkgs and
@@ -40,11 +41,10 @@
     uv
     uv-sort
 
-    # AI agents
-    mistral-vibe
-
     aria2 # cmd: aria2c
     vlc
+    mpv
+    ffmpeg
 
     libreoffice
     appflowy

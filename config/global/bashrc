@@ -14,6 +14,7 @@ eval -- "$(/home/maikel/.cargo/bin/starship init bash --print-full-init)"
 eval "$(zoxide init --cmd cd bash)"
 eval "$(atuin init bash --disable-up-arrow)"
 eval "$(atuin gen-completions --shell bash)"
+eval "$(rex completion bash)"
 . "/home/maikel/.config/vite-plus/env"
 
 alias ls=eza
@@ -24,3 +25,14 @@ alias reload="source /home/${USER}/.config/system/config/global/bashrc"
 alias gc="git clone --recurse-submodules"
 alias y=yazi
 [ ! -f "$HOME/.x-cmd.root/X" ] || . "$HOME/.x-cmd.root/X"
+
+# NvChad in ~/.config/nvimrc. NVIM_APPNAME makes nvim use that config plus
+# ~/.local/{share,state}/nvimrc and ~/.cache/nvimrc, leaving ~/.config/nvim alone.
+alias chad='NVIM_APPNAME=nvimrc nvim'
+
+# npm publish auth: export the personal secrets file (NPM_TOKEN_API_KEY etc.)
+if [ -f "$HOME/.config/system/.env" ]; then
+  set -a
+  . "$HOME/.config/system/.env"
+  set +a
+fi

@@ -14,6 +14,7 @@ in
     nil
     nixfmt
     python315FreeThreading
+    lua-language-server
   ];
 
   home-manager.users.maikel.xdg.configFile = {

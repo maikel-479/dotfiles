@@ -30,9 +30,9 @@
     "dark": "Hadal Midnight"
   },
   "icon_theme": {
-    "mode": "light",
+    "mode": "dark",
     "light": "Hadal Midnight",
-    "dark": "Hadal Deep"
+    "dark": "Hadal Midnight"
   },
   "vim_mode": true,
   "vim": {
@@ -73,6 +73,9 @@
     "blinking": "on"
   },
   "agent_servers": {
+    "mistral-vibe": {
+      "type": "registry"
+    },
     "Opencode": {
       "default_config_options": {
         "model": "opencode/glm-5.3-flash-free"

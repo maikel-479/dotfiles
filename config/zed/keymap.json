@@ -216,4 +216,11 @@
   //     "ctrl-w q": "pane::CloseActiveItem"
   //   }
   // }
+
+  {
+      "context": "Workspace",
+      "unbind": {
+          "ctrl-r": "projects::OpenRecent",
+      },
+  }
 ]

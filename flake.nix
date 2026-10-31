@@ -43,6 +43,11 @@
       url = "github:vyrx-dev/toofan";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Rex (Superlogical's terminal multiplexer): server + CLI shipped as a
+    # release binary, so the channel's own nixpkgs pin is acceptable.
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
+    };
   };
 
   outputs =
@@ -66,7 +71,10 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
-              sharedModules = [ inputs.zen-browser.homeModules.beta ];
+              sharedModules = [
+                inputs.rex.homeManagerModules.default
+                inputs.zen-browser.homeModules.beta
+              ];
               # Zen writes ~/.gtkrc-2.0 on every run, and Home Manager
               # refuses to overwrite a file it did not create. With only
               # backupFileExtension set, the first activation moved that

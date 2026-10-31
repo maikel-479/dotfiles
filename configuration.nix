@@ -1,7 +1,7 @@
 # See docs/system/configuration.md.
 {
-  config,
-  lib,
+  # config,
+  # lib,
   pkgs,
   ...
 }:

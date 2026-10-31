@@ -37,6 +37,14 @@ in
     "git/commit-template.txt".source = ./config/git/commit-template.txt;
   };
 
+  # Rex (Superlogical's terminal multiplexer). Runs a personal server as a
+  # systemd user service ("systemctl --user start rex" to restart after
+  # "rex server stop"). The service stops at logout, ending its sessions;
+  # run "loginctl enable-linger" once to keep it alive while logged out.
+  programs.rex.enable = true;
+  services.rex.enable = true;
+  programs.ssh.enable = true;
+
   programs = {
     home-manager.enable = true;
     # `programs.git` is intentionally off: enabling it makes Home Manager
