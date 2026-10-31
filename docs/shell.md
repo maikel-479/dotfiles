@@ -1,8 +1,14 @@
 # Shell
 
+> This page was written for the NixOS `main` branch. Its first section
+> (`environment.shells`, SDDM, `sudo chsh`) describes that system; on
+> this branch the login shell is whatever the distro sets and Home
+> Manager only manages `~/.bashrc`. Everything about the nushell
+> configuration applies unchanged on both branches.
+
 ## Bash is the login shell, nushell is interactive
 
-`configuration.nix` sets:
+`configuration.nix` (NixOS `main` branch) sets:
 
 ```nix
 users.users.maikel.shell = pkgs.bash;

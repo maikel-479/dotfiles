@@ -9,61 +9,55 @@ cd ~/.config/system
 ## The three commands
 
 ```bash
-nix flake check                                # evaluation only, fast, no sudo
-nixos-rebuild dry-build --flake .#volundr      # full build, no activation, no sudo
-sudo nixos-rebuild switch --flake .#volundr    # build and activation, sudo is mandatory
+nix flake check                                     # evaluation only, fast
+nix build .#homeConfigurations.maikel.activationPackage   # full build, no activation
+nix run home-manager -- switch --flake .#maikel -b backup  # build and activate
 ```
 
 Use the commands in this order.
 
 1. Run `nix flake check`. It finds most defects (incorrect words,
    undefined variables, incorrect option names) in seconds.
-2. Run `nixos-rebuild dry-build --flake .#volundr`. It finds build
-   failures. It does not touch the live system.
-3. Run `sudo nixos-rebuild switch --flake .#volundr`. It activates
-   the new configuration.
+2. Run `nix build` on the activation package. It finds build failures
+   and does not touch the live home.
+3. Run the switch. It activates the new configuration — as your own
+   user, `sudo` never required.
 
-`sudo` is necessary only for `switch` and `rollback`. These commands
-write to `/boot`, `/etc`, and the system profile. All other commands
-run through the Nix daemon as your own user.
+`-b backup` moves existing unmanaged files aside on conflicts. Drop it
+once you know the activation is clean, or keep it permanently.
 
-## `--flake .#volundr` is mandatory
+## `--flake .#maikel` is mandatory
 
-`.` selects the flake in this directory. `#volundr` selects the
-`volundr` output from `nixosConfigurations`.
+`.` selects the flake in this directory. `#maikel` selects the
+`maikel` output from `homeConfigurations`.
 
-Without `--flake`, `nixos-rebuild` uses the legacy path. It searches
-for a configuration at the `nixos-config` entry in `NIX_PATH`. That
-entry is absent here. The result is this error:
-
+Without `--flake`, `home-manager` uses the legacy path and fails with
 ```
-error: file 'nixos-config' was not found in the Nix search path
+error: file 'home-manager/home.nix' was not found in the Nix search path
 ```
-
-This is the most common flake defect. The bare command never reads
-your flake.
+The bare command never reads your flake.
 
 ## Rollback
 
 ```bash
-sudo nixos-rebuild switch --rollback
+nix run home-manager -- switch --flake .#maikel --rollback
 ```
 
-Home Manager is part of the same system generation. The rollback
-thus reverts dotfiles and the nushell configuration with the system.
-This common generation is the main advantage of the NixOS module
-over a standalone Home Manager installation.
+Home Manager keeps one generation per generation, listed by
+`nix run home-manager -- generations`. The rollback restores dotfiles
+and packages together; there is no system generation here to pair it
+with (that pairing is the job of the `main` branch).
 
 ## How to update inputs
 
 ```bash
-nix flake update              # update all inputs
-nix flake update nixpkgs      # update one input
-sudo nixos-rebuild switch --flake .#volundr
+nix flake update                    # update all inputs
+nix flake update nixpkgs            # update one input
+nix run home-manager -- switch --flake .#maikel -b backup
 ```
 
 `nixpkgs` follows `nixos-unstable`, which tracks the master branch.
-`flake.lock` locks exact revisions. Ordinary rebuilds are thus
+`flake.lock` locks exact revisions. Ordinary switches are thus
 reproducible. `nix flake update` fetches the current master state.
 That state sometimes breaks the build. Roll back in that case.
 
@@ -72,8 +66,8 @@ Commit `flake.lock` after each update.
 ## Formatting
 
 ```bash
-nixfmt configuration.nix pkgs.nix home.nix flake.nix modules/*.nix modules/desktop/*.nix
-nixfmt --check configuration.nix                # verification without changes
+nixfmt flake.nix pkgs.nix home.nix modules/*.nix
+nixfmt --check flake.nix            # verification without changes
 ```
 
 Run `nixfmt` before each commit.
@@ -87,33 +81,29 @@ is this error:
 error: getting status of '.../pkgs.nix': No such file or directory
 ```
 
-If a module imports a new file, run `git add` on that file before
-a rebuild. The desktop modules in `modules/` arrived exactly this
-way. An imported but untracked file produces the same error.
+If a module imports a new file, run `git add` on that file before a
+switch — an imported but untracked file produces the same error.
 
 ## Garbage collection
+
+There is no NixOS timer on this branch, so collect by hand:
 
 ```bash
 nix store gc
 ```
 
-Collection is automatic each week. It deletes store paths that are
-unused for 14 days (`nix.gc` in `configuration.nix`). Old system
-generations stay valid for `--rollback`.
-
-`nix store gc` never deletes generations. To mimic the old
-`nix-collect-garbage -d`, wipe history first, then collect:
+`nix store gc` never deletes generations. To reclaim user profile
+history too:
 
 ```bash
-nix profile wipe-history                                        # user profile
-sudo nix profile wipe-history --profile /nix/var/nix/profiles/system  # system generations
+nix profile wipe-history --profile $HOME/.local/state/nix/profiles/home-manager
 nix store gc
 ```
 
 ## How to find options
 
 ```bash
-nix eval .#nixosConfigurations.volundr.config.home-manager.users.maikel  # value of an option
-nix eval .#nixosConfigurations.volundr.options.services.pipewire.enable.description  # its documentation
-man configuration.nix
+nix eval .#homeConfigurations.maikel.config.home.packages   # value of an option
+nix run home-manager -- config | head                        # build the option dump
+man home-manager-configuration.nix                           # its documentation
 ```

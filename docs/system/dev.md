@@ -14,14 +14,14 @@ programs.direnv = {
   nix-direnv.enable = true;
 };
 
-users.users.maikel.packages = [ pkgs.devenv ];
+home.packages = [ pkgs.devenv ];
 ```
 
 ### direnv
 
-`enable = true` puts `direnv` in `/run/current-system/sw/bin` by itself —
+`enable = true` puts `direnv` in the Home Manager profile by itself —
 do not also list it in `pkgs.nix`, that duplicates it. It also writes
-`/etc/direnv/direnvrc` and sets `DIRENV_CONFIG`.
+the direnvrc under the XDG config dir and sets `DIRENV_CONFIG`.
 
 `nix-direnv.enable = true` is **required here**, not an optimisation.
 
@@ -62,9 +62,10 @@ fails evaluation. There is no `dirtyState` option either;
 
 ### devenv
 
-`devenv` sits in `users.users.maikel.packages`, not in `pkgs.nix`
-(`docs/packages.md`). It belongs to this user and no system process
-calls it. See that page for the package-placement rule.
+`devenv` sits in `home.packages`, from `modules/dev.nix`, not
+directly in `pkgs.nix`. It belongs to this user only, and is
+documented with its module. See `docs/packages.md` for the placement
+rule across files.
 
 ## Project layout
 
@@ -105,10 +106,10 @@ container, CI).
 ## Interlock with the user profile
 
 While `devenv` was installed with `nix profile install`, it sat in
-`~/.nix-profile`, which precedes `/run/current-system/sw/bin` in
-`PATH`. A second copy in the user profile shadows the one this module
-installs and survives a rebuild, which makes version drift hard to
-spot. After activating this module, remove it:
+`~/.nix-profile`. A second copy in the hand-managed user profile
+shadows the one this module installs and survives a rebuild, which
+makes version drift hard to spot. After activating this module,
+remove it from the hand-managed profile:
 
 ```bash
 nix profile remove devenv
@@ -121,7 +122,7 @@ working one and fails silently on every `.envrc`.
 ## What is deliberately not here
 
 No language runtime, no `nodejs`, no build toolchain in `pkgs.nix`.
-A project pins its own dependencies, and a system-wide copy would
+A project pins its own dependencies, and a profile-wide copy would
 shadow that pin. Tools needed outside any project — `git`, `wget`,
 `git-lfs`, `neovim` — stay in the recovery set (`docs/packages.md`).
 

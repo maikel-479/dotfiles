@@ -1,18 +1,23 @@
 # Overview
 
 This document describes each file in this repository. Code files carry
-only a one-line pointer (e.g. `# See docs/system/flake.md`); rationale
+only a one-line pointer (e.g. `# See docs/system/apps.md`); rationale
 lives in the pages below.
 
-## System (`docs/system/`)
+This `nix` branch contains no NixOS configuration: `configuration.nix`,
+`hardware-configuration.nix`, and the desktop modules of the `main`
+branch do not exist here. The flake output is
+`homeConfigurations.maikel` — Home Manager only, for any system with
+Nix.
+
+## Flake
 
 | File | Docs |
 |---|---|
-| `flake.nix` | [system/flake.md](system/flake.md): inputs, Zed cache, outputs |
-| `configuration.nix` | [system/configuration.md](system/configuration.md): boot, network, locale, shells, Nix tuning |
-| `home.nix` | [system/home.md](system/home.md): dotfiles, Hyprland live link, session vars |
-| `modules/desktop/nvidia.nix` | [system/nvidia.md](system/nvidia.md): RTX 5050 + iGPU, PRIME offload |
-| `modules/desktop/hyprland.nix`, `plasma.nix`, `gnome.nix`, `modules/stylix.nix` | [system/desktop.md](system/desktop.md) |
+| `flake.nix` | inputs, Zed cache, the single `homeConfigurations.maikel` output |
+| `home.nix` | [system/apps.md](system/apps.md): dotfiles, session variables, live links |
+| `pkgs.nix` | [packages.md](packages.md): the full `home.packages` list and the NixOS-only removals |
+| `modules/stylix.nix` | catppuccin-mocha, fonts, cursor (Home Manager stylix module) |
 | `modules/dev.nix` | [system/dev.md](system/dev.md): per-project dev shells — direnv, nix-direnv, devenv |
 | `modules/zed.nix`, `modules/zen-browser.nix`, `config/nushell/`, `config/global/` | [system/apps.md](system/apps.md) |
 
@@ -23,60 +28,43 @@ lives in the pages below.
 `settings.json` key (fonts, theme, vim, predictions, agent ACP, proxy).
 [zed/keymap.md](zed/keymap.md) documents every `keymap.json` section
 (`, ` leader, `u` prefix, docks, git panel).
-[zed/extensions.md](zed/extensions.md) covers dev-extension installs and the
-NixOS fix for the WASI SDK grammar build failing on `libtinfo.so.6`.
+[zed/extensions.md](zed/extensions.md) covers dev-extension installs and
+the fix for the WASI SDK grammar build failing on `libtinfo.so.6`.
 
-## Hyprland (`docs/hypr/`)
-
-Live-linked `config/hypr/` (no rebuild; see [system/home.md](system/home.md)).
-[hypr/overview.md](hypr/overview.md) maps the seven modules;
-[hypr/bindings.md](hypr/bindings.md), [hypr/look.md](hypr/look.md),
-[hypr/rules.md](hypr/rules.md), [hypr/env.md](hypr/env.md),
-[hypr/input.md](hypr/input.md) cover binds, theme, rules, env, input.
-
-## Legacy short versions
+## Condensed version
 
 **`flake.nix`** declares the inputs (nixpkgs, Home Manager, Stylix,
-Zed, Zen Browser, Quickshell, Darkly, Toofan). It defines the `volundr`
-system. It lists the modules that form the system. A new file must enter
-this list, or enter the list of another module. The file must also enter
-git tracking. Flakes ignore files without git tracking.
+Zen Browser, Toofan, Rex, Zed). It defines the single
+`homeConfigurations.maikel` output — `home-manager.lib.homeManagerConfiguration`
+with the rex and zen-browser Home Manager modules and `./home.nix`. A
+new file must enter this import list, or the list of another module.
+The file must also enter git tracking; flakes ignore untracked files.
 
-**`configuration.nix`** is the system configuration: bootloader,
-networking, audio, user account, fonts, login shell. It imports
-`hardware-configuration.nix`, `pkgs.nix`, and the active desktop module
-from `modules/`.
+**`pkgs.nix`** contains `home.packages`. It is a separate file because
+it uses Zed and Toofan from the flake inputs; declaring `inputs` in its
+argument list makes that possible.
 
-**`pkgs.nix`** contains all system-wide packages. It is a separate file
-because it uses Zed and Zen Browser from the flake inputs. This use is
-possible only if the file declares `inputs` in its own argument list.
-
-**`home.nix`** is the Home Manager configuration: dotfiles and
-session variables. It must not contain packages — see
-[packages.md](packages.md). Shell dotfiles (`config/nushell/`,
-`config/global/bashrc`) are wired directly here, with sources in
+**`home.nix`** is the Home Manager user module: username, dotfiles and
+session variables. It imports the other modules — on this branch there
+is no `configuration.nix` to do the importing. Shell dotfiles
+(`config/global/bashrc`) are wired directly here, with sources in
 `config/`.
-
-**`modules/desktop/`** contains one file for each desktop session.
-`plasma.nix` (SDDM + Plasma 6) and `hyprland.nix` (SDDM + Hyprland)
-are both imported and active. `gnome.nix` (GDM + GNOME) is present but
-not active.
 
 **`modules/zed.nix`** holds the Zed editor setup: the Nix language
 servers and formatters that Zed calls, and the managed Zed
-configuration files from `config/zed/`.
+configuration files from `config/zed/`, live-linked out of the store.
 
 **`modules/zen-browser.nix`** drives Zen through the zen-browser
-flake's Home Manager module. It adopts the existing daily profile
-and turns on the Sine engine. Mod IDs come from the Sine store.
+flake's Home Manager module. It adopts the existing daily profile and
+turns on the Sine engine. Mod IDs come from the Sine store.
+
+**`modules/stylix.nix`** is the theming root: catppuccin-mocha base16
+palette, fonts and cursor, applied to every Home Manager target.
 
 **`modules/dev.nix`** enables `direnv` with `nix-direnv`, so each
 project's own `flake.nix` / `devenv.nix` loads on `cd`, and installs
-`devenv` for the user. No language runtime goes in the system
-profile — projects pin their own. See
-[system/dev.md](system/dev.md).
-
-**`hardware-configuration.nix`** comes from the installer. Do not change it.
+`devenv`. No language runtime goes in the profile — projects pin their
+own. See [system/dev.md](system/dev.md).
 
 **`flake.lock`** locks the exact version of each input. Commit the file.
 Never edit it directly.

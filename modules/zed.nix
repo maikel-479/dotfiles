@@ -1,14 +1,23 @@
 # See docs/system/apps.md (Zed section).
-{ pkgs, ... }:
+{
+  pkgs,
+  config,
+  lib,
+  ...
+}:
 let
-  repository = "/home/maikel/.config/system";
+  # The repository is self-hosted at ~/.config/system. Deriving the live
+  # path from the managed home directory keeps this module free of a
+  # hardcoded username (a relative path would resolve inside the Nix
+  # store, hence the absolute path at all — see docs/system/apps.md).
+  repository = "${config.home.homeDirectory}/.config/system";
 
   linkOutOfStore =
     name: path:
-    pkgs.runCommandLocal name { } "ln -s ${pkgs.lib.escapeShellArg "${repository}/${path}"} $out";
+    pkgs.runCommandLocal name { } "ln -s ${lib.escapeShellArg "${repository}/${path}"} $out";
 in
 {
-  users.users.maikel.packages = with pkgs; [
+  home.packages = with pkgs; [
     github-copilot-cli
     nixd
     nil
@@ -23,7 +32,7 @@ in
     ninja
   ];
 
-  home-manager.users.maikel.xdg.configFile = {
+  xdg.configFile = {
     "zed/settings.json".source = linkOutOfStore "zed-settings-symlink" "config/zed/settings.json";
 
     "zed/keymap.json".source = linkOutOfStore "zed-keymap-symlink" "config/zed/keymap.json";

@@ -1,7 +1,5 @@
 # See docs/system/apps.md (Zen Browser section).
 {
-  inputs,
-  pkgs,
   ...
 }:
 {
@@ -14,7 +12,7 @@
   # mapped; a mod, not the loader, is what triggers it. The mod list is
   # therefore added one entry at a time, with a commit after each, so a
   # bad mod can be identified and removed from this list.
-  home-manager.users.maikel.programs.zen-browser = {
+  programs.zen-browser = {
     enable = true;
 
     profiles."Default Profile" = {

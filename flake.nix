@@ -1,6 +1,12 @@
-# See docs/system/flake.md.
+# Home Manager configuration, usable on any system with Nix installed —
+# NixOS, another Linux distro, or WSL. There is no nixosConfiguration here:
+# the NixOS system configuration lives on the `main` branch.
+#
+# Activate with:
+#   nix run home-manager -- switch --flake ~/.config/system#maikel
+# See README.md for the full bootstrap.
 {
-  description = "System configuration";
+  description = "Home Manager configuration for systems with Nix";
 
   nixConfig = {
     extra-substituters = [ "https://zed.cachix.org" ];
@@ -9,32 +15,6 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    zed.url = "github:zed-industries/zed";
-    # Darkly Qt style for Plasma; used by modules/desktop/plasma.nix.
-    # inputs.nixpkgs.follows is required: without it Darkly pins its own
-    # nixpkgs, which flake.lock had stuck on a March 2025 revision
-    # (5e5402ecbcb2). That built darkly6.so against Qt 6.8.2 while this
-    # system runs Qt 6.11.2, and Qt6 plugins are locked to the Qt minor
-    # they were compiled against, so the style could never load and any
-    # app that selected it aborted. Following the system nixpkgs keeps
-    # Darkly on the same Qt/KF6 as Plasma.
-    darkly = {
-      url = "github:Bali10050/Darkly";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    zen-browser = {
-      url = "github:0xc000022070/zen-browser-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-    };
-    helium-flake = {
-      url = "github:oxcl/nix-flake-helium-browser";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    quickshell = {
-      url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -42,6 +22,11 @@
     stylix = {
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
     };
     toofan = {
       url = "github:vyrx-dev/toofan";
@@ -52,47 +37,44 @@
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
     };
-    spotatui.url = "github:LargeModGames/spotatui";
+    # Zed builds straight from its source; only the upstream binary cache
+    # keeps the build from being hours long.
+    zed.url = "github:zed-industries/zed";
   };
 
   outputs =
     {
       self,
-      stylix,
       nixpkgs,
       home-manager,
-      zen-browser,
-      helium-flake,
+      stylix,
       ...
     }@inputs:
+    let
+      # The systems this flake can be built on. home-manager switch from a
+      # foreign platform needs a legacyPackages entry here; edit this let
+      # when porting to a Mac or an ARM board, nothing else.
+      system = "x86_64-linux";
+      pkgs = import nixpkgs {
+        inherit system;
+        # NixOS branch set this in configuration.nix; the flake roots the
+        # nixpkgs instantiation itself on this branch.
+        config.allowUnfree = true; # Zed, github-copilot-cli
+      };
+    in
     {
-      nixosConfigurations.volundr = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = { inherit inputs; };
+      homeConfigurations.maikel = home-manager.lib.homeManagerConfiguration {
+        inherit pkgs;
+        extraSpecialArgs = { inherit inputs; };
         modules = [
-          stylix.nixosModules.stylix
-          ./configuration.nix
-          home-manager.nixosModules.home-manager
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              sharedModules = [
-                inputs.rex.homeManagerModules.default
-                inputs.zen-browser.homeModules.beta
-              ];
-              # Zen writes ~/.gtkrc-2.0 on every run, and Home Manager
-              # refuses to overwrite a file it did not create. With only
-              # backupFileExtension set, the first activation moved that
-              # file to *.backup and every later activation then failed
-              # because the backup already existed. backupCommand replaces
-              # the move with a no-op, so activation always succeeds.
-              # Managed sources live in git, so no backup is needed.
-              backupCommand = "true";
-              extraSpecialArgs = { inherit inputs; };
-              users.maikel = import ./home.nix;
-            };
-          }
+          # The output was `homeManagerModules.stylix` before stylix 26.05;
+          # the old name still aliases with a warning.
+          stylix.homeModules.stylix
+          # Rex and Zen provide their programs.* options as Home Manager
+          # modules of their own flakes.
+          inputs.rex.homeManagerModules.default
+          inputs.zen-browser.homeModules.beta
+          ./home.nix
         ];
       };
     };

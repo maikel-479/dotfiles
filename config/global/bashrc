@@ -1,27 +1,38 @@
-# Load NixOS's system-wide interactive shell setup. It is not sourced
-# automatically for a Home Manager-provided ~/.bashrc, and without it
-# `programs.bash.interactiveShellInit` hooks (direnv) and the NixOS
-# aliases never run in terminals.
+# Interactive bash for any system with Nix. Home Manager manages
+# ~/.bashrc from this file; NixOS-specific pieces are guarded by file
+# checks so the same file also works on other distros.
+
+# Distro integration. NixOS writes its aliases and home-manager hooks to
+# /etc/bashrc; other distros ship /etc/bash.bashrc or /etc/profile.d.
+# Source NixOS's version when present — without it the NixOS
+# interactiveShellInit hooks never run in terminals.
 [ -f /etc/bashrc ] && . /etc/bashrc
 
-export PATH=/home/maikel/.opencode/bin:$PATH
-export PATH=/home/maikel/.mimocode/bin:$PATH
-# starship is installed with `cargo install` because the prompt timeout fix
-# is not in nixpkgs; it is intentionally not in `pkgs.nix`. The PATH entry
-# below makes the cargo copy win over any system copy.
+# Home Manager profile. On NixOS /etc/profile adds it; a standalone Nix
+# install relies on this line, so the nixpkgs-provided tools in
+# `home.packages` are reachable at all.
+export PATH="$HOME/.local/state/nix/profiles/home-manager/bin:$PATH"
+
+# Tools installed outside nixpkgs, each guarded so a missing one is not
+# an error.
+export PATH="$HOME/.opencode/bin:$PATH"
+export PATH="$HOME/.mimocode/bin:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"
-eval -- "$(/home/maikel/.cargo/bin/starship init bash --print-full-init)"
+# starship is installed with `cargo install` here because the prompt
+# timeout fix is not in nixpkgs; the cargo copy also wins over the
+# nixpkgs `starship` that pkgs.nix provides.
+command -v starship >/dev/null 2>&1 && eval -- "$(starship init bash --print-full-init)"
 eval "$(zoxide init --cmd cd bash)"
 eval "$(atuin init bash --disable-up-arrow)"
 eval "$(atuin gen-completions --shell bash)"
 eval "$(rex completion bash)"
-. "/home/maikel/.config/vite-plus/env"
+[ -f "$HOME/.config/vite-plus/env" ] && . "$HOME/.config/vite-plus/env"
 
 alias ls=eza
 alias oc=opencode2
 alias ai="atuin ai inline"
-alias config="nvim /home/${USER}/.config/system/config/global/bashrc"
-alias reload="source /home/${USER}/.config/system/config/global/bashrc"
+alias config="nvim $HOME/.config/system/config/global/bashrc"
+alias reload="source $HOME/.config/system/config/global/bashrc"
 alias gc="git clone --recurse-submodules"
 alias y=yazi
 [ ! -f "$HOME/.x-cmd.root/X" ] || . "$HOME/.x-cmd.root/X"

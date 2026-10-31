@@ -1,19 +1,22 @@
-# See docs/system/home.md.
+# See docs/system/apps.md.
 { config, ... }:
 let
   name = "maikel";
 in
 {
+  imports = [
+    ./pkgs.nix
+    ./modules/dev.nix
+    ./modules/stylix.nix
+    ./modules/zed.nix
+    ./modules/zen-browser.nix
+  ];
+
   home = {
     username = name;
     homeDirectory = "/home/${name}";
     stateVersion = "26.05";
-    file = {
-      # ".config/nvim" = {
-      #   source = ./files/nvim;
-      # };
-      ".bashrc".source = ./config/global/bashrc;
-    };
+    file.".bashrc".source = ./config/global/bashrc;
     sessionVariables = {
       EDITOR = "zed";
       CC = "clang";
@@ -31,7 +34,6 @@ in
   };
 
   xdg.configFile = {
-    "hypr".source = config.lib.file.mkOutOfStoreSymlink "/home/${name}/.config/system/config/hypr";
     "nushell/config.nu".source = ./config/nushell/config.nu;
     "nushell/env.nu".source = ./config/nushell/env.nu;
     "starship.toml".source = ./config/starship.toml;
@@ -43,6 +45,8 @@ in
   # systemd user service ("systemctl --user start rex" to restart after
   # "rex server stop"). The service stops at logout, ending its sessions;
   # run "loginctl enable-linger" once to keep it alive while logged out.
+  # This needs systemd, i.e. Linux — a rebootless service manager like s6
+  # or runit will keep the binary from programs.rex but not the service.
   programs.rex.enable = true;
   services.rex.enable = true;
   programs.ssh.enable = true;

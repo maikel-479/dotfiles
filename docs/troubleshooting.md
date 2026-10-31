@@ -1,5 +1,9 @@
 # Troubleshooting
 
+> Applies to this branch where Home Manager is mentioned; a few pages
+> about `nixos-rebuild`, `/run/current-system`, or the system
+> generation describe the NixOS `main` branch only.
+
 ## Home Manager refuses files: `would be clobbered`
 
 Home Manager never overwrites a file that it did not create. The

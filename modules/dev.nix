@@ -12,9 +12,9 @@
     nix-direnv.enable = true;
   };
 
-  # `devenv` is user-only: no system service calls it. It is not in
-  # `pkgs.nix` because that list is for tools the system itself needs,
-  # and because a per-project tool that pins its own dependencies in
-  # `devenv.nix` should not shadow that from the system profile.
-  users.users.maikel.packages = [ pkgs.devenv ];
+  # `devenv` is user-only. It is not in `pkgs.nix` because that list is
+  # for tools used across the whole home, and because a per-project tool
+  # that pins its own dependencies in `devenv.nix` should not shadow that
+  # from the global profile.
+  home.packages = [ pkgs.devenv ];
 }

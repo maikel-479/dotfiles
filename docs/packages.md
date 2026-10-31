@@ -2,106 +2,58 @@
 
 ## Package locations
 
-| List | Installation target | Users | Remains after a Home Manager failure |
-| --- | --- | --- | --- |
-| `environment.systemPackages` (`pkgs.nix`) | `/run/current-system/sw/bin` | you, root, `sudo`, systemd **system** units | yes |
-| `users.users.maikel.packages` (`configuration.nix`) | `/etc/profiles/per-user/maikel/bin` | you only, **not** root | yes |
-| `home.packages` (`home.nix`) | `~/.local/state/nix/profiles/profile/bin` | you only | **no** |
+| List | Installation target | Remaining after a failed activation |
+| --- | --- | --- |
+| `home.packages` (`pkgs.nix`, `modules/*.nix`) | `~/.local/state/nix/profiles/home-manager/bin` | **no** |
+| your hand-installed profile | `~/.nix-profile/bin` | yes |
+
+On a non-NixOS machine there is no system package list to fall back to.
+Everything comes from the Home Manager profile. That makes the recovery
+set in front of `pkgs.nix` (`neovim`, `git`, `wget`, `git-lfs`) the only
+safety net if activation breaks: keep it, and keep `home-manager` fast
+to re-run rather than avoiding it.
 
 ## All packages live in `pkgs.nix`
 
-This machine has one user. All packages live in
-`environment.systemPackages`. `home.nix` contains no `home.packages`.
+All ordinary tools live in `home.packages` in `pkgs.nix`. The other
+files add to `home.packages` only what is tied to their purpose:
 
-The reason is failure behavior. If `home.nix` fails to build or fails
-to activate, all entries in `home.packages` disappear at the same time.
-The shell and the terminal disappear with them. Packages in the system
-profile stay available. A defective Home Manager change is then an
-inconvenience, not a loss of access.
+- `modules/zed.nix`: `github-copilot-cli`, `nixd`, `nil`, `nixfmt`,
+  `python315FreeThreading`, `lua-language-server` (Zed edit-prediction
+  provider + language servers — see `docs/zed/settings.md`).
+- `modules/stylix.nix`: `nerd-fonts.lilex` (`stylix.fonts.packages` is
+  read-only, so extra fonts go through `home.packages`).
+- `modules/dev.nix`: `devenv`.
 
-There is no other difference on a single-user machine. `home.packages`
-is the correct tool to share one home configuration across machines,
-or to use Home Manager without NixOS.
+## Deliberately absent (NixOS-only)
 
-Desktop modules in `modules/` obey the same rule. `hyprland.nix`
-installs its tools through `environment.systemPackages`. Quickshell
-comes from the `quickshell` flake input. `home.packages` stays empty
-in all files.
+`pkgs.nix` ends with the list of what was removed for portability and
+why. Two entries deserve their own note:
 
-Zen Browser is the exception. It comes from its flake's Home Manager
-module (see `modules/zen-browser.nix`), which installs it into the
-user profile with the Sine engine.
-
-`helium` (the Helium browser) is the other special case: it is not
-in nixpkgs. `pkgs.helium` comes from the `helium-flake` overlay,
-wired up in `configuration.nix` (`nixpkgs.overlays` +=
-`inputs.helium-flake.overlays.default`); without that overlay the
-`systemPackages` list fails to evaluate.
+- **`nix.package` / Lix does not appear at all.** On NixOS the module
+  replaced the system's Nix. On a non-NixOS machine the installed Nix
+  is the distro's or the installer's; nothing in a user profile may
+  shadow it. Restore the Lix pin only if the `main` branch feeds this
+  back.
+- **GUI applications stay** (`vlc`, `mpv`, `libreoffice`, `appflowy`,
+  `kitty`, `ghostty`). They are dangerous on bare Nix only when a full
+  system integration is needed; ordinary packaged GUI apps run from the
+  profile fine on most distros.
 
 ## How to add a package
 
-Add the package to the applicable group in `pkgs.nix`.
+Add the package to `pkgs.nix`. Never remove the recovery set.
 
-Never remove the recovery set from the system profile: `neovim`,
-`git`, `wget`, `git-lfs`. These tools restore access after a
-defective rebuild.
-
-## `useGlobalPkgs` and `useUserPackages`
-
-These options are set in `flake.nix`. Do not change them:
-
-```nix
-useGlobalPkgs = true;   # home.nix's `pkgs` is the system's pkgs
-useUserPackages = true;  # Home Manager's profile joins the user profile
-```
-
-Without `useGlobalPkgs`, Home Manager uses a separate nixpkgs. The
-system can then contain two different builds of one package in two
-profiles.
-
-## Development tools
-
-`github-copilot-cli`, `nixd`, `nil`, `nixfmt`,
-`python315FreeThreading`, `lua-language-server`, `clang`,
-`clang-tools`, `gcc`, `gdb`, `cmake`, and `ninja` live in
-`users.users.maikel.packages` (`modules/zed.nix`). Either location
-is correct for these tools. They belong to this user only. No
-system process calls them.
-
-`clang-tools` provides the language servers and formatters
-(`clangd`, `clang-format`); `clang`, `gcc`, `gdb`, `cmake`, and
-`ninja` are its compilers and build tools.
-
-`github-copilot-cli` is the exception: it is not a language server,
-compiler, or build tool. The Zed settings file sets the edit
-prediction provider to `copilot`. Zed runs this binary, so the
-binary must be on the system.
-
-`kate` is absent from that list. The Plasma module installs it
-system-wide. A second entry duplicates it.
-
-`devenv` also lives in `users.users.maikel.packages`, from
-`modules/dev.nix`. `direnv` is in no list: `programs.direnv`
-installs it into the system profile itself. Do not add it to
-`pkgs.nix` as well — see [system/dev.md](system/dev.md).
+`direnv` is in no list: `programs.direnv` (modules/dev.nix) installs it
+itself. Do not add it to `pkgs.nix` as well — see
+[system/dev.md](system/dev.md).
 
 Never add a language runtime (`nodejs`, `python3`, `rustc`) for a
 project's benefit. Projects pin their own dependencies in their own
-flake, and a system-wide copy shadows that pin. `modules/dev.nix`
+flake, and a profile-wide copy shadows that pin. `modules/dev.nix`
 deliberately installs none.
 
 If a tool is installed by hand with `nix profile install` and also
 belongs in this configuration, remove the profile copy after
-activating. `~/.nix-profile` precedes the system profile in `PATH`,
-so it silently wins, and it survives a rebuild.
-
-## Build parallelism
-
-```nix
-nix.settings.max-jobs = 4;   # simultaneous builds
-nix.settings.cores = 4;      # threads per build
-```
-
-These values fit 16 cores and 16 GB of RAM. Do not set them to
-`"auto"`. `"auto"` selects the core count (16). Sixteen concurrent
-builds exhaust the memory of this machine during a large build.
+activating. `~/.nix-profile` often precedes the Home Manager profile in
+`PATH`, so it silently wins, and it survives a rebuild.

@@ -4,26 +4,10 @@
     enable = true;
     polarity = "dark"; # "either"/"dark"/"light"
 
-    # The qt target is left at its default (autoEnable). The rofi font
-    # option was renamed upstream: see programs.rofi.settings.font.
-    # This warning is expected and harmless:
-    #   stylix: qt: `config.stylix.targets.qt.platform` other than 'qtct'
-    #   are currently unsupported: kde.
-    # Stylix only understands "qtct" (docs: options/modules/qt.html),
-    # so the value cannot be changed to silence it.
-
     # image = /home/maikel/Pictures/Wallpapers/catppuccin-mocha.svg;
     imageScalingMode = "fill";
     base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
 
-    # NOTE: do not set `targets.qt.enable = false` here.
-    # Stylix gates its desktop auto-detection behind that option
-    # (stylix/mk-target.nix: `lib.mkIf (config.stylix.enable && cfg.enable)`).
-    # Disabling it leaves `platform` at the "qtct" default, which resolves to
-    # the Kvantum style and blanks Plasma: KWin and plasmashell abort with
-    # `module "kvantum" is not installed`.
-    # Override `targets.qt.platform` instead if the detected value is wrong.
-    # targets.rofi.enable = false;
     opacity.terminal = 0.75;
 
     cursor = {
@@ -60,10 +44,10 @@
   };
 
   # `stylix.fonts.packages` is read-only (stylix derives it from the four
-  # slots above), so extra Nerd Font builds go through the NixOS option.
-  # Zed's `buffer_font_family` is "Lilex Nerd Font Mono"; `monospace` above
-  # already installs geist-mono.
-  fonts.packages = with pkgs; [
+  # slots above), so extra Nerd Font builds go through home.packages.
+  # Zed's `buffer_font_family` is "Lilex Nerd Font Mono"; `monospace`
+  # above already installs geist-mono.
+  home.packages = with pkgs; [
     nerd-fonts.lilex
   ];
 }
