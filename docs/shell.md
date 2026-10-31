@@ -25,7 +25,7 @@ shells also break `ssh host command` and tools that expect `sh`.
 
 ## Nix manages the nushell configuration
 
-`~/.config/nushell/config.nu` comes from `home.nix`:
+`~/.config/nushell/config.nu` comes from `home/home.nix`:
 
 ```nix
 xdg.configFile = {
@@ -93,6 +93,6 @@ To use bash aliases in terminals, `~/.bashrc` needs this line:
 [ -f /etc/bashrc ] && . /etc/bashrc
 ```
 
-That line belongs in `config/global/bashrc.sh`.
-`home.nix` manages `~/.bashrc` from that file (`home.file.".bashrc"`).
+That line belongs in `config/bash/bashrc`.
+`home/home.nix` manages `~/.bashrc` from that file (`home.file.".bashrc"`).
 The file then cannot differ from your configuration.

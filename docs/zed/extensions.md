@@ -49,7 +49,7 @@ before starting the server, so the extension host spawns `clang` with an
 empty environment. A wrapper that exports it looks correct and does nothing;
 confirm with `tr '\0' '\n' < /proc/$(pgrep -f zed-editor | head -1)/environ |
 grep LD_LIBRARY_PATH`, which prints an empty value. A wrapper in
-`modules/zed.nix` was tried and reverted for this reason; check here before
+`home/modules/zed.nix` was tried and reverted for this reason; check here before
 reintroducing one.
 
 Give the SDK binaries an RPATH instead. It is baked into the binary and
@@ -110,5 +110,5 @@ this system does not provide fails at language-server start, not at install.
 If a server needs extra arguments, set them in `~/.config/zed/settings.json`
 under `lsp`, keyed by the server id declared in the extension's
 `extension.toml` (`[language_servers.<id>]`). Do not add them to
-`modules/zed.nix`; the extension constructs its own command line and a
+`home/modules/zed.nix`; the extension constructs its own command line and a
 package-level wrapper cannot reach it.

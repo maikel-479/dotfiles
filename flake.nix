@@ -74,7 +74,7 @@
           # modules of their own flakes.
           inputs.rex.homeManagerModules.default
           inputs.zen-browser.homeModules.beta
-          ./home.nix
+          ./home/home.nix
         ];
       };
     };

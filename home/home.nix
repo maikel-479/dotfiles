@@ -16,7 +16,7 @@ in
     username = name;
     homeDirectory = "/home/${name}";
     stateVersion = "26.05";
-    file.".bashrc".source = ./config/global/bashrc;
+    file.".bashrc".source = ../config/bash/bashrc;
     sessionVariables = {
       EDITOR = "zed";
       CC = "clang";
@@ -34,11 +34,11 @@ in
   };
 
   xdg.configFile = {
-    "nushell/config.nu".source = ./config/nushell/config.nu;
-    "nushell/env.nu".source = ./config/nushell/env.nu;
-    "starship.toml".source = ./config/starship.toml;
-    "git/config".source = ./config/git/config;
-    "git/commit-template.txt".source = ./config/git/commit-template.txt;
+    "nushell/config.nu".source = ../config/nushell/config.nu;
+    "nushell/env.nu".source = ../config/nushell/env.nu;
+    "starship.toml".source = ../config/starship.toml;
+    "git/config".source = ../config/git/config;
+    "git/commit-template.txt".source = ../config/git/commit-template.txt;
   };
 
   # Rex (Superlogical's terminal multiplexer). Runs a personal server as a
@@ -55,7 +55,7 @@ in
     home-manager.enable = true;
     # `programs.git` is intentionally off: enabling it makes Home Manager
     # write its own ~/.config/git/config, which would collide with the
-    # managed file above. Git itself comes from pkgs.nix.
+    # managed file above. Git itself comes from home/pkgs.nix.
     # starship.enable = true;
   };
 }

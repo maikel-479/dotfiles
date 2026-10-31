@@ -66,7 +66,7 @@ Commit `flake.lock` after each update.
 ## Formatting
 
 ```bash
-nixfmt flake.nix pkgs.nix home.nix modules/*.nix
+nixfmt flake.nix home/home.nix home/home/pkgs.nix home/home/modules/*.nix
 nixfmt --check flake.nix            # verification without changes
 ```
 
@@ -78,7 +78,7 @@ A file without git tracking is invisible to `nix flake`. The result
 is this error:
 
 ```
-error: getting status of '.../pkgs.nix': No such file or directory
+error: getting status of '.../home/pkgs.nix': No such file or directory
 ```
 
 If a module imports a new file, run `git add` on that file before a

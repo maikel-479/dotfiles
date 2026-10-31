@@ -4,30 +4,30 @@
 
 | List | Installation target | Remaining after a failed activation |
 | --- | --- | --- |
-| `home.packages` (`pkgs.nix`, `modules/*.nix`) | `~/.local/state/nix/profiles/home-manager/bin` | **no** |
+| `home.packages` (`home/pkgs.nix`, `home/modules/*.nix`) | `~/.local/state/nix/profiles/home-manager/bin` | **no** |
 | your hand-installed profile | `~/.nix-profile/bin` | yes |
 
 On a non-NixOS machine there is no system package list to fall back to.
 Everything comes from the Home Manager profile. That makes the recovery
-set in front of `pkgs.nix` (`neovim`, `git`, `wget`, `git-lfs`) the only
+set in front of `home/pkgs.nix` (`neovim`, `git`, `wget`, `git-lfs`) the only
 safety net if activation breaks: keep it, and keep `home-manager` fast
 to re-run rather than avoiding it.
 
-## All packages live in `pkgs.nix`
+## All packages live in `home/pkgs.nix`
 
-All ordinary tools live in `home.packages` in `pkgs.nix`. The other
+All ordinary tools live in `home.packages` in `home/pkgs.nix`. The other
 files add to `home.packages` only what is tied to their purpose:
 
-- `modules/zed.nix`: `github-copilot-cli`, `nixd`, `nil`, `nixfmt`,
+- `home/modules/zed.nix`: `github-copilot-cli`, `nixd`, `nil`, `nixfmt`,
   `python315FreeThreading`, `lua-language-server` (Zed edit-prediction
   provider + language servers — see `docs/zed/settings.md`).
-- `modules/stylix.nix`: `nerd-fonts.lilex` (`stylix.fonts.packages` is
+- `home/modules/stylix.nix`: `nerd-fonts.lilex` (`stylix.fonts.packages` is
   read-only, so extra fonts go through `home.packages`).
-- `modules/dev.nix`: `devenv`.
+- `home/modules/dev.nix`: `devenv`.
 
 ## Deliberately absent (NixOS-only)
 
-`pkgs.nix` ends with the list of what was removed for portability and
+`home/pkgs.nix` ends with the list of what was removed for portability and
 why. Two entries deserve their own note:
 
 - **`nix.package` / Lix does not appear at all.** On NixOS the module
@@ -43,7 +43,7 @@ why. Two entries deserve their own note:
 ## Deferred GUI packages
 
 `kitty`, `ghostty`, `zed`, `libreoffice`, `appflowy`, `mpv`, `vlc` are
-installed through `deferToSystem` (`pkgs.nix`): the profile binary is a
+installed through `deferToSystem` (`home/pkgs.nix`): the profile binary is a
 small launcher that execs the host's copy when `which` would find one —
 that is, when the name exists in `/run/current-system/sw/bin`,
 `/usr/local/bin`, `/usr/bin`, or `/bin` — and the Nix copy otherwise.
@@ -62,15 +62,15 @@ usually ships older versions, and the Nix version should win.
 
 ## How to add a package
 
-Add the package to `pkgs.nix`. Never remove the recovery set.
+Add the package to `home/pkgs.nix`. Never remove the recovery set.
 
-`direnv` is in no list: `programs.direnv` (modules/dev.nix) installs it
-itself. Do not add it to `pkgs.nix` as well — see
+`direnv` is in no list: `programs.direnv` (home/modules/dev.nix) installs it
+itself. Do not add it to `home/pkgs.nix` as well — see
 [system/dev.md](system/dev.md).
 
 Never add a language runtime (`nodejs`, `python3`, `rustc`) for a
 project's benefit. Projects pin their own dependencies in their own
-flake, and a profile-wide copy shadows that pin. `modules/dev.nix`
+flake, and a profile-wide copy shadows that pin. `home/modules/dev.nix`
 deliberately installs none.
 
 If a tool is installed by hand with `nix profile install` and also

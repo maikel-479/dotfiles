@@ -15,15 +15,15 @@ Nix.
 | File | Docs |
 |---|---|
 | `flake.nix` | inputs, Zed cache, the single `homeConfigurations.maikel` output |
-| `home.nix` | [system/apps.md](system/apps.md): dotfiles, session variables, live links |
-| `pkgs.nix` | [packages.md](packages.md): the full `home.packages` list and the NixOS-only removals |
-| `modules/stylix.nix` | catppuccin-mocha, fonts, cursor (Home Manager stylix module) |
-| `modules/dev.nix` | [system/dev.md](system/dev.md): per-project dev shells — direnv, nix-direnv, devenv |
-| `modules/zed.nix`, `modules/zen-browser.nix`, `config/nushell/`, `config/global/` | [system/apps.md](system/apps.md) |
+| `home/home.nix` | [system/apps.md](system/apps.md): dotfiles, session variables, live links |
+| `home/pkgs.nix` | [packages.md](packages.md): the full `home.packages` list and the NixOS-only removals |
+| `home/modules/stylix.nix` | catppuccin-mocha, fonts, cursor (Home Manager stylix module) |
+| `home/modules/dev.nix` | [system/dev.md](system/dev.md): per-project dev shells — direnv, nix-direnv, devenv |
+| `home/modules/zed.nix`, `home/modules/zen-browser.nix`, `config/nushell/`, `config/bash/` | [system/apps.md](system/apps.md) |
 
 ## Zed (`docs/zed/`)
 
-`modules/zed.nix` holds the Nix language servers and the live-linked
+`home/modules/zed.nix` holds the Nix language servers and the live-linked
 `config/zed/` files. [zed/settings.md](zed/settings.md) documents every
 `settings.json` key (fonts, theme, vim, predictions, agent ACP, proxy).
 [zed/keymap.md](zed/keymap.md) documents every `keymap.json` section
@@ -36,32 +36,32 @@ the fix for the WASI SDK grammar build failing on `libtinfo.so.6`.
 **`flake.nix`** declares the inputs (nixpkgs, Home Manager, Stylix,
 Zen Browser, Toofan, Rex, Zed). It defines the single
 `homeConfigurations.maikel` output — `home-manager.lib.homeManagerConfiguration`
-with the rex and zen-browser Home Manager modules and `./home.nix`. A
+with the rex and zen-browser Home Manager modules and `./home/home.nix`. A
 new file must enter this import list, or the list of another module.
 The file must also enter git tracking; flakes ignore untracked files.
 
-**`pkgs.nix`** contains `home.packages`. It is a separate file because
+**`home/pkgs.nix`** contains `home.packages`. It is a separate file because
 it uses Zed and Toofan from the flake inputs; declaring `inputs` in its
 argument list makes that possible.
 
-**`home.nix`** is the Home Manager user module: username, dotfiles and
+**`home/home.nix`** is the Home Manager user module: username, dotfiles and
 session variables. It imports the other modules — on this branch there
 is no `configuration.nix` to do the importing. Shell dotfiles
-(`config/global/bashrc`) are wired directly here, with sources in
+(`config/bash/bashrc`) are wired directly here, with sources in
 `config/`.
 
-**`modules/zed.nix`** holds the Zed editor setup: the Nix language
+**`home/modules/zed.nix`** holds the Zed editor setup: the Nix language
 servers and formatters that Zed calls, and the managed Zed
 configuration files from `config/zed/`, live-linked out of the store.
 
-**`modules/zen-browser.nix`** drives Zen through the zen-browser
+**`home/modules/zen-browser.nix`** drives Zen through the zen-browser
 flake's Home Manager module. It adopts the existing daily profile and
 turns on the Sine engine. Mod IDs come from the Sine store.
 
-**`modules/stylix.nix`** is the theming root: catppuccin-mocha base16
+**`home/modules/stylix.nix`** is the theming root: catppuccin-mocha base16
 palette, fonts and cursor, applied to every Home Manager target.
 
-**`modules/dev.nix`** enables `direnv` with `nix-direnv`, so each
+**`home/modules/dev.nix`** enables `direnv` with `nix-direnv`, so each
 project's own `flake.nix` / `devenv.nix` loads on `cd`, and installs
 `devenv`. No language runtime goes in the profile — projects pin their
 own. See [system/dev.md](system/dev.md).

@@ -12,7 +12,7 @@
     nix-direnv.enable = true;
   };
 
-  # `devenv` is user-only. It is not in `pkgs.nix` because that list is
+  # `devenv` is user-only. It is not in `home/pkgs.nix` because that list is
   # for tools used across the whole home, and because a per-project tool
   # that pins its own dependencies in `devenv.nix` should not shadow that
   # from the global profile.

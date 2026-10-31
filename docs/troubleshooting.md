@@ -37,7 +37,7 @@ A module uses `inputs` but does not declare it in its argument list:
 
 NixOS filters module arguments through each module's own signature.
 `specialArgs` in `flake.nix` provides `inputs`, but only modules that
-request it receive it. This defect once affected `pkgs.nix` when it
+request it receive it. This defect once affected `home/pkgs.nix` when it
 used `inputs.zed`.
 
 The same rule applies to `config`, `pkgs`, `lib`, and other arguments.
@@ -73,7 +73,7 @@ One of Zed's cargo git dependencies (`livekit-rust-sdks`) stores
 
 Two conditions must hold:
 
-1. `git-lfs` must be on `PATH` — it is, through `pkgs.nix`.
+1. `git-lfs` must be on `PATH` — it is, through `home/pkgs.nix`.
 2. The LFS smudge must download nothing.
 
 For the second condition, `configuration.nix` sets:
@@ -216,7 +216,7 @@ the QML module are different things. Confirm with:
 find "$(readlink -f /etc/profiles/per-user/$USER/lib/qt-6/plugins/styles/libkvantum.so | cut -d/ -f1-5)" -name '*.qml'
 ```
 
-The real cause is `targets.qt.enable = false` in `modules/stylix.nix`.
+The real cause is `targets.qt.enable = false` in `home/modules/stylix.nix`.
 Stylix gates its desktop auto-detection behind that option, so disabling it
 leaves `targets.qt.platform` at the `qtct` default, which maps to Kvantum.
 Home Manager keeps its own `enable` (`autoEnable = nixosConfig != null`), so
@@ -235,7 +235,7 @@ nix eval --impure --expr '
 `"breeze"` is correct for Plasma. The value only reaches your session after
 a successful `switch`, since the environment file is generated then.
 
-## `undefined variable 'kvantum'` in `pkgs.nix`
+## `undefined variable 'kvantum'` in `home/pkgs.nix`
 
 nixpkgs has no top-level `kvantum` attribute. Use the namespaced one:
 

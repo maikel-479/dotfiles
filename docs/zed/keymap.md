@@ -1,7 +1,7 @@
 # Zed keymap
 
 Source: `config/zed/keymap.json` — live-linked to `~/.config/zed/keymap.json`
-via `modules/zed.nix`. Zed never rewrites this file, so comments here are
+via `home/modules/zed.nix`. Zed never rewrites this file, so comments here are
 safe (unlike `settings.json`).
 
 Refs: https://zed.dev/docs/key-bindings, https://zed.dev/docs/vim.

@@ -1,6 +1,6 @@
 # Development environments
 
-Source: `modules/dev.nix`.
+Source: `home/modules/dev.nix`.
 
 Per-project tooling. Each project carries its own `flake.nix` and is
 entered automatically; nothing project-specific is installed into the
@@ -20,7 +20,7 @@ home.packages = [ pkgs.devenv ];
 ### direnv
 
 `enable = true` puts `direnv` in the Home Manager profile by itself —
-do not also list it in `pkgs.nix`, that duplicates it. It also writes
+do not also list it in `home/pkgs.nix`, that duplicates it. It also writes
 the direnvrc under the XDG config dir and sets `DIRENV_CONFIG`.
 
 `nix-direnv.enable = true` is **required here**, not an optimisation.
@@ -62,8 +62,8 @@ fails evaluation. There is no `dirtyState` option either;
 
 ### devenv
 
-`devenv` sits in `home.packages`, from `modules/dev.nix`, not
-directly in `pkgs.nix`. It belongs to this user only, and is
+`devenv` sits in `home.packages`, from `home/modules/dev.nix`, not
+directly in `home/pkgs.nix`. It belongs to this user only, and is
 documented with its module. See `docs/packages.md` for the placement
 rule across files.
 
@@ -121,11 +121,11 @@ working one and fails silently on every `.envrc`.
 
 ## What is deliberately not here
 
-No language runtime, no `nodejs`, no build toolchain in `pkgs.nix`.
+No language runtime, no `nodejs`, no build toolchain in `home/pkgs.nix`.
 A project pins its own dependencies, and a profile-wide copy would
 shadow that pin. Tools needed outside any project — `git`, `wget`,
 `git-lfs`, `neovim` — stay in the recovery set (`docs/packages.md`).
 
-The one exception is `nixd`/`nil` in `modules/zed.nix`: Zed calls those
+The one exception is `nixd`/`nil` in `home/modules/zed.nix`: Zed calls those
 as a language server over the whole system, so they are not a project
 dependency.

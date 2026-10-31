@@ -1,6 +1,6 @@
 # Apps and shells wiring
 
-## Zed (`modules/zed.nix`)
+## Zed (`home/modules/zed.nix`)
 
 Home Manager module. `repository` is derived from
 `config.home.homeDirectory` (`~/.config/system`), so no username is
@@ -24,7 +24,7 @@ the real files, and edits land as repo changes (`git diff` + commit).
   Zed never rewrites it, so its comments are safe (see
   `docs/zed/keymap.md`).
 
-## Zen Browser (`modules/zen-browser.nix`)
+## Zen Browser (`home/modules/zen-browser.nix`)
 
 Via the zen-browser flake's Home Manager module (imported in
 `flake.nix`, next to the rex module). Installs to the user profile
@@ -41,7 +41,7 @@ process starts, draws no window, and never exits. The Sine engine and
 mod files under `chrome/` remain, so mods still apply. The Sine
 section in Settings is gone.
 
-## Nushell (`home.nix`, `config/nushell/`)
+## Nushell (`home/home.nix`, `config/nushell/`)
 
 `xdg.configFile` maps `config.nu` + `env.nu` (store copies — edit the
 repo source, see `docs/shell.md`). `config.nu`: no banner, `buffer_editor
@@ -51,7 +51,7 @@ zed`, sqlite history (`max_size 1_000_000`, `sync_on_enter`, `isolation`),
 
 ## Bash
 
-Manages `~/.bashrc` from `config/global/bashrc`: Home Manager profile
+Manages `~/.bashrc` from `config/bash/bashrc`: Home Manager profile
 on `PATH`, `~/.opencode/bin`, starship init, `zoxide init --cmd cd`,
 `alias ls=eza`. NixOS's `/etc/bashrc` is sourced when present (guarded
 by a file check, so the same file works on any distro). NixOS-specific

@@ -20,7 +20,7 @@ export PATH="$HOME/.mimocode/bin:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"
 # starship is installed with `cargo install` here because the prompt
 # timeout fix is not in nixpkgs; the cargo copy also wins over the
-# nixpkgs `starship` that pkgs.nix provides.
+# nixpkgs `starship` that home/pkgs.nix provides.
 command -v starship >/dev/null 2>&1 && eval -- "$(starship init bash --print-full-init)"
 eval "$(zoxide init --cmd cd bash)"
 eval "$(atuin init bash --disable-up-arrow)"
@@ -31,8 +31,8 @@ eval "$(rex completion bash)"
 alias ls=eza
 alias oc=opencode2
 alias ai="atuin ai inline"
-alias config="nvim $HOME/.config/system/config/global/bashrc"
-alias reload="source $HOME/.config/system/config/global/bashrc"
+alias config="nvim $HOME/.config/system/config/bash/bashrc"
+alias reload="source $HOME/.config/system/config/bash/bashrc"
 alias gc="git clone --recurse-submodules"
 alias y=yazi
 [ ! -f "$HOME/.x-cmd.root/X" ] || . "$HOME/.x-cmd.root/X"
