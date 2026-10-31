@@ -40,6 +40,26 @@ why. Two entries deserve their own note:
   system integration is needed; ordinary packaged GUI apps run from the
   profile fine on most distros.
 
+## Deferred GUI packages
+
+`kitty`, `ghostty`, `zed`, `libreoffice`, `appflowy`, `mpv`, `vlc` are
+installed through `deferToSystem` (`pkgs.nix`): the profile binary is a
+small launcher that execs the host's copy when `which` would find one —
+that is, when the name exists in `/run/current-system/sw/bin`,
+`/usr/local/bin`, `/usr/bin`, or `/bin` — and the Nix copy otherwise.
+Whether the host already ships the app is therefore a run-time fact,
+not a switch-time fact: the Nix package is still built into the store,
+it just never runs while the host's copy exists.
+
+Two consequences: `xterminals` keep working if the distro removes its
+ghostty later (the launcher falls back to Nix with no re-evaluation),
+and `.desktop` entries in the profile's `share/applications` still
+point at Nix copies, so a menu launcher can start the Nix app even when
+a system copy exists. Only the command line defers.
+
+CLI tools are deliberately not deferred: when a distro ships them it
+usually ships older versions, and the Nix version should win.
+
 ## How to add a package
 
 Add the package to `pkgs.nix`. Never remove the recovery set.

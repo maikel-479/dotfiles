@@ -1,5 +1,45 @@
 # See docs/packages.md.
-{ pkgs, inputs, ... }:
+{
+  pkgs,
+  inputs,
+  lib,
+  ...
+}:
+let
+  # GUI apps defer to a system install: each profile binary is a launcher
+  # that execs the host's copy when one exists (i.e. what `which` would
+  # find in a standard system bin dir) and the Nix copy otherwise. The
+  # Nix package is still built into the store — it is the fallback the
+  # launcher decides about at run time, so the decision is never baked
+  # into the evaluation.
+  #
+  # Only the FHS/NixOS system bins are scanned, not the Home Manager
+  # profile: a shim that scanned its own directory would find itself and
+  # exec itself forever. Per-user dirs (`/etc/profiles/per-user`) are
+  # deliberately not scanned either. CLI tools are not wrapped: a distro
+  # already shipping them usually means an *older* copy, and there the
+  # Nix version should win.
+  deferToSystem =
+    let
+      makeLauncher =
+        bin: name:
+        pkgs.writeShellScriptBin name ''
+          for dir in /run/current-system/sw/bin /usr/local/bin /usr/bin /bin; do
+            if [ -x "$dir/${name}" ]; then
+              exec "$dir/${name}" "$@"
+            fi
+          done
+          exec ${bin}/bin/${name} "$@"
+        '';
+    in
+    pkg:
+    pkgs.buildEnv {
+      name = "${lib.getName pkg}-deferred";
+      paths = map (makeLauncher (lib.getBin pkg)) (
+        builtins.attrNames (builtins.readDir "${lib.getBin pkg}/bin")
+      );
+    };
+in
 {
   # Everything runs from the Home Manager profile. There is no system
   # package list on this branch: a non-NixOS machine has no
@@ -16,8 +56,10 @@
     gnumake
 
     nushell
-    kitty
-    ghostty
+
+    # Deferred terminals/GUI apps: host copy wins, Nix copy as fallback.
+    (deferToSystem kitty)
+    (deferToSystem ghostty)
 
     bat
     chafa
@@ -43,17 +85,17 @@
     aria2 # cmd: aria2c
     ani-cli
 
-    vlc
-    mpv
+    (deferToSystem vlc)
+    (deferToSystem mpv)
     ffmpeg
 
-    libreoffice
-    appflowy
+    (deferToSystem libreoffice)
+    (deferToSystem appflowy)
     # gnome-boxes
-    helium
+    (deferToSystem helium)
 
-    inputs.zed.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.toofan.packages.${pkgs.stdenv.hostPlatform.system}.default
+    (deferToSystem inputs.zed.packages.${pkgs.stdenv.hostPlatform.system}.default)
   ];
 
   # Deliberately absent (NixOS-only or desktop-session-coupled; they are
