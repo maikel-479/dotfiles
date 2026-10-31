@@ -1,0 +1,25 @@
+# Base16 port of maikel's Hadal Shallows (github.com/maikel-479/hadal,
+# MIT; commit c4d9573) — the light variant.
+#
+# base16 has no alpha channel: Hadal's translucency lives at the
+# app/compositor layer (Zed window at 90% opacity over a blurred base).
+# The equivalent depths here are the stylix.opacity settings in
+# home/modules/stylix.nix.
+scheme: "Hadal Shallows"
+author: "maikel-479 (Hadal theme set for Zed), base16 port"
+base00: "f4f5f8" # editor/window background
+base01: "e4e8f0" # elements
+base02: "d3d9e3" # borders, hovers
+base03: "c3cad7" # comments, ignored
+base04: "9aa5bb" # muted foreground, line numbers
+base05: "262e40" # default foreground
+base06: "2f4d8a" # accent foreground (text.accent)
+base07: "1a2130" # brightest foreground
+base08: "c52134" # red — errors, operators, deleted
+base09: "c58220" # orange — constants, modified
+base0A: "a56a18" # dim orange — warnings
+base0B: "2a8a40" # green — added, success
+base0C: "31b4b3" # teal — primary accent, keywords
+base0D: "3d61a8" # blue — functions, tags
+base0E: "5920c5" # violet — types, macro, renamed
+base0F: "8b96ac" # brackets and dumb specials

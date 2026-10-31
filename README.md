@@ -54,6 +54,19 @@ they assume a NixOS-wired Wayland session (`/run/current-system/sw`,
 `nixos-fake-graphical-session.target`, DRM symlink udev rules). They
 remain on `main`.
 
+## Custom packages
+
+The flake defines several custom packages not found in nixpkgs:
+
+| Package | Version | Source | Purpose |
+|---|---|---|---|
+| `breezex-cursor` | 2.0.1 | [ful1e5/BreezeX_Cursor](https://github.com/ful1e5/BreezeX_Cursor) | Extended KDE cursor theme for Stylix |
+| `peano-font` | 1.093 | [corca.app](https://corca.app) | Mathematical typeface (converted from woff2 to TTF) |
+| `geist-font` | 1.9.0 | [vercel/geist-font](https://github.com/vercel/geist-font) | Geist font family with all variants |
+
+These packages are used by the Home Manager configuration and built
+locally when needed. See `flake.nix` for their definitions.
+
 ## More detail
 
 | | |

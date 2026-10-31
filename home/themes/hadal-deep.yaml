@@ -1,0 +1,25 @@
+# Base16 port of maikel's Hadal Deep (github.com/maikel-479/hadal, MIT;
+# commit c4d9573) — a GitHub-dark-derived teal-anchored variant.
+#
+# base16 has no alpha channel: Hadal's translucency lives at the
+# app/compositor layer (Zed window at 90% opacity over a blurred base).
+# The equivalent depths here are the stylix.opacity settings in
+# home/modules/stylix.nix.
+scheme: "Hadal Deep"
+author: "maikel-479 (Hadal theme set for Zed), base16 port"
+base00: "0d1117" # editor/window background
+base01: "0f151d" # surfaces
+base02: "151d26" # elements, borders
+base03: "4b5563" # comments, line numbers, muted
+base04: "768390" # muted foreground, icons
+base05: "c9d1d9" # default foreground
+base06: "b2f5ea" # lighter cyan (function builtins)
+base07: "e2e8f0" # brightest foreground
+base08: "fc8181" # red — errors, keyword operators, deleted
+base09: "f6ad55" # orange — constants, modified, debugger
+base0A: "fbbf24" # yellow — warnings
+base0B: "48bb78" # green — added
+base0C: "81e6d9" # cyan — functions, info, created
+base0D: "4fd1c5" # teal accent — keywords, borders focused
+base0E: "d6bcfa" # violet — types, renamed
+base0F: "38b2ac" # dim teal — symbols and specials

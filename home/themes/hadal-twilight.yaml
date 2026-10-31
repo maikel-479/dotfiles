@@ -1,0 +1,25 @@
+# Base16 port of maikel's Hadal Twilight (github.com/maikel-479/hadal,
+# MIT; commit c4d9573) — the blue-anchored dark variant.
+#
+# base16 has no alpha channel: Hadal's translucency lives at the
+# app/compositor layer (Zed window at 90% opacity over a blurred base).
+# The equivalent depths here are the stylix.opacity settings in
+# home/modules/stylix.nix.
+scheme: "Hadal Twilight"
+author: "maikel-479 (Hadal theme set for Zed), base16 port"
+base00: "16202f" # editor/window background
+base01: "243349" # elevated surfaces, panels
+base02: "2c3d54" # elements, borders
+base03: "41506b" # comments, line numbers
+base04: "5f7090" # muted foreground, icons
+base05: "c8d6ee" # default foreground
+base06: "d4c8fa" # soften violet (emphasis)
+base07: "dce6f7" # brightest foreground
+base08: "f08a95" # rose — errors, keyword operators, deleted
+base09: "e0b070" # gold — constants, strings, modified
+base0A: "f0c99a" # peach — players, conflict markers
+base0B: "8ec0ff" # light blue — created, borders selected
+base0C: "7fd8d4" # teal — info, special variables
+base0D: "6ea8ff" # blue — primary accent, functions macro
+base0E: "b9a8f5" # soft violet — types, keywords
+base0F: "aa99ff" # symbols and specials

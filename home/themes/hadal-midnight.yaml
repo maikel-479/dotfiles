@@ -1,0 +1,25 @@
+# Base16 port of maikel's Hadal Midnight (github.com/maikel-479/hadal,
+# MIT; commit c4d9573) — a Tokyo Night-derived deep variant.
+#
+# base16 has no alpha channel: Hadal's translucency lives at the
+# app/compositor layer (Zed window at 90% opacity over a blurred base).
+# The equivalent depths here are the stylix.opacity settings in
+# home/modules/stylix.nix.
+scheme: "Hadal midnight"
+author: "maikel-479 (Hadal theme set for Zed), base16 port"
+base00: "1a1b26" # editor/window background
+base01: "1f2335" # elevated surfaces, elements
+base02: "24283b" # borders, hovers, selection backgrounds
+base03: "565f89" # comments, line numbers, muted
+base04: "a9b1d1" # muted foreground, icons
+base05: "cdd6f4" # default foreground
+base06: "b4befe" # properties/selection accent (lavender)
+base07: "e6e9f5" # brightest foreground
+base08: "f38ba8" # red — errors, keyword operators, diff deleted
+base09: "fab387" # orange — constants, modified, debugger
+base0A: "f9e2af" # yellow — types, warnings
+base0B: "a6e3a1" # green — strings, added
+base0C: "94e2d5" # cyan — primary accent, builtin variables, macros
+base0D: "7aa2f7" # blue — functions, tags
+base0E: "bb9af7" # magenta — keywords, directives
+base0F: "cba6f7" # specials — symbols, markers, deprecated
