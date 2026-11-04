@@ -30,6 +30,7 @@
     eza
     tree
     fzf
+    entr
     zoxide
     atuin
     yazi
@@ -42,12 +43,16 @@
     uv-sort
 
     aria2 # cmd: aria2c
+    ani-cli
+
     vlc
     mpv
     ffmpeg
 
     libreoffice
     appflowy
+    # gnome-boxes
+    helium
 
     inputs.zed.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.toofan.packages.${pkgs.stdenv.hostPlatform.system}.default

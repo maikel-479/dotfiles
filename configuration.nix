@@ -3,6 +3,7 @@
   # config,
   # lib,
   pkgs,
+  inputs,
   ...
 }:
 let
@@ -41,6 +42,25 @@ in
     # firewall.allowedUDPPorts = [ ... ];
     # firewall.enable = false;
   };
+
+  # Enable KVM / Libvirtd daemon
+  virtualisation.libvirtd = {
+    enable = true;
+    qemu = {
+      package = pkgs.qemu_kvm;
+      runAsRoot = true;
+      swtpm.enable = true; # Emulates TPM 2.0 (Required if you want to run a Windows 11 VM)
+      # ovmf.enable = true;  # Enables UEFI bios boot mode for VMs
+    };
+  };
+
+  # Installs the graphical user interface for managing your VMs
+  programs.virt-manager.enable = true;
+
+  # Force Intel Nested Virtualization so you can run Docker/minikube inside your VMs
+  boot.extraModprobeConfig = ''
+    options kvm_intel nested=1
+  '';
 
   time.timeZone = "Africa/Lagos";
 
@@ -118,6 +138,8 @@ in
       # to `video`; without this the XF86MonBrightness* binds fail with
       # "Permission denied".
       "video"
+      "libvirtd"
+      "kvm"
     ];
   };
 
@@ -130,6 +152,9 @@ in
   nixpkgs.config.allowUnfree = true;
 
   nixpkgs.overlays = [
+    # Exposes pkgs.helium; consumed by pkgs.nix. `helium` is not in
+    # nixpkgs, so without this the systemPackages list fails to evaluate.
+    inputs.helium-flake.overlays.default
     (final: prev: {
       inherit (prev.lixPackageSets.stable)
         nixpkgs-review

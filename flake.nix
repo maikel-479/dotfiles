@@ -27,6 +27,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+    helium-flake = {
+      url = "github:oxcl/nix-flake-helium-browser";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     quickshell = {
       url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -48,6 +52,7 @@
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
     };
+    spotatui.url = "github:LargeModGames/spotatui";
   };
 
   outputs =
@@ -57,6 +62,7 @@
       nixpkgs,
       home-manager,
       zen-browser,
+      helium-flake,
       ...
     }@inputs:
     {
