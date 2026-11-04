@@ -125,9 +125,17 @@
                 hash = "sha256-kq3Amh40QzLnLBzIC3kVMCtsB1ydUahnuY+Jounay4E=";
                 stripRoot = false;
               };
+              # Pin the cwd to the build root: without an explicit
+              # sourceRoot stdenv auto-detects the copied fetchzip dir and
+              # cds into it, which would leave the `cp` glob below empty.
+              sourceRoot = ".";
               installPhase = ''
                 install -dm 0755 $out/share/icons
-                cp -r BreezeX-* $out/share/icons/
+                # The fetchzip output is a directory; stdenv copies it into
+                # the build dir under its `name` above, so the variant
+                # directories sit one level down — matching how nixpkgs'
+                # apple-cursor prefixes its `cp` with the source folder.
+                cp -r breezex-2.0.1/BreezeX-* $out/share/icons/
               '';
               meta = {
                 description = "Extended KDE cursor theme by ful1e5";

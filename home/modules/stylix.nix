@@ -68,10 +68,6 @@
   };
 
   # `stylix.fonts.packages` is read-only (stylix derives it from the four
-  # slots above), so extra Nerd Font builds go through home.packages.
-  # Zed's `buffer_font_family` is "Lilex Nerd Font Mono"; `monospace`
-  # above already installs geist-mono.
-  # `stylix.fonts.packages` is read-only (stylix derives it from the four
   # slots above), so extras go through home.packages. Two groups here:
   #   - extra Nerd Font builds: Zed's `buffer_font_family` is "Lilex Nerd
   #     Font Mono"; `monospace` above already installs geist-mono.

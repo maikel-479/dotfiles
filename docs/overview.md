@@ -17,7 +17,7 @@ Nix.
 | `flake.nix` | inputs, Zed cache, the single `homeConfigurations.maikel` output |
 | `home/home.nix` | [system/apps.md](system/apps.md): dotfiles, session variables, live links |
 | `home/pkgs.nix` | [packages.md](packages.md): the full `home.packages` list and the NixOS-only removals |
-| `home/modules/stylix.nix` | catppuccin-mocha, fonts, cursor (Home Manager stylix module) |
+| `home/modules/stylix.nix` | [packages.md](packages.md): the Hadal theme set, fonts, cursor (Home Manager stylix module) |
 | `home/modules/dev.nix` | [system/dev.md](system/dev.md): per-project dev shells — direnv, nix-direnv, devenv |
 | `home/modules/zed.nix`, `home/modules/zen-browser.nix`, `config/nushell/`, `config/bash/` | [system/apps.md](system/apps.md) |
 
@@ -58,8 +58,13 @@ configuration files from `config/zed/`, live-linked out of the store.
 flake's Home Manager module. It adopts the existing daily profile and
 turns on the Sine engine. Mod IDs come from the Sine store.
 
-**`home/modules/stylix.nix`** is the theming root: catppuccin-mocha base16
-palette, fonts and cursor, applied to every Home Manager target.
+**`home/modules/stylix.nix`** is the theming root: the Hadal base16
+palette (a base16 port of maikel's own Hadal theme set for Zed —
+`home/themes/hadal-{shallows,deep,twilight,midnight}.yaml`, Midnight
+active here), fonts, and cursor, applied to every Home Manager target.
+Hadal's window translucency is mirrored by `stylix.opacity` (0.9), and
+the custom Geist 1.9.0, BreezeX cursor and Peano math font packages
+come from the overlay in `flake.nix`.
 
 **`home/modules/dev.nix`** enables `direnv` with `nix-direnv`, so each
 project's own `flake.nix` / `devenv.nix` loads on `cd`, and installs
