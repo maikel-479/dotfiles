@@ -2,7 +2,7 @@
 
 This is my NixOS configuration. It is written as a flake.
 
-> **Note**: I am learning Nix for the first time, after distro hopping.
+> **Note**: If you're not using NixOS, you can switch to the nix branch, it only requires nix to be installed
 
 ## Rebuild
 
