@@ -15,6 +15,12 @@ in
     nixfmt
     python315FreeThreading
     lua-language-server
+    clang
+    clang-tools # provides clangd, clang-format, etc.
+    gcc
+    gdb
+    cmake
+    ninja
   ];
 
   home-manager.users.maikel.xdg.configFile = {

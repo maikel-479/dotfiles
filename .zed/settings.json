@@ -5,7 +5,7 @@
     "coloring": "indent_aware"
   },
   "hard_tabs": false,
-  "tab_size": 4,
+  "tab_size": 2,
   "lsp": {
     "lua-language-server": {
       "settings": {

@@ -16,6 +16,8 @@ in
     };
     sessionVariables = {
       EDITOR = "zed";
+      CC = "clang";
+      CXX = "clang++";
     };
   };
 
