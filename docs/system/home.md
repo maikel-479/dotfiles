@@ -21,8 +21,8 @@ reading the release notes.
 ## Files
 
 - `home.file`: dotfile map (store copy symlinked into place — never edit
-  in place; edit the source and rebuild). Only a commented `nvim`
-  template today.
+  in place; edit the source and rebuild). Only `.bashrc` plus a
+  commented `nvim` template today.
 - `xdg.configFile."hypr"`: live link into the repo
   (`mkOutOfStoreSymlink /home/maikel/.config/system/config/hypr`) —
   Hyprland reloads on save, no rebuild. Absolute path on purpose: Nix
@@ -31,9 +31,19 @@ reading the release notes.
   generated on first run. No Home Manager Hyprland module on purpose —
   its systemd integration conflicts with the UWSM launch in
   `modules/desktop/hyprland.nix`. See `docs/hypr/overview.md`.
-- Shell dotfiles (`config/nushell/`, `config/global/bashrc`) are
-  wired directly here from `config/` sources.
-- `home.sessionVariables.EDITOR = zed` — reaches login-session processes
-  only; for `sudo`/services use `environment.variables` in
-  `configuration.nix`.
+- Shell and tool dotfiles wired directly here from `config/` sources:
+  nushell `config.nu`/`env.nu`, bash `bashrc`, `starship.toml`, git
+  `config` + `commit-template.txt`.
+- `stylix.targets.zen-browser.enable = false`. Stylix wrote
+  `chrome/userChrome.css`/`userContent.css` into the profile, overriding
+  Zen's own chrome; Zen ships its own mods, and its Sine engine handles
+  userChrome under `chrome/sine-mods/`.
+- `home.sessionVariables`: `EDITOR = zed`, `CC = clang`,
+  `CXX = clang++`. Reaches login-session processes only; for
+  `sudo`/services use `environment.variables` in `configuration.nix`.
+- `programs.rex` + `services.rex`: Rex's personal server runs as a
+  systemd user service ("systemctl --user start rex" to restart after
+  "rex server stop"). The service stops at logout, ending its sessions;
+  run "loginctl enable-linger" once to keep it alive while logged out.
+- `programs.ssh.enable = true`.
 - `programs.home-manager.enable = true` (self-management).

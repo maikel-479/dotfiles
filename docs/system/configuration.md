@@ -16,6 +16,8 @@ Hardware scan, `modules/stylix.nix`, `pkgs.nix`, desktops
 ## Boot, networking, locale
 
 - GRUB (EFI, `nodev`, os-prober) + EFI variables; `configurationLimit 10`.
+  `boot.extraModprobeConfig` forces `kvm_intel nested=1` for the libvirt
+  stack below.
 - Host `volundr`. Wi-Fi via NetworkManager with wpa_supplicant backend;
   nixpkgs enables `networking.wireless` itself for this (manages nothing,
   no conflict). Only set `networking.wireless.networks` alongside
@@ -38,6 +40,9 @@ Hardware scan, `modules/stylix.nix`, `pkgs.nix`, desktops
 X11 enabled (safe to disable on Wayland-only), console follows XKB,
 CUPS printing, Bluetooth (+ `blueman` for KDE tray), PipeWire
 (ALSA incl. 32-bit, Pulse; JACK commented opt-in), libinput touchpad.
+Libvirtd VM stack: `qemu_kvm`, `runAsRoot`, `swtpm` (emulates TPM 2.0 —
+needed for a Windows 11 VM) + `programs.virt-manager`; `maikel` is in
+the `libvirtd` and `kvm` groups.
 
 ## Shells, user, tools
 
@@ -55,6 +60,10 @@ CUPS printing, Bluetooth (+ `blueman` for KDE tray), PipeWire
   `nix-fast-build`, `colmena` from `lixPackageSets.stable`),
   `experimental-features = [ nix-command flakes ]`,
   `accept-flake-config = true` (silences substituter prompts).
+- First `nixpkgs.overlays` entry is `inputs.helium-flake.overlays.default`,
+  which exposes `pkgs.helium` (installed in `pkgs.nix`). `helium` is not
+  in nixpkgs; without the overlay the systemPackages list fails to
+  evaluate.
 
 ## Build tuning, swap, GC
 

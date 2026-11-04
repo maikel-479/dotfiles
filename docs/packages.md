@@ -32,6 +32,12 @@ Zen Browser is the exception. It comes from its flake's Home Manager
 module (see `modules/zen-browser.nix`), which installs it into the
 user profile with the Sine engine.
 
+`helium` (the Helium browser) is the other special case: it is not
+in nixpkgs. `pkgs.helium` comes from the `helium-flake` overlay,
+wired up in `configuration.nix` (`nixpkgs.overlays` +=
+`inputs.helium-flake.overlays.default`); without that overlay the
+`systemPackages` list fails to evaluate.
+
 ## How to add a package
 
 Add the package to the applicable group in `pkgs.nix`.
@@ -55,15 +61,21 @@ profiles.
 
 ## Development tools
 
-`github-copilot-cli`, `nixd`, `nil`, `nixfmt`, and
-`python315FreeThreading` live in `users.users.maikel.packages`.
-Either location is correct for these tools. They belong to this
-user only. No system process calls them.
+`github-copilot-cli`, `nixd`, `nil`, `nixfmt`,
+`python315FreeThreading`, `lua-language-server`, `clang`,
+`clang-tools`, `gcc`, `gdb`, `cmake`, and `ninja` live in
+`users.users.maikel.packages` (`modules/zed.nix`). Either location
+is correct for these tools. They belong to this user only. No
+system process calls them.
 
-`github-copilot-cli` is the exception that is not a language
-server. The Zed settings file sets the edit prediction provider to
-`copilot`. Zed runs this binary, so the binary must be on the
-system.
+`clang-tools` provides the language servers and formatters
+(`clangd`, `clang-format`); `clang`, `gcc`, `gdb`, `cmake`, and
+`ninja` are its compilers and build tools.
+
+`github-copilot-cli` is the exception: it is not a language server,
+compiler, or build tool. The Zed settings file sets the edit
+prediction provider to `copilot`. Zed runs this binary, so the
+binary must be on the system.
 
 `kate` is absent from that list. The Plasma module installs it
 system-wide. A second entry duplicates it.

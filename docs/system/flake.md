@@ -20,17 +20,22 @@ extra-trusted-public-keys = [ "zed.cachix.org-1:…" ];
 
 ## Inputs
 
-`nixpkgs` (`nixos-unstable`), `zed`, `zen-browser` (follows
-`nixpkgs`+`home-manager`), `quickshell` (upstream HEAD — nixpkgs lags;
-follows `nixpkgs`), `home-manager` (follows `nixpkgs`).
+`nixpkgs` (`nixos-unstable`). Everything else follows it except `zed`
+and `spotatui`: `zen-browser` (also follows `home-manager`), `darkly`,
+`helium-flake`, `quickshell` (upstream HEAD — nixpkgs lags),
+`home-manager`, `stylix`, `toofan`. `rex` fetches a release tarball and
+pins its own nixpkgs — acceptable, server + CLI ship as release
+binaries.
 
 ## Outputs
 
 `nixosConfigurations.volundr` (`x86_64-linux`, `specialArgs.inputs`).
-Modules: `./configuration.nix` + Home Manager module with
+Modules: `stylix.nixosModules.stylix`, `./configuration.nix` + Home
+Manager module with
 `useGlobalPkgs`/`useUserPackages` (see `docs/packages.md`),
-`sharedModules` (Zen beta), `users.maikel = import ./home.nix`,
-`extraSpecialArgs.inputs`. First activation moves aside unmanaged files
-(`.bashrc`, nushell `config.nu`) — without `backupFileExtension =
-"backup"` Home Manager refuses to overwrite them (see
-`docs/troubleshooting.md`).
+`sharedModules` (Rex, Zen beta), `users.maikel = import ./home.nix`,
+`extraSpecialArgs.inputs`. Home Manager never clobbers unmanaged files;
+`backupFileExtension` alone fails again on the next activation (Zen
+rewrites `~/.gtkrc-2.0` on every run, and an existing `*.backup` blocks
+the move), so `backupCommand = "true"` no-ops the move and links the
+managed copy over (see `docs/troubleshooting.md`).
