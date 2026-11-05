@@ -1,14 +1,14 @@
 # Zed settings
 
 Source: `config/zed/settings.json` — live-linked to `~/.config/zed/settings.json`
-via `modules/zed.nix`. See https://zed.dev/docs/configuring-zed and
+via `home/modules/zed.nix`. See https://zed.dev/docs/configuring-zed and
 `zed: open default settings` for defaults.
 
 ## Comment volatility
 
 Comments here are hand-written and do **not** survive a save from Zed's own
 settings editor, which rewrites the file from its in-memory model and drops
-every comment. Rationale that must survive lives in `modules/zed.nix` and
+every comment. Rationale that must survive lives in `home/modules/zed.nix` and
 here, not in `settings.json`. The keymap (`keymap.json`) is immune — Zed
 never rewrites it.
 

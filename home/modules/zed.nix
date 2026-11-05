@@ -26,7 +26,11 @@ in
     lua-language-server
     clang
     clang-tools # provides clangd, clang-format, etc.
-    gcc
+    # No `gcc` alongside: its wrapper ships bin/cc and bin/c++ too, and
+    # two wrappers providing the same names break the merged profile env
+    # (buildEnv collision). clang is the user-level compiler via
+    # CC=CXX in home/home.nix; GNU-specific builds get gcc from their
+    # project dev shells instead.
     gdb
     cmake
     ninja

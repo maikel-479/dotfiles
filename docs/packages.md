@@ -19,13 +19,21 @@ All ordinary tools live in `home.packages` in `home/pkgs.nix`. The other
 files add to `home.packages` only what is tied to their purpose:
 
 - `home/modules/zed.nix`: `github-copilot-cli`, `nixd`, `nil`, `nixfmt`,
-  `python315FreeThreading`, `lua-language-server` (Zed edit-prediction
-  provider + language servers — see `docs/zed/settings.md`).
+  `python315FreeThreading`, `lua-language-server`, `clang`,
+  `clang-tools` (provides `clangd`, `clang-format`), `gdb`, `cmake`,
+  `ninja` (Zed edit-prediction provider + language servers and the
+  C/C++ toolchain — see `docs/zed/settings.md`). The compiler env
+  (`CC=clang`, `CXX=clang++`) is set in `home/home.nix`. `gcc` is
+  deliberately absent everywhere in `home.packages` (it was in the
+  recovery set too): compiler wrappers all ship `bin/cc` and `bin/c++`,
+  so two wrappers collide in the merged profile env — GNU-specific
+  builds pull gcc from their project dev shells.
 - `home/modules/stylix.nix`: `nerd-fonts.lilex` and `peano-font`
   (`stylix.fonts.packages` is read-only, so extra fonts go through
   `home.packages`). Peano is Corca's math typeface; the skip is absent
   because Stylix has no "math" slot — it is installed for fontconfig so
   any math consumer can select "Peano" by name.
+- `home/modules/dev.nix`: `devenv`.
 
 ## Overlay packages (`flake.nix`)
 
@@ -48,6 +56,13 @@ and never appear in `home/pkgs.nix`:
   exists, so it is marked unfree.
 - `home/modules/dev.nix`: `devenv`.
 
+## Flake-input packages
+
+Like Zed and Toofan, `helium` (the Chrome-based Helium browser) does not
+come from nixpkgs: it is consumed straight from the `helium-flake` input
+(`packages.<system>.default`) in `home/pkgs.nix`. On NixOS (`main`) the
+same browser is exposed system-wide through that flake's overlay.
+
 ## Deliberately absent (NixOS-only)
 
 `home/pkgs.nix` ends with the list of what was removed for portability and
@@ -65,8 +80,9 @@ why. Two entries deserve their own note:
 
 ## Deferred GUI packages
 
-`kitty`, `ghostty`, `zed`, `libreoffice`, `appflowy`, `mpv`, `vlc` are
-installed through `deferToSystem` (`home/pkgs.nix`): the profile binary is a
+`kitty`, `ghostty`, `zed`, `libreoffice`, `appflowy`, `mpv`, `vlc`,
+`helium` are installed through `deferToSystem` (`home/pkgs.nix`): the profile
+binary is a
 small launcher that execs the host's copy when `which` would find one —
 that is, when the name exists in `/run/current-system/sw/bin`,
 `/usr/local/bin`, `/usr/bin`, or `/bin` — and the Nix copy otherwise.

@@ -52,7 +52,11 @@ in
     git-lfs
 
     rustup
-    gcc
+    # No `gcc` with `clang` (home/modules/zed.nix) in the same profile:
+    # both wrappers ship bin/cc and bin/c++, and two providers of the
+    # same binary name fail the merged profile env (buildEnv collision).
+    # clang is the user-level compiler (CC/CXX in home/home.nix);
+    # GNU-specific builds pull gcc from their project dev shells.
     gnumake
 
     nushell
@@ -92,7 +96,7 @@ in
     (deferToSystem libreoffice)
     (deferToSystem appflowy)
     # gnome-boxes
-    (deferToSystem helium)
+    (deferToSystem inputs.helium-flake.packages.${pkgs.stdenv.hostPlatform.system}.default)
 
     inputs.toofan.packages.${pkgs.stdenv.hostPlatform.system}.default
     (deferToSystem inputs.zed.packages.${pkgs.stdenv.hostPlatform.system}.default)
