@@ -12,7 +12,7 @@ lives in the pages below.
 | `configuration.nix` | [system/configuration.md](system/configuration.md): boot, network, locale, shells, Nix tuning |
 | `home.nix` | [system/home.md](system/home.md): dotfiles, Hyprland live link, session vars |
 | `modules/desktop/nvidia.nix` | [system/nvidia.md](system/nvidia.md): RTX 5050 + iGPU, PRIME offload |
-| `modules/desktop/hyprland.nix`, `plasma.nix`, `gnome.nix`, `modules/stylix.nix` | [system/desktop.md](system/desktop.md) |
+| `modules/desktop/hyprland.nix`, `plasma.nix`, `noctalia.nix`, `gnome.nix`, `modules/stylix.nix` | [system/desktop.md](system/desktop.md) |
 | `modules/dev.nix` | [system/dev.md](system/dev.md): per-project dev shells — direnv, nix-direnv, devenv |
 | `modules/zed.nix`, `modules/zen-browser.nix`, `config/nushell/`, `config/global/` | [system/apps.md](system/apps.md) |
 
@@ -37,10 +37,11 @@ Live-linked `config/hypr/` (no rebuild; see [system/home.md](system/home.md)).
 ## Legacy short versions
 
 **`flake.nix`** declares the inputs (nixpkgs, Home Manager, Stylix,
-Zed, Zen Browser, Quickshell, Darkly, Toofan). It defines the `volundr`
-system. It lists the modules that form the system. A new file must enter
-this list, or enter the list of another module. The file must also enter
-git tracking. Flakes ignore files without git tracking.
+Zed, Zen Browser, Quickshell, Darkly, Toofan, Noctalia, Umbriel). It
+defines the `volundr` system. It lists the modules that form the
+system. A new file must enter this list, or enter the list of another
+module. The file must also enter git tracking. Flakes ignore files
+without git tracking.
 
 **`configuration.nix`** is the system configuration: bootloader,
 networking, audio, user account, fonts, login shell. It imports
@@ -58,9 +59,9 @@ session variables. It must not contain packages — see
 `config/`.
 
 **`modules/desktop/`** contains one file for each desktop session.
-`plasma.nix` (SDDM + Plasma 6) and `hyprland.nix` (SDDM + Hyprland)
-are both imported and active. `gnome.nix` (GDM + GNOME) is present but
-not active.
+`plasma.nix` (Plasma 6), `hyprland.nix` (Hyprland), and `noctalia.nix`
+(Noctalia Greeter + shell + Umbriel compositor) are all imported and
+active. `gnome.nix` (GDM + GNOME) is present but not active.
 
 **`modules/zed.nix`** holds the Zed editor setup: the Nix language
 servers and formatters that Zed calls, and the managed Zed

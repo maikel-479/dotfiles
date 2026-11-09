@@ -3,8 +3,16 @@
   description = "System configuration";
 
   nixConfig = {
-    extra-substituters = [ "https://zed.cachix.org" ];
-    extra-trusted-public-keys = [ "zed.cachix.org-1:/pHQ6dpMsAZk2DiP4WCL0p9YDNKWj2Q5FL20bNmw1cU=" ];
+    extra-substituters = [
+      "https://zed.cachix.org"
+      "https://noctalia.cachix.org"
+      "https://umbriel.cachix.org"
+    ];
+    extra-trusted-public-keys = [
+      "zed.cachix.org-1:/pHQ6dpMsAZk2DiP4WCL0p9YDNKWj2Q5FL20bNmw1cU="
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      "umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="
+    ];
   };
 
   inputs = {
@@ -34,6 +42,18 @@
     quickshell = {
       url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # Noctalia desktop stack: shell + Umbriel compositor (consumed by
+    # modules/desktop/noctalia.nix). Both track their `cachix` branch,
+    # which always points at the latest commit CI has already cached.
+    # Deliberately no `inputs.nixpkgs.follows`: overriding either flake's
+    # nixpkgs changes its derivation hashes, turning every cache hit into
+    # a local compile.
+    noctalia = {
+      url = "github:noctalia-dev/noctalia/cachix";
+    };
+    umbriel = {
+      url = "github:noctalia-dev/umbriel/cachix";
     };
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -80,6 +100,8 @@
               sharedModules = [
                 inputs.rex.homeManagerModules.default
                 inputs.zen-browser.homeModules.beta
+                # Writes ~/.config/umbriel/config.toml (see home.nix).
+                inputs.umbriel.homeModules.default
               ];
               # Zen writes ~/.gtkrc-2.0 on every run, and Home Manager
               # refuses to overwrite a file it did not create. With only

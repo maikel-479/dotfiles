@@ -1,7 +1,8 @@
 # See docs/system/desktop.md (Hyprland section).
 { pkgs, inputs, ... }:
 {
-  services.displayManager.sddm.enable = true;
+  # SDDM was dropped for Noctalia Greeter (modules/desktop/noctalia.nix).
+  # Hyprland stays enabled as a selectable session at the greeter.
   programs.hyprland = {
     enable = true;
     withUWSM = true;

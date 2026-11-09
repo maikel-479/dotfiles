@@ -18,14 +18,23 @@ extra-substituters = [ "https://zed.cachix.org" ];
 extra-trusted-public-keys = [ "zed.cachix.org-1:…" ];
 ```
 
+The Noctalia caches (`noctalia.cachix.org`, `umbriel.cachix.org`) work
+the same way and are declared alongside Zed's. Unlike the Zed package,
+their flakes are also the module sources, so the cache only matches
+when the flakes keep their own nixpkgs pin — see Inputs below.
+
 ## Inputs
 
-`nixpkgs` (`nixos-unstable`). Everything else follows it except `zed`
-and `spotatui`: `zen-browser` (also follows `home-manager`), `darkly`,
-`helium-flake`, `quickshell` (upstream HEAD — nixpkgs lags),
-`home-manager`, `stylix`, `toofan`. `rex` fetches a release tarball and
-pins its own nixpkgs — acceptable, server + CLI ship as release
-binaries.
+`nixpkgs` (`nixos-unstable`). Everything else follows it except `zed`,
+`spotatui`, `noctalia`, and `umbriel`: `zen-browser` (also follows
+`home-manager`), `darkly`, `helium-flake`, `quickshell` (upstream HEAD —
+nixpkgs lags), `home-manager`, `stylix`, `toofan`. `rex` fetches a
+release tarball and pins its own nixpkgs — acceptable, server + CLI
+ship as release binaries. `noctalia` and `umbriel` track their `cachix`
+branches with their own nixpkgs pin: the derivation hashes then match
+the prebuilt binaries on their Cachix caches, while a `follows` would
+guarantee local compiles (see `docs/system/desktop.md`, Noctalia
+section).
 
 ## Outputs
 

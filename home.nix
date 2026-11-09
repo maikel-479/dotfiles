@@ -47,6 +47,18 @@ in
   services.rex.enable = true;
   programs.ssh.enable = true;
 
+  # Umbriel session: start the Noctalia shell with the compositor. The
+  # umbriel home module (flake.nix sharedModules) writes
+  # ~/.config/umbriel/config.toml; keys not set here fall back to
+  # Umbriel's built-in defaults. Only defining a [keybinds] table would
+  # replace the built-in bind set, so don't add one casually.
+  programs.umbriel = {
+    enable = true;
+    settings = {
+      general.autostart = [ "noctalia" ];
+    };
+  };
+
   programs = {
     home-manager.enable = true;
     # `programs.git` is intentionally off: enabling it makes Home Manager

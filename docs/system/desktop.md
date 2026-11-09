@@ -2,9 +2,10 @@
 
 ## Hyprland (`modules/desktop/hyprland.nix`)
 
-Session alongside Plasma; pick one in SDDM. `inputs` is declared because
-NixOS filters module args by signature (value from `specialArgs` in
-`flake.nix` — see `docs/troubleshooting.md` `undefined variable`).
+Session alongside Plasma and Umbriel; pick one at the Noctalia Greeter.
+`inputs` is declared because NixOS filters module args by signature
+(value from `specialArgs` in `flake.nix` — see
+`docs/troubleshooting.md` `undefined variable`).
 
 `programs.hyprland.enable`, `withUWSM = true` (recommended systemd/UWSM
 launch per wiki Hyprland install), `xwayland.enable`. Packages
@@ -24,10 +25,11 @@ reaches `graphical-session.target`, and the portal unit declares
 `nixos-fake-graphical-session.target` to activate the real one. See
 `docs/troubleshooting.md`.
 
-## Plasma (`modules/desktop/plasma.nix`) — active
+## Plasma (`modules/desktop/plasma.nix`)
 
-SDDM + Plasma 6. X11 enabled; XKB `us` (also used by SDDM — Plasma on
-Wayland uses System Settings → Keyboard → Layouts; `lv3:ralt_switch`).
+Plasma 6 (display manager moved to `noctalia.nix`). X11 enabled; XKB
+`us` (also the greeter default — Plasma on Wayland uses System Settings
+→ Keyboard → Layouts; `lv3:ralt_switch`).
 
 Darkly Qt style (upstream `github:Bali10050/Darkly` flake input): only
 `darkly-qt6` is installed. nixpkgs dropped `darkly-qt5` (outdated KF5
@@ -41,6 +43,53 @@ Application Style / Window Decorations.
 
 GDM (Wayland) + GNOME. Present but not imported; see `docs/overview.md`
 for activation.
+
+## Noctalia (`modules/desktop/noctalia.nix`)
+
+The Noctalia desktop stack: greeter, shell, and the Umbriel compositor.
+Two flake inputs, both pinned to their `cachix` branch (the latest
+commit CI has already cached) and deliberately **without**
+`inputs.nixpkgs.follows` — overriding either flake's nixpkgs changes its
+derivation hashes and every build becomes a local compile. Their caches
+are declared in `flake.nix` `nixConfig` (same mechanism as the Zed
+cache; see `docs/system/flake.md`).
+
+- **Noctalia Greeter** (nixpkgs module,
+  `services.displayManager.noctalia-greeter`): replaces SDDM, which was
+  removed from `plasma.nix` and `hyprland.nix` in the same commit —
+  exactly one display manager may be enabled. The module installs the
+  package, enables greetd + polkit + AccountsService, and points greetd
+  at `noctalia-greeter-session`. Settings (`greeter.toml` in
+  `/var/lib/noctalia-greeter`) are managed here and clobbered on every
+  rebuild/boot, so they hold only administrator defaults (cursor, `us`
+  keyboard) plus the startup session: Umbriel preselected
+  (`settings.session.default`, the desktop-entry `Name=` — the same UX
+  SDDM had via its `defaultSession = "plasma"` default). Removing that
+  key makes the greeter fall back to its remembered `[session].last`
+  from `sync.toml`, which survives reboots. Cursor matches stylix
+  (`Bibata_Ghost`, 24). The greeter can copy wallpaper/palette from a
+  running Noctalia session via polkit (auth required unless
+  `passwordlessSyncUsers` is set).
+- **Noctalia shell** (flake NixOS module, `programs.noctalia`):
+  installed system-wide so Umbriel's autostart and its
+  `spawn noctalia ...` keybinds find it. `recommendedServices.enable`
+  adds UPower and power-profiles-daemon (NetworkManager and Bluetooth
+  already come from `configuration.nix`). The systemd user service is
+  off — Umbriel starts the shell itself. Shell settings live in
+  `~/.config/noctalia`, managed by the shell UI, not by Nix.
+- **Umbriel** (flake NixOS module, `programs.umbriel`): installs the
+  compositor, registers the display-manager session, and configures
+  `xdg-desktop-portal-umbriel` for screen sharing. `programs.xwayland`
+  is enabled here (Xwayland starts lazily from PATH; do not rely on
+  Hyprland's own setting for this).
+
+Umbriel's user configuration is written by the Home Manager module
+(`flake.nix` `sharedModules` → `inputs.umbriel.homeModules.default`),
+configured in `home.nix`: `general.autostart = [ "noctalia" ]`. Keys not
+set fall back to Umbriel's built-in defaults, and only a `[keybinds]`
+table replaces the built-in bind set — add one only as a full
+replacement. To hand-edit the config live, switch it to an
+out-of-store symlink like `config/hypr` instead of `settings`.
 
 ## Theming and fonts (`modules/stylix.nix`)
 

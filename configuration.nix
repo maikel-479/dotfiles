@@ -16,6 +16,7 @@ in
     ./modules/stylix.nix
     ./modules/desktop/plasma.nix
     ./modules/desktop/hyprland.nix
+    ./modules/desktop/noctalia.nix
     ./modules/zed.nix
     ./modules/zen-browser.nix
     ./modules/dev.nix
