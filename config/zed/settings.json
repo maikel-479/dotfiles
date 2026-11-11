@@ -1,8 +1,25 @@
 // See docs/zed/settings.md.
 {
+  "lsp": {
+    "rust-analyzer": {
+      "binary": {
+        "path": "/home/maikel/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/bin/rust-analyzer"
+      },
+      "initialization_options": {
+        "linkedProjects": [
+          "/home/maikel/Projects/zed-projects/anchors/Cargo.toml"
+        ]
+      }
+    },
+    "canc": {
+      "binary": {
+        "path": "/home/maikel/.cargo/bin/canc"
+      }
+    }
+  },
   "languages": {
     "C++": {
-      "show_edit_predictions": true
+      "show_edit_predictions": false
     }
   },
   "format_on_save": "modifications",
@@ -12,16 +29,17 @@
       "provider": "opencode",
       "model": "zen/muse-spark-1.2",
       "enable_thinking": true,
-      "effort": "xhigh",
+      "effort": "xhigh"
     },
     "favorite_models": [],
     "model_parameters": [],
     "sandbox_permissions": {
-      "allow_unsandboxed": true,
-    },
+      "allow_unsandboxed": true
+    }
   },
   "outline_panel": {
-    "multi_buffer_hide_symbols": false,
+    "dock": "left",
+    "multi_buffer_hide_symbols": false
   },
   "buffer_line_height": "comfortable",
   "buffer_font_weight": 400.0,
@@ -32,18 +50,18 @@
   "theme": {
     "mode": "dark",
     "light": "Hadal Shallows",
-    "dark": "Hadal Midnight",
+    "dark": "Hadal Midnight"
   },
   "icon_theme": {
     "mode": "dark",
-    "light": "Hadal Midnight",
-    "dark": "Hadal Midnight",
+    "light": "Hadal Shallows",
+    "dark": "Hadal Midnight"
   },
   "vim_mode": true,
   "vim": {
     "use_system_clipboard": "on_yank",
     "toggle_relative_line_numbers": true,
-    "use_smartcase_find": true,
+    "use_smartcase_find": true
   },
   "show_completions_on_input": true,
   "relative_line_numbers": "enabled",
@@ -54,55 +72,146 @@
     "git_status": false,
     "activate_on_close": "history",
     "show_close_button": "hover",
-    "show_diagnostics": "off",
+    "show_diagnostics": "off"
   },
   "edit_predictions": {
-    "provider": "mercury",
+    "mode": "subtle",
+    "provider": "mercury"
   },
   "show_edit_predictions": false,
   "cursor_blink": true,
   "cursor_animation": {
-    "enabled": true,
+    "enabled": true
   },
   "project_panel": {
     "bold_folder_labels": false,
     "entry_spacing": "comfortable",
-    "file_icons": true,
+    "file_icons": true
   },
   "terminal": {
     "font_family": "GeistMono Nerd Font Mono",
     "toolbar": {
-      "breadcrumbs": false,
+      "breadcrumbs": false
     },
     "cursor_shape": "bar",
     "blinking": "on",
     "env": {
-      "TERM": "",
+      "TERM": ""
     },
     "detect_venv": {
       "on": {
-        "directories": [".env", "env", ".venv", "venv"],
-        "activate_script": "default",
-      },
-    },
+        "directories": [
+          ".env",
+          "env",
+          ".venv",
+          "venv"
+        ],
+        "activate_script": "default"
+      }
+    }
   },
   "agent_servers": {
     "mistral-vibe": {
-      "type": "registry",
+      "type": "registry"
     },
     "Opencode": {
       "default_config_options": {
-        "model": "opencode/glm-5.3-flash-free",
+        "model": "opencode/glm-5.3-flash-free"
       },
       "command": "/home/maikel/.opencode/bin/opencode2",
-      "args": ["acp"],
-      "type": "custom",
-    },
+      "args": [
+        "acp"
+      ],
+      "type": "custom"
+    }
   },
   "proxy": "",
   "session": {
-    "trust_all_worktrees": true,
+    "trust_all_worktrees": true
   },
   "cli_default_open_behavior": "existing_window",
   "load_direnv": "shell_hook",
+  "semantic_tokens": "combined",
+  "global_lsp_settings": {
+    "semantic_token_rules": [
+      {
+        "font_weight": "bold",
+        "foreground_color": "#7aa2f7",
+        "token_modifiers": [
+          "note"
+        ],
+        "token_type": "tag"
+      },
+      {
+        "font_weight": "bold",
+        "foreground_color": "#e0af68",
+        "token_modifiers": [
+          "todo"
+        ],
+        "token_type": "tag"
+      },
+      {
+        "font_weight": "bold",
+        "foreground_color": "#f7768e",
+        "token_modifiers": [
+          "fixme"
+        ],
+        "token_type": "tag"
+      },
+      {
+        "font_weight": "bold",
+        "foreground_color": "#f7768e",
+        "token_modifiers": [
+          "bug"
+        ],
+        "token_type": "tag"
+      },
+      {
+        "font_weight": "bold",
+        "foreground_color": "#bb9af7",
+        "token_modifiers": [
+          "hack"
+        ],
+        "token_type": "tag"
+      },
+      {
+        "font_weight": "bold",
+        "foreground_color": "#9aa5f4",
+        "token_modifiers": [
+          "perf"
+        ],
+        "token_type": "tag"
+      },
+      {
+        "font_weight": "bold",
+        "token_modifiers": [
+          "strong"
+        ],
+        "token_type": "span"
+      },
+      {
+        "font_style": "italic",
+        "token_modifiers": [
+          "emphasis"
+        ],
+        "token_type": "span",
+        "underline": true
+      },
+      {
+        "font_style": "normal",
+        "token_modifiers": [
+          "underscore"
+        ],
+        "token_type": "span",
+        "underline": true
+      },
+      {
+        "background_color": "#292e42",
+        "token_modifiers": [
+          "code"
+        ],
+        "token_type": "span"
+      }
+    ]
+  }
 }

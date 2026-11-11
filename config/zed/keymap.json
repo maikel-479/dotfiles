@@ -33,48 +33,42 @@
   {
     "context": "VimControl && !menu",
     "bindings": {
-        "alt-;": "command_palette::Toggle",
-        ", =": "editor::Format",
-        ", f": "file_finder::Toggle",
-        ", d": "diagnostics::Deploy",
-        ", /": "pane::DeploySearch",
-        ", e": "project_panel::ToggleFocus",
-        ", a": "agent::ToggleFocus",
-        ", r": "projects::OpenRecent",
-        ", t": "terminal_panel::Toggle",
-        ", l": "lsp_tool::ToggleMenu",
-        ", L": "language_selector::Toggle",
-        ", g": "git_panel::ToggleFocus",
-        ", g b": "git::Branch",
-        ", g w": "git::Worktree",
-        ", g c": "git::Commit",
-        ", g a": "git::Amend",
-        ", g f": "git::Fetch",
-        ", g p": "git::Push",
-        ", g l": "git::Pull",
-        ", g s": "git::StageAll",
-        ", g u": "git::UnstageAll",
-        ", g d": "git::OpenFileDiff",
-        ", g m": "git::OpenModifiedFiles",
-        ", g h": "git::Blame",
-        ", g r": "git::Restore",
-        ", g t": "git::ViewStash",
-        ", g n": "git::CreatePullRequest",
-        ", g i": "git::Init",
-        ", \\": "pane::SplitRight",
-        ", -": "pane::SplitDown",
-        ", ]": "workspace::ToggleRightDock",
-        ", [": "workspace::ToggleLeftDock",
-    },
-  },
-  // --- Prefix key: `u` ---
-  {
-    "context": "VimControl && !menu",
-    "bindings": {
-      "u t": "theme::ToggleMode",
-      "u h": "theme_selector::Toggle",
-      "u i": "icon_theme_selector::Toggle",
-      "u p": "workspace::ToggleEditPrediction",
+      "alt-;": "command_palette::Toggle",
+      ", =": "editor::Format",
+      ", f": "file_finder::Toggle",
+      ", d": "diagnostics::Deploy",
+      ", /": "pane::DeploySearch",
+      ", e": "project_panel::ToggleFocus",
+      ", a": "agent::ToggleFocus",
+      ", r": "projects::OpenRecent",
+      ", t": "terminal_panel::Toggle",
+      ", l": "lsp_tool::ToggleMenu",
+      ", L": "language_selector::Toggle",
+      ", g": "git_panel::ToggleFocus",
+      ", g b": "git::Branch",
+      ", g w": "git::Worktree",
+      ", g c": "git::Commit",
+      ", g a": "git::Amend",
+      ", g f": "git::Fetch",
+      ", g p": "git::Push",
+      ", g l": "git::Pull",
+      ", g s": "git::StageAll",
+      ", g u": "git::UnstageAll",
+      ", g d": "git::OpenFileDiff",
+      ", g m": "git::OpenModifiedFiles",
+      ", g h": "git::Blame",
+      ", g r": "git::Restore",
+      ", g t": "git::ViewStash",
+      ", g n": "git::CreatePullRequest",
+      ", g i": "git::Init",
+      ", \\": "pane::SplitRight",
+      ", -": "pane::SplitDown",
+      ", ]": "workspace::ToggleRightDock",
+      ", [": "workspace::ToggleLeftDock",
+      ", u t": "theme::ToggleMode",
+      ", u h": "theme_selector::Toggle",
+      ", u i": "icon_theme_selector::Toggle",
+      ", u p": "workspace::ToggleEditPrediction",
     },
   },
   // --- Terminal ---
@@ -103,7 +97,7 @@
       "o": "project_panel::RevealInFileManager",
       "shift-h": "project_panel::OpenSplitHorizontal",
       "shift-v": "project_panel::OpenSplitVertical",
-      "l": "project_panel::Open"
+      "l": "project_panel::Open",
     },
   },
   // --- Git panel ---
@@ -130,15 +124,15 @@
       "ctrl-l": "workspace::ActivatePaneRight",
     },
   },
-  {
-    "context": "Editor && vim_mode == insert",
-    "bindings": {
-      "alt-h": "workspace::ActivatePaneLeft",
-      "alt-j": "workspace::ActivatePaneDown",
-      "alt-k": "workspace::ActivatePaneUp",
-      "alt-l": "workspace::ActivatePaneRight",
-    },
-  },
+  // {
+  //   "context": "Editor && vim_mode == insert",
+  //   "bindings": {
+  //     "alt-h": "workspace::ActivatePaneLeft",
+  //     "alt-j": "workspace::ActivatePaneDown",
+  //     "alt-k": "workspace::ActivatePaneUp",
+  //     "alt-l": "workspace::ActivatePaneRight",
+  //   },
+  // },
   {
     "context": "Dock",
     "bindings": {
@@ -189,26 +183,26 @@
   {
     "context": "Editor && extension == md",
     "bindings": {
-      ", p": "markdown::OpenPreviewToTheSide"
-    }
+      ", p": "markdown::OpenPreviewToTheSide",
+    },
   },
   {
     "context": "Editor && (extension == csv || extension == tsv || extension == ssv || extension == psv || extension == jsonl || extension == ndjson)",
     "bindings": {
-      ", p": "tabular_data::OpenPreviewToTheSide"
-    }
+      ", p": "tabular_data::OpenPreviewToTheSide",
+    },
   },
   {
     "context": "Editor && extension == svg",
     "bindings": {
-      ", p": "svg::OpenPreviewToTheSide"
-    }
+      ", p": "svg::OpenPreviewToTheSide",
+    },
   },
   {
     "context": "(VimControl && !menu) || (!Editor && !Terminal)",
     "bindings": {
-      ", q": "pane::CloseActiveItem"
-    }
+      ", q": "pane::CloseActiveItem",
+    },
   },
   // {
   //   "context": "(VimControl && !menu) || (!Editor && !Terminal)",
@@ -218,9 +212,9 @@
   // }
 
   {
-      "context": "Workspace",
-      "unbind": {
-          "ctrl-r": "projects::OpenRecent",
-      },
-  }
+    "context": "Workspace",
+    "unbind": {
+      "ctrl-r": "projects::OpenRecent",
+    },
+  },
 ]

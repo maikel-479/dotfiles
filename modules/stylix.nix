@@ -12,9 +12,34 @@
     # Stylix only understands "qtct" (docs: options/modules/qt.html),
     # so the value cannot be changed to silence it.
 
-    # image = /home/maikel/Pictures/Wallpapers/catppuccin-mocha.svg;
+    # The image must live inside this flake and be git-tracked: Stylix
+    # consumes it as a derivation input, and pure eval forbids reading
+    # absolute paths outside the tree.
+    image = ../assets/wallpapers/midway.jpg;
     imageScalingMode = "fill";
-    base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
+
+    # Monochrome palette sampled from midway.jpg: near-black backdrop,
+    # charcoal ribbon, silver highlights. The image contains no chroma, so
+    # every slot is neutral grey; accents (base08-0F) are separated purely
+    # by lightness so syntax highlighting remains readable.
+    base16Scheme = {
+      base00 = "101010"; # backdrop black (default bg)
+      base01 = "181818"; # charcoal shadow (lighter bg)
+      base02 = "262626"; # deep grey (selection bg)
+      base03 = "525252"; # mid grey (comments, secondary text)
+      base04 = "8a8a8a"; # grey (dark fg)
+      base05 = "b6b6b6"; # soft silver (default fg)
+      base06 = "d4d4d4"; # pale silver (light fg)
+      base07 = "f2f2f2"; # brightest highlight (brightest fg)
+      base08 = "9e9e9e"; # red slot, dim silver
+      base09 = "8c8c8c"; # orange slot, darker silver
+      base0A = "b8b8b8"; # yellow slot, mid bright
+      base0B = "a6a6a6"; # green slot, mid
+      base0C = "969696"; # cyan slot, mid dark
+      base0D = "909090"; # blue slot, darker
+      base0E = "aaaaaa"; # magenta slot
+      base0F = "808080"; # brown slot, darkest accent
+    };
 
     # NOTE: do not set `targets.qt.enable = false` here.
     # Stylix gates its desktop auto-detection behind that option
