@@ -15,6 +15,7 @@
     nushell
     kitty
     ghostty
+    inputs.rio.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     # Kvantum manager and themes. The attribute is `qtstyleplugin-kvantum`
     # under `qt6Packages`; a bare `kvantum` does not exist in nixpkgs and
@@ -49,6 +50,10 @@
     vlc
     mpv
     ffmpeg
+
+    # Runtime libs for prebuilt/non-Nix binaries (e.g. zeron via nix-ld)
+    alsa-lib
+    stdenv.cc.cc.lib
 
     libreoffice
     appflowy

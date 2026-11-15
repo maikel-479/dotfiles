@@ -72,6 +72,12 @@
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
     };
+    # Rio terminal built from upstream. No nixpkgs.follows so CI-built
+    # binaries from rioterm.cachix.org (declared in Rio's flake) remain
+    # cache hits instead of being rebuilt locally.
+    rio = {
+      url = "github:raphamorim/rio";
+    };
     spotatui.url = "github:LargeModGames/spotatui";
   };
 
