@@ -18,6 +18,7 @@ eval "$(rex completion bash)"
 . "/home/maikel/.config/vite-plus/env"
 
 alias ls=eza
+alias devsh="devenv shell"
 alias oc=opencode2
 alias ai="atuin ai inline"
 alias config="nvim /home/${USER}/.config/system/config/global/bashrc"
@@ -26,6 +27,8 @@ alias gc="git clone --recurse-submodules"
 alias y=yazi
 [ ! -f "$HOME/.x-cmd.root/X" ] || . "$HOME/.x-cmd.root/X"
 
+export PATH="$HOME/.local/bin:$PATH"
+eval "$(but completions bash)"
 # NvChad in ~/.config/nvimrc. NVIM_APPNAME makes nvim use that config plus
 # ~/.local/{share,state}/nvimrc and ~/.cache/nvimrc, leaving ~/.config/nvim alone.
 alias chad='NVIM_APPNAME=nvimrc nvim'

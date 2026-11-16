@@ -1,7 +1,6 @@
 # See docs/system/desktop.md (Noctalia section).
 {
   inputs,
-  pkgs,
   ...
 }:
 {
@@ -30,8 +29,8 @@
     };
 
     # Umbriel compositor: installs the package, registers the
-    # display-manager session (so the greeter lists it), and configures
-    # xdg-desktop-portal-umbriel for screen sharing.
+    # display-manager session (so the login screen lists it), and
+    # configures xdg-desktop-portal-umbriel for screen sharing.
     umbriel.enable = true;
 
     # Umbriel starts Xwayland lazily from PATH for X11 applications.
@@ -40,41 +39,23 @@
     xwayland.enable = true;
   };
 
-  # Noctalia Greeter on greetd replaces SDDM (dropped from plasma.nix
-  # and hyprland.nix in the same commit: exactly one display manager may
-  # be enabled). The nixpkgs module installs the package, enables
-  # greetd + polkit + AccountsService, and points greetd at
-  # `noctalia-greeter-session`.
-  services.displayManager.noctalia-greeter = {
-    enable = true;
-    # Match the stylix cursor (modules/stylix.nix) so the login screen
-    # looks like the desktop.
-    cursorTheme = {
-      package = pkgs.bibata-cursors-translucent;
-      name = "Bibata_Ghost";
-    };
-    settings = {
-      cursor.size = 24;
-      keyboard.layout = "us";
-      # Preselect Umbriel at startup (SDDM behaved the same way via its
-      # defaultSession = "plasma" default). Value is the desktop entry
-      # `Name=`. Remove to fall back to the greeter's remembered
-      # `[session].last` from sync.toml.
-      session.default = "Umbriel";
-    };
-  };
+  # SDDM is the display manager. It replaced the Noctalia Greeter on
+  # greetd (which had replaced SDDM earlier: exactly one display manager
+  # may be enabled). The greeter is kept explicitly disabled so the
+  # intent survives refactors; its module gates greetd + polkit +
+  # AccountsService on `enable`, so this also keeps greetd off.
+  services.displayManager.noctalia-greeter.enable = false;
 
-  # Session discovery for the greeter. greetd runs without
-  # XDG_DATA_DIRS (NixOS exports the aggregated session dirs only
-  # through /etc/set-environment, which the greeter's service
-  # environment never reads), so sessions are found under
-  # /run/current-system/sw/share. Hyprland and Umbriel land there via
-  # their own modules; Plasma's split-out sessions derivation does not,
-  # and without it the greeter lists no Plasma session at all.
-  environment.systemPackages = [
-    pkgs.kdePackages.plasma-workspace.sessions
-    # The greeter runs X11 sessions through `startx`; without xinit the
-    # (now listed) "Plasma (X11)" entry fails with "startx not found".
-    pkgs.xinit
-  ];
+  services.displayManager.sddm.enable = true;
+
+  # Preselect Umbriel at startup (the greeter did the same via
+  # `settings.session.default`; SDDM's old default was plasma).
+  # Value is the desktop entry basename: umbriel.desktop.
+  services.displayManager.defaultSession = "umbriel";
+
+  # Session discovery: unlike the greeter (which ran without
+  # XDG_DATA_DIRS and needed `plasma-workspace.sessions` + `xinit` in
+  # systemPackages), SDDM lists sessions from `services.displayManager.
+  # sessionPackages`, which the Plasma, Hyprland and Umbriel modules
+  # populate themselves. No extra packages needed here.
 }

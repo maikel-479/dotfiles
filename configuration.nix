@@ -147,7 +147,17 @@ in
   programs = {
     firefox.enable = true;
     nushell.enable = true;
-    nix-ld.enable = true;
+    nix-ld = {
+      enable = true;
+      libraries = with pkgs; [
+        alsa-lib
+        stdenv.cc.cc.lib
+        wayland
+        libxkbcommon
+        libGL
+        vulkan-loader
+      ];
+    };
   };
 
   nixpkgs.config.allowUnfree = true;

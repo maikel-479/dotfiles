@@ -28,7 +28,7 @@ reaches `graphical-session.target`, and the portal unit declares
 ## Plasma (`modules/desktop/plasma.nix`)
 
 Plasma 6 (display manager moved to `noctalia.nix`). X11 enabled; XKB
-`us` (also the greeter default — Plasma on Wayland uses System Settings
+`us` (also the SDDM default — Plasma on Wayland uses System Settings
 → Keyboard → Layouts; `lv3:ralt_switch`).
 
 Darkly Qt style (upstream `github:Bali10050/Darkly` flake input): only
@@ -46,7 +46,8 @@ for activation.
 
 ## Noctalia (`modules/desktop/noctalia.nix`)
 
-The Noctalia desktop stack: greeter, shell, and the Umbriel compositor.
+The Noctalia desktop stack: login screen (SDDM), shell, and the Umbriel
+compositor.
 Two flake inputs, both pinned to their `cachix` branch (the latest
 commit CI has already cached) and deliberately **without**
 `inputs.nixpkgs.follows` — overriding either flake's nixpkgs changes its
@@ -54,22 +55,17 @@ derivation hashes and every build becomes a local compile. Their caches
 are declared in `flake.nix` `nixConfig` (same mechanism as the Zed
 cache; see `docs/system/flake.md`).
 
-- **Noctalia Greeter** (nixpkgs module,
-  `services.displayManager.noctalia-greeter`): replaces SDDM, which was
-  removed from `plasma.nix` and `hyprland.nix` in the same commit —
-  exactly one display manager may be enabled. The module installs the
-  package, enables greetd + polkit + AccountsService, and points greetd
-  at `noctalia-greeter-session`. Settings (`greeter.toml` in
-  `/var/lib/noctalia-greeter`) are managed here and clobbered on every
-  rebuild/boot, so they hold only administrator defaults (cursor, `us`
-  keyboard) plus the startup session: Umbriel preselected
-  (`settings.session.default`, the desktop-entry `Name=` — the same UX
-  SDDM had via its `defaultSession = "plasma"` default). Removing that
-  key makes the greeter fall back to its remembered `[session].last`
-  from `sync.toml`, which survives reboots. Cursor matches stylix
-  (`Bibata_Ghost`, 24). The greeter can copy wallpaper/palette from a
-  running Noctalia session via polkit (auth required unless
-  `passwordlessSyncUsers` is set).
+- **SDDM** (`services.displayManager.sddm`, set in `noctalia.nix`):
+  replaced the Noctalia Greeter on greetd, which had earlier replaced
+  SDDM itself — exactly one display manager may be enabled. The greeter
+  is kept explicitly disabled (`noctalia-greeter.enable = false`) so the
+  intent survives refactors; its module gates greetd + polkit +
+  AccountsService on `enable`, so this also keeps greetd off. SDDM
+  preselects Umbriel via `services.displayManager.defaultSession`
+  (`"umbriel"`, the desktop-entry basename). Unlike the greeter, SDDM
+  lists sessions from `services.displayManager.sessionPackages`, which
+  the Plasma, Hyprland and Umbriel modules populate themselves — no
+  `plasma-workspace.sessions` / `xinit` workaround needed.
 - **Noctalia shell** (flake NixOS module, `programs.noctalia`):
   installed system-wide so Umbriel's autostart and its
   `spawn noctalia ...` keybinds find it. `recommendedServices.enable`

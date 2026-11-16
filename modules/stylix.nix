@@ -69,12 +69,8 @@
       };
 
       monospace = {
-        # Nerd Font build: the plain `geist-font` has no Powerline/glyph
-        # codepoints, so starship's `nf-cod-terminal_bash` and `nf-linux-nixos`
-        # symbols (and kitty's `GeistMono Nerd Font Mono` request) render as
-        # tofu boxes.
-        package = pkgs.nerd-fonts.geist-mono;
-        name = "GeistMono Nerd Font Mono";
+        package = pkgs.paper-mono;
+        name = "Paper Mono";
       };
 
       emoji = {
@@ -86,9 +82,11 @@
 
   # `stylix.fonts.packages` is read-only (stylix derives it from the four
   # slots above), so extra Nerd Font builds go through the NixOS option.
-  # Zed's `buffer_font_family` is "Lilex Nerd Font Mono"; `monospace` above
-  # already installs geist-mono.
+  # Zed's `buffer_font_family` is "Lilex Nerd Font Mono" and its terminal
+  # panel requests "GeistMono Nerd Font Mono" (config/zed/settings.json);
+  # both are installed here instead of the stylix slots.
   fonts.packages = with pkgs; [
     nerd-fonts.lilex
+    nerd-fonts.geist-mono
   ];
 }

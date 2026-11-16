@@ -41,6 +41,7 @@
     herdr
     uv
     uv-sort
+    paper-mono
 
     aria2 # cmd: aria2c
     ani-cli

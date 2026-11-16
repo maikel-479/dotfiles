@@ -7,8 +7,8 @@
 }:
 {
   services = {
-    # SDDM was dropped for Noctalia Greeter (modules/desktop/noctalia.nix).
-    # Plasma stays enabled as a selectable session at the greeter.
+    # SDDM (the display manager) lives in modules/desktop/noctalia.nix.
+    # Plasma stays enabled as a selectable session at the login screen.
     desktopManager.plasma6.enable = true;
     xserver = {
       enable = true;
