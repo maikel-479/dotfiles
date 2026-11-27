@@ -1,5 +1,6 @@
 // See docs/zed/settings.md.
 {
+  "diff_view_style": "unified",
   "lsp": {
     "rust-analyzer": {
       "binary": {
@@ -37,7 +38,7 @@
   },
   "outline_panel": {
     "dock": "left",
-    "multi_buffer_hide_symbols": false,
+    // "multi_buffer_hide_symbols": false,
   },
   "buffer_line_height": "comfortable",
   "buffer_font_weight": 400.0,
@@ -48,12 +49,12 @@
   "theme": {
     "mode": "dark",
     "light": "Hadal Shallows",
-    "dark": "Hadal Twilight",
+    "dark": "Hadal Midnight",
   },
   "icon_theme": {
     "mode": "dark",
     "light": "Hadal Shallows",
-    "dark": "Hadal Twilight",
+    "dark": "Hadal Midnight",
   },
   "vim_mode": true,
   "vim": {
@@ -82,6 +83,7 @@
     "enabled": true,
   },
   "project_panel": {
+    "button": true,
     "bold_folder_labels": false,
     "entry_spacing": "comfortable",
     "file_icons": true,
