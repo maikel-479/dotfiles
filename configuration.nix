@@ -57,6 +57,7 @@ in
 
   # Installs the graphical user interface for managing your VMs
   programs.virt-manager.enable = true;
+  programs.tack.enable = true;
 
   # Force Intel Nested Virtualization so you can run Docker/minikube inside your VMs
   boot.extraModprobeConfig = ''
