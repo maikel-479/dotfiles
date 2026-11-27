@@ -51,6 +51,6 @@
   # while this system's Qt5 is 5.15.19, so Qt5 apps never load it. It
   # also pulls the whole Qt5 + gstreamer/fftw tree in for no benefit.
   environment.systemPackages = [
-    inputs.darkly.packages.${pkgs.system}.darkly-qt6
+    inputs.darkly.packages.${pkgs.stdenv.hostPlatform.system}.darkly-qt6
   ];
 }

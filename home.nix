@@ -45,7 +45,22 @@ in
   # run "loginctl enable-linger" once to keep it alive while logged out.
   programs.rex.enable = true;
   services.rex.enable = true;
-  programs.ssh.enable = true;
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    matchBlocks."*" = {
+      forwardAgent = false;
+      addKeysToAgent = "no";
+      compression = false;
+      serverAliveInterval = 0;
+      serverAliveCountMax = 3;
+      hashKnownHosts = false;
+      userKnownHostsFile = "~/.ssh/known_hosts";
+      controlMaster = "no";
+      controlPath = "~/.ssh/master-%r@%n:%p";
+      controlPersist = "no";
+    };
+  };
 
   # Umbriel session: start the Noctalia shell with the compositor. The
   # umbriel home module (flake.nix sharedModules) writes
