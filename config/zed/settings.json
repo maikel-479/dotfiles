@@ -1,6 +1,4 @@
-// See docs/zed/settings.md.
 {
-  // ── Appearance ──────────────────────────────────────────────────────────────
   "theme": {
     "mode": "system",
     "light": "Hadal Shallows",
@@ -31,7 +29,6 @@
     "show": "never",
   },
 
-  // ── Window & chrome ─────────────────────────────────────────────────────────
   "title_bar": {
     "open_menus_on_hover": false,
     "button_layout": "platform_default",
@@ -53,7 +50,6 @@
     "show_diagnostics": "all",
   },
 
-  // ── Editor behavior ─────────────────────────────────────────────────────────
   "autosave": "on_focus_change",
   "format_on_save": "modifications",
   "tab_size": 2,
@@ -62,7 +58,6 @@
   "diff_view_style": "unified",
   "semantic_tokens": "combined",
 
-  // ── Vim ─────────────────────────────────────────────────────────────────────
   "vim_mode": true,
   "vim": {
     "use_system_clipboard": "on_yank",
@@ -70,14 +65,12 @@
     "use_smartcase_find": true,
   },
 
-  // ── Edit predictions ────────────────────────────────────────────────────────
   "show_edit_predictions": true,
   "edit_predictions": {
     "mode": "subtle",
     "provider": "mercury",
   },
 
-  // ── Panels ──────────────────────────────────────────────────────────────────
   "project_panel": {
     "sticky_scroll": true,
     "button": true,
@@ -89,7 +82,6 @@
     "dock": "left",
   },
 
-  // ── Terminal ────────────────────────────────────────────────────────────────
   "terminal": {
     "font_family": "GeistMono Nerd Font Mono",
     "toolbar": {
@@ -108,7 +100,6 @@
     },
   },
 
-  // ── Languages & LSP ─────────────────────────────────────────────────────────
   "languages": {
     "C++": {
       "show_edit_predictions": false,
@@ -211,7 +202,6 @@
     ],
   },
 
-  // ── Agent servers ───────────────────────────────────────────────────────────
   "agent_servers": {
     "mistral-vibe": {
       "type": "registry",
@@ -226,7 +216,6 @@
     },
   },
 
-  // ── Environment & session ───────────────────────────────────────────────────
   "cli_default_open_behavior": "existing_window",
   "load_direnv": "shell_hook",
   "proxy": "",

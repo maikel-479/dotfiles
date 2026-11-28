@@ -1,4 +1,3 @@
--- See docs/hypr/look.md.
 hl.config({
     general = {
         gaps_in  = 1,
@@ -29,7 +28,6 @@ hl.config({
             enabled      = true,
             range        = 4,
             render_power = 3,
-            -- color        = 0xee1a1a1a,
         },
 
         blur = {
@@ -71,21 +69,6 @@ hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 1.21, bezier = "
 hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "quick" })
 
--- hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
--- hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0 })
--- hl.window_rule({
---     name  = "no-gaps-wtv1",
---     match = { float = false, workspace = "w[tv1]" },
---     border_size = 0,
---     rounding    = 0,
--- })
--- hl.window_rule({
---     name  = "no-gaps-f1",
---     match = { float = false, workspace = "f[1]" },
---     border_size = 0,
---     rounding    = 0,
--- })
-
 hl.config({
     dwindle = {
         preserve_split = true,
@@ -95,7 +78,6 @@ hl.config({
 hl.config({
     master = {
         mfact      = 0.55,
-        -- new_status = "slave",
         orientation = "left",
         focus_master_on_close = true,
     },
@@ -106,9 +88,3 @@ hl.config({
         fullscreen_on_one_column = true,
     },
 })
-
--- hl.config({
---     xwayland = {
---         force_zero_scaling = true,
---     },
--- })

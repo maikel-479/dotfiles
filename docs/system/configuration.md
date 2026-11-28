@@ -8,7 +8,8 @@ https://search.nixos.org/options, `nixos-help`. Full option index in
 ## Imports
 
 Hardware scan, `modules/stylix.nix`, `pkgs.nix`, desktops
-(`plasma` and `hyprland` active; `gnome` present inactive), `nvidia`,
+(`plasma`, `hyprland` and `noctalia`/Umbriel active; `gnome` present but
+inactive), `nvidia`,
 `zed`, `zen-browser`, `dev`. See `docs/system/desktop.md`,
 `docs/system/apps.md`, `docs/system/nvidia.md`,
 [docs/system/dev.md](dev.md).
@@ -21,8 +22,9 @@ Hardware scan, `modules/stylix.nix`, `pkgs.nix`, desktops
 - Host `volundr`. Wi-Fi via NetworkManager with wpa_supplicant backend;
   nixpkgs enables `networking.wireless` itself for this (manages nothing,
   no conflict). Only set `networking.wireless.networks` alongside
-  NetworkManager for unmanaged interfaces, else evaluation fails. Proxy
-  keys kept as commented template. `networkmanager.enable = true`.
+  NetworkManager for unmanaged interfaces, else evaluation fails. No
+  proxy settings are enabled in this file (the commented template was
+  removed); add them here when needed. `networkmanager.enable = true`.
 - Time `Africa/Lagos`. Locale `en_US.UTF-8` + `C.UTF-8`;
   per-category `LC_*` overrides in `extraLocaleSettings`.
   `en_US.UTF-8` all the way — no `en_NG`. Plasma had written
@@ -39,7 +41,7 @@ Hardware scan, `modules/stylix.nix`, `pkgs.nix`, desktops
 
 X11 enabled (safe to disable on Wayland-only), console follows XKB,
 CUPS printing, Bluetooth (+ `blueman` for KDE tray), PipeWire
-(ALSA incl. 32-bit, Pulse; JACK commented opt-in), libinput touchpad.
+(ALSA incl. 32-bit, Pulse; JACK is not enabled), libinput touchpad.
 Libvirtd VM stack: `qemu_kvm`, `runAsRoot`, `swtpm` (emulates TPM 2.0 —
 needed for a Windows 11 VM) + `programs.virt-manager`; `maikel` is in
 the `libvirtd` and `kvm` groups.
@@ -74,10 +76,12 @@ the `libvirtd` and `kvm` groups.
 - 16 GB `/swapfile` safety net. `nix-ld` enabled. GC weekly,
   `--delete-older-than 14d` (generations stay rollbackable).
 
-## Commented templates (kept)
+## Optional settings (not enabled)
 
-`programs.mtr`, `programs.gnupg.agent (+SSH)`, OpenSSH daemon, firewall
-ports / disable, `system.copySystemConfiguration`.
+`programs.mtr`, `programs.gnupg.agent` (with SSH support), the OpenSSH
+daemon, firewall port rules / `firewall.enable = false`, and
+`system.copySystemConfiguration` are not configured. The commented
+templates were removed; add the relevant options here if needed.
 
 ## State version
 

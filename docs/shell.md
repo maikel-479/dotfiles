@@ -46,6 +46,24 @@ sudo chsh -s /run/current-system/sw/bin/bash maikel
 
 Log out and log in again, or reopen the terminal.
 
+## Starship prompt
+
+`config/starship.toml` is managed from `home.nix` like the other shell
+dotfiles. It is comment-free; the key intent is:
+
+- `command_timeout = 500` — modules must resolve quickly or they are
+  skipped. Starship is installed with `cargo install` for the timeout
+  fix, which is not in nixpkgs (see `docs/system/apps.md`).
+- `palette = "aion"` maps six names (`cosmic`, `amber`, `gold`, `teal`,
+  `violet`, `dim`) to ANSI colors so the prompt follows the terminal
+  theme; replace them with hex values only to pin exact colors.
+- Glyph values such as `nf-cod-terminal_bash` and `nf-linux-nixos`
+  require a Nerd Font (installed system-wide — see
+  `docs/system/desktop.md`); plain fonts render them as tofu boxes.
+- `nix_shell` uses `heuristic = false` because `/nix/store` is always in
+  `PATH` on NixOS, which would make the heuristic fire in every shell.
+  It reads `IN_NIX_SHELL`, so ad-hoc `nix shell nixpkgs#x` is not shown.
+
 ## Bash aliases do not work in terminals
 
 A deleted `shell.nix` file set:
@@ -87,6 +105,6 @@ To use bash aliases in terminals, `~/.bashrc` needs this line:
 [ -f /etc/bashrc ] && . /etc/bashrc
 ```
 
-That line belongs in `config/global/bashrc.sh`.
+That line belongs in `config/global/bashrc`.
 `home.nix` manages `~/.bashrc` from that file (`home.file.".bashrc"`).
 The file then cannot differ from your configuration.

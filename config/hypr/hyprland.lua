@@ -1,8 +1,6 @@
--- See docs/hypr/overview.md.
 hl.monitor({
     output   = "",
     mode     = "2560x1600@120.00Hz",
-    -- mode     = "1920x1080@144",
     position = "auto",
     scale    = "1.25",
 })

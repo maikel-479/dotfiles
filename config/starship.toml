@@ -1,8 +1,5 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
-# ── Layout ────────────────────────────────────────────────────────────────
-# host (ssh only) · path · git · nix · languages · duration
-# ❯ on its own line
 add_newline = true
 command_timeout = 500
 palette = "aion"
@@ -23,28 +20,24 @@ $cmd_duration\
 $line_break\
 $character"""
 
-# ── Palette ───────────────────────────────────────────────────────────────
-# Mapped to ANSI names so it follows your terminal theme.
-# Swap in exact hex values here to pin the colors.
 [palettes.aion]
-cosmic = "blue"          # cosmic blue    → paths
-amber  = "yellow"        # plasma amber   → git status, host
-gold   = "bright-yellow" # ionized gold   → transient git state
-teal   = "cyan"          # aurora teal    → languages, success
-violet = "purple"        # magnetic violet→ branch, vi mode
-dim    = "bright-black"  # void           → low-priority info
+cosmic = "blue"
+amber  = "yellow"
+gold   = "bright-yellow"
+teal   = "cyan"
+violet = "purple"
+dim    = "bright-black"
 
-# ── Context ───────────────────────────────────────────────────────────────
 [shell]
 disabled = false
 style = "dim"
 format = "[$indicator]($style) "
-bash_indicator = "\uebca"        # nf-cod-terminal_bash
-fish_indicator = "\U000f023a"    # nf-md-fish
-pwsh_indicator = "\U000f0a0a"    # nf-md-powershell
-zsh_indicator = "zsh"            # no dedicated glyph
-nu_indicator = "nu"              # no dedicated glyph
-unknown_indicator = "\uf489"     # nf-oct-terminal
+bash_indicator = "\uebca"
+fish_indicator = "\U000f023a"
+pwsh_indicator = "\U000f0a0a"
+zsh_indicator = "zsh"
+nu_indicator = "nu"
+unknown_indicator = "\uf489"
 
 [hostname]
 ssh_only = true
@@ -59,7 +52,6 @@ truncate_to_repo = true
 read_only = " ro"
 format = "[$path]($style)[$read_only]($read_only_style) "
 
-# ── Git ───────────────────────────────────────────────────────────────────
 [git_branch]
 symbol = ""
 style = "violet"
@@ -86,21 +78,15 @@ staged = "+${count}"
 renamed = "»${count}"
 deleted = "✘${count}"
 
-# ── Nix ───────────────────────────────────────────────────────────────────
-# Driven by IN_NIX_SHELL: nix-shell, nix develop, nix-direnv.
-# heuristic is off: on NixOS /nix/store is always in PATH, so it always fires.
-# Not detected: ad-hoc `nix shell nixpkgs#x` (sets no env var).
-# Shows: icon, then "pure" if pure, then the shell/devShell name if set.
 [nix_shell]
 heuristic = false
-symbol = "\uf313"        # nf-linux-nixos
+symbol = "\uf313"
 pure_msg = "pure"
 impure_msg = ""
 unknown_msg = ""
 style = "cosmic"
 format = '[$symbol( $state)( $name)]($style) '
 
-# ── Languages (render only when project files are detected) ───────────────
 [rust]
 symbol = ""
 version_format = "${raw}"
@@ -125,7 +111,6 @@ version_format = "${raw}"
 style = "teal"
 format = "[lua $version]($style) "
 
-# ── Timing & prompt character ─────────────────────────────────────────────
 [cmd_duration]
 min_time = 2000
 style = "dim"

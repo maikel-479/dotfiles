@@ -16,9 +16,10 @@ https://wiki.hypr.land/Configuring/.
 hl.monitor({ output = "", mode = "2560x1600@120.00Hz", position = "auto", scale = "1.25" })
 ```
 
-Ref: https://wiki.hypr.land/Configuring/Basics/Monitors/. The commented
-`1920x1080@144` mode is the fallback for external/weaker panels. `output =
-""` matches the active monitor.
+Ref: https://wiki.hypr.land/Configuring/Basics/Monitors/. `output = ""`
+matches the active monitor. For an external or weaker panel, change `mode`
+here (the `1920x1080@144` fallback template was removed with the config
+comments).
 
 ## Misc
 
@@ -33,7 +34,7 @@ hl.config({ misc = { force_default_wallpaper = 1, disable_hyprland_logo = true }
 
 | File | Docs | Contents |
 |---|---|---|
-| `config/auto.lua` | `docs/hypr/input.md#autostart` | autostart template (all commented) |
+| `config/auto.lua` | `docs/hypr/input.md#autostart` | live session-target handler |
 | `config/bind.lua` | `docs/hypr/bindings.md` | programs, `SUPER` bindings, workspaces, media keys |
 | `config/env.lua` | `docs/hypr/env.md` | `AQ_*`, cursor, Qt/GTK/SDL backends |
 | `config/look.lua` | `docs/hypr/look.md` | gaps, borders, decoration, animations, layouts |

@@ -28,7 +28,10 @@ when the flakes keep their own nixpkgs pin — see Inputs below.
 `nixpkgs` (`nixos-unstable`). Everything else follows it except `zed`,
 `spotatui`, `noctalia`, and `umbriel`: `zen-browser` (also follows
 `home-manager`), `darkly`, `helium-flake`, `quickshell` (upstream HEAD —
-nixpkgs lags), `home-manager`, `stylix`, `toofan`. `rex` fetches a
+nixpkgs lags), `home-manager`, `stylix`, `toofan`. `darkly` follows nixpkgs
+because Qt6 plugins are locked to the Qt minor they were built against: a
+stale pin built `darkly6.so` for Qt 6.8.2 while the system runs 6.11.2, so
+the style could never load and apps selecting it aborted. `rex` fetches a
 release tarball and pins its own nixpkgs — acceptable, server + CLI
 ship as release binaries. `noctalia` and `umbriel` track their `cachix`
 branches with their own nixpkgs pin: the derivation hashes then match

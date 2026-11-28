@@ -212,15 +212,15 @@ the QML module are different things. Confirm with:
 find "$(readlink -f /etc/profiles/per-user/$USER/lib/qt-6/plugins/styles/libkvantum.so | cut -d/ -f1-5)" -name '*.qml'
 ```
 
-The real cause is `targets.qt.enable = false` in `modules/stylix.nix`.
+Setting `targets.qt.enable = false` in `modules/stylix.nix` causes this:
 Stylix gates its desktop auto-detection behind that option, so disabling it
 leaves `targets.qt.platform` at the `qtct` default, which maps to Kvantum.
 Home Manager keeps its own `enable` (`autoEnable = nixosConfig != null`), so
-it stays on and applies the broken style.
-
-Remove the option and let Stylix detect Plasma. Override
-`targets.qt.platform` only when the detected value is wrong. Verify before
-rebuilding:
+it stays on and applies the broken style. The option is no longer set in
+`modules/stylix.nix`; config files carry no comments or disabled templates,
+so do not reintroduce it as a "safe" toggle. Let Stylix detect Plasma and
+override `targets.qt.platform` only when the detected value is wrong.
+Verify before rebuilding:
 
 ```bash
 nix eval --impure --expr '

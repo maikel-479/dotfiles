@@ -2,7 +2,7 @@
 
 ## Hyprland (`modules/desktop/hyprland.nix`)
 
-Session alongside Plasma and Umbriel; pick one at the Noctalia Greeter.
+Session alongside Plasma and Umbriel; pick one at the SDDM login screen.
 `inputs` is declared because NixOS filters module args by signature
 (value from `specialArgs` in `flake.nix` — see
 `docs/troubleshooting.md` `undefined variable`).
@@ -89,21 +89,27 @@ out-of-store symlink like `config/hypr` instead of `settings`.
 
 ## Theming and fonts (`modules/stylix.nix`)
 
-Stylix owns theming and fonts. Base16 `catppuccin-mocha`, dark polarity,
-Bibata cursor, and the font set (`lilex`, `geist-font`, `source-serif`,
-Noto emoji) system-wide so terminals and editors outside the Home profile
-resolve them (see `docs/packages.md`).
+Stylix owns theming and fonts: a custom monochrome Base16 scheme sampled
+from `assets/wallpapers/midway.jpg` (near-black backdrop, silver
+highlights; accents separated by lightness, since the image has no
+chroma), dark polarity, Bibata cursor, and the font set (`paper-mono`,
+`geist-font`, `source-serif`, Noto emoji) system-wide so terminals and
+editors outside the Home profile resolve them (see `docs/packages.md`).
+The wallpaper must stay inside the flake and be git-tracked: Stylix
+consumes it as a derivation input and pure eval forbids absolute paths
+outside the tree.
 
 Nerd Font builds are required, not cosmetic:
 
-- `fonts.monospace` is `pkgs.nerd-fonts.geist-mono`
-  (`GeistMono Nerd Font Mono`) — kitty's `font_family` asks for exactly
-  that name, and starship's `nf-cod-terminal_bash` / `nf-linux-nixos`
-  symbols only exist in a Nerd Font. The plain `geist-font` has no such
-  codepoints, so the shell indicator renders as a tofu box.
-- `fonts.packages = [ nerd-fonts.lilex ]` adds `Lilex Nerd Font Mono`, which
-  Zed requests as `buffer_font_family`. (`stylix.fonts.packages` is
-  read-only — stylix derives it from the four font slots.)
+- `fonts.monospace` is `pkgs.paper-mono` (`Paper Mono`), the system default.
+  `fonts.packages` adds the Nerd Font builds Zed needs: `nerd-fonts.lilex`
+  (`Lilex Nerd Font Mono`, Zed's `buffer_font_family`) and
+  `nerd-fonts.geist-mono` (`GeistMono Nerd Font Mono`, requested by Zed's
+  terminal panel). (`stylix.fonts.packages` is read-only — stylix derives
+  it from the four font slots, so extra builds go through the NixOS
+  option instead.)
+- Starship's `nf-cod-terminal_bash` / `nf-linux-nixos` symbols also need a
+  Nerd Font; a plain font renders them as tofu boxes. See `docs/shell.md`.
 
 After a font change, restart kitty (or `pkill -USR1 kitty`) — it caches
 the resolved font at startup.

@@ -1,8 +1,8 @@
 # Overview
 
-This document describes each file in this repository. Code files carry
-only a one-line pointer (e.g. `# See docs/system/flake.md`); rationale
-lives in the pages below.
+This document describes each file in this repository. Code files are
+deliberately comment-free; rationale and cross-references live in the
+pages below.
 
 ## System (`docs/system/`)
 
@@ -60,7 +60,7 @@ session variables. It must not contain packages — see
 
 **`modules/desktop/`** contains one file for each desktop session.
 `plasma.nix` (Plasma 6), `hyprland.nix` (Hyprland), and `noctalia.nix`
-(Noctalia Greeter + shell + Umbriel compositor) are all imported and
+(SDDM + Noctalia shell + Umbriel compositor) are all imported and
 active. `gnome.nix` (GDM + GNOME) is present but not active.
 
 **`modules/zed.nix`** holds the Zed editor setup: the Nix language
