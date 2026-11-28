@@ -133,6 +133,7 @@ in
     isNormalUser = true;
     description = "Ademuyiwa Afolabi";
     shell = pkgs.bash;
+    linger = true; # NOTE: Enables user sessions to persist after logout(Required for Superlogical-Rex).
     extraGroups = [
       "networkmanager"
       "wheel"
