@@ -51,6 +51,7 @@
     vlc
     mpv
     ffmpeg
+    wl-clipboard
 
     # Runtime libs for prebuilt/non-Nix binaries (e.g. zeron via nix-ld)
     alsa-lib
