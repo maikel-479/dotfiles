@@ -28,7 +28,7 @@ Bash is the login shell; Nushell is for interactive use — see
 
 ### Start here
 
-| | |
+| Docs | Description |
 |---|---|
 | [docs/overview.md](docs/overview.md) | What each file in this repo does |
 | [docs/rebuilding.md](docs/rebuilding.md) | Rebuild, dry-run, rollback, update, formatting |
@@ -38,7 +38,7 @@ Bash is the login shell; Nushell is for interactive use — see
 
 ### System
 
-| | |
+| Docs | Description |
 |---|---|
 | [docs/system/flake.md](docs/system/flake.md) | Inputs, binary caches, outputs |
 | [docs/system/configuration.md](docs/system/configuration.md) | Boot, network, locale, users, Nix tuning |
@@ -50,7 +50,7 @@ Bash is the login shell; Nushell is for interactive use — see
 
 ### Editors and desktop config
 
-| | |
+| Docs | Description |
 |---|---|
 | [docs/zed/settings.md](docs/zed/settings.md) | Zed settings keys |
 | [docs/zed/keymap.md](docs/zed/keymap.md) | Zed bindings and leader chords |
