@@ -25,9 +25,16 @@ in
   # chrome/userContent.css into the profile, overriding Zen's own
   # chrome. Zen ships its own mods for this; the Sine engine handles
   # userChrome under chrome/sine-mods/ instead.
-  stylix.targets.zen-browser = {
-    enable = false;
-    profileNames = [ ];
+  stylix.targets = {
+    zen-browser = {
+      enable = false;
+      profileNames = [ ];
+    };
+    rofi.enable = false;
+    qt = {
+      enable = false;
+      platform = "qtct";
+    };
   };
 
   xdg.configFile = {
@@ -48,17 +55,17 @@ in
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
-    matchBlocks."*" = {
-      forwardAgent = false;
-      addKeysToAgent = "no";
-      compression = false;
-      serverAliveInterval = 0;
-      serverAliveCountMax = 3;
-      hashKnownHosts = false;
-      userKnownHostsFile = "~/.ssh/known_hosts";
-      controlMaster = "no";
-      controlPath = "~/.ssh/master-%r@%n:%p";
-      controlPersist = "no";
+    settings."*" = {
+      ForwardAgent = false;
+      AddKeysToAgent = "no";
+      Compression = false;
+      ServerAliveInterval = 0;
+      ServerAliveCountMax = 3;
+      HashKnownHosts = false;
+      UserKnownHostsFile = "~/.ssh/known_hosts";
+      ControlMaster = "no";
+      ControlPath = "~/.ssh/master-%r@%n:%p";
+      ControlPersist = "no";
     };
   };
 
