@@ -5,34 +5,22 @@
     "context": "vim_mode == insert || vim_mode == replace",
     "bindings": {
       "j k": "vim::NormalBefore",
-      "k j": "vim::NormalBefore",
-    },
+      "k j": "vim::NormalBefore"
+    }
   },
-  // --- Vim: help / hover ---
+
+  // --- Vim: normal/visual mode ---
   {
     "context": "VimControl && !menu",
     "bindings": {
+      // Help / hover
       "g h": "editor::Hover",
-    },
-  },
-  // --- Vim: move lines ---
-  {
-    "context": "VimControl && !menu",
-    "bindings": {
+
+      // Move lines
       "shift-k": "editor::MoveLineUp",
       "shift-j": "editor::MoveLineDown",
-    },
-  },
-  // --- Leader key: `,` (global) ---
-  {
-    "bindings": {
-      ", z": "workspace::ToggleZoom",
-    },
-  },
-  // --- Leader key: `,` (editors, vim modes) ---
-  {
-    "context": "VimControl && !menu",
-    "bindings": {
+
+      // Leader (`,`)
       "alt-;": "command_palette::Toggle",
       ", =": "editor::Format",
       ", f": "file_finder::Toggle",
@@ -44,6 +32,9 @@
       ", t": "terminal_panel::Toggle",
       ", l": "lsp_tool::ToggleMenu",
       ", L": "language_selector::Toggle",
+      ", o": "outline_panel::Toggle",
+
+      // Git
       ", g": "git_panel::ToggleFocus",
       ", g b": "git::Branch",
       ", g w": "git::Worktree",
@@ -61,30 +52,77 @@
       ", g t": "git::ViewStash",
       ", g n": "git::CreatePullRequest",
       ", g i": "git::Init",
+
+      // Splits / docks
       ", \\": "pane::SplitRight",
       ", -": "pane::SplitDown",
       ", ]": "workspace::ToggleRightDock",
       ", [": "workspace::ToggleLeftDock",
+
+      // UI toggles
       ", u t": "theme::ToggleMode",
       ", u h": "theme_selector::Toggle",
       ", u i": "icon_theme_selector::Toggle",
       ", u p": "workspace::ToggleEditPrediction",
-    },
+
+      // Pane navigation
+      "alt-h": "workspace::ActivatePaneLeft",
+      "alt-j": "workspace::ActivatePaneDown",
+      "alt-k": "workspace::ActivatePaneUp",
+      "alt-l": "workspace::ActivatePaneRight",
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight",
+
+      // Rebanked defaults
+      "ctrl-shift-h": "buffer_search::DeployReplace",
+      "alt-shift-l": "editor::SelectLine"
+    }
   },
+
+  // --- Global ---
+  {
+    "bindings": {
+      ", z": "workspace::ToggleZoom",
+      "ctrl-alt-shift-j": "workspace::ToggleBottomDock"
+    }
+  },
+
   // --- Terminal ---
   {
     "context": "Workspace && !Terminal",
     "bindings": {
-      "alt-t": "workspace::NewCenterTerminal",
-    },
+      "alt-t": "workspace::NewCenterTerminal"
+    }
   },
+
+  // --- Docks / panels ---
   {
     "context": "Dock",
     "bindings": {
       ", t": "terminal_panel::Toggle",
-    },
+      "alt-h": "workspace::ActivatePaneLeft",
+      "alt-j": "workspace::ActivatePaneDown",
+      "alt-k": "workspace::ActivatePaneUp",
+      "alt-l": "workspace::ActivatePaneRight"
+    }
   },
-  // --- File explorer ---
+  {
+    "context": "Dock && !Terminal",
+    "bindings": {
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-w h": "workspace::ActivatePaneLeft",
+      "ctrl-w j": "workspace::ActivatePaneDown",
+      "ctrl-w k": "workspace::ActivatePaneUp",
+      "ctrl-w l": "workspace::ActivatePaneRight"
+    }
+  },
+
+  // --- Project panel ---
   {
     "context": "ProjectPanel && not_editing",
     "bindings": {
@@ -97,9 +135,10 @@
       "o": "project_panel::RevealInFileManager",
       "shift-h": "project_panel::OpenSplitHorizontal",
       "shift-v": "project_panel::OpenSplitVertical",
-      "l": "project_panel::Open",
-    },
+      "l": "project_panel::Open"
+    }
   },
+
   // --- Git panel ---
   {
     "context": "GitPanel && ChangesList && !GitBranchSelector && !GitRepositorySelector",
@@ -107,114 +146,47 @@
       "r": "git::RestoreFile",
       "shift-h": "git::FileHistory",
       "shift-d": "git::RestoreTrackedFiles",
-      "t": "git::TrashUntrackedFiles",
-    },
+      "t": "git::TrashUntrackedFiles"
+    }
   },
-  // --- Pane & dock navigation ---
-  {
-    "context": "Editor && VimControl && !menu",
-    "bindings": {
-      "alt-h": "workspace::ActivatePaneLeft",
-      "alt-j": "workspace::ActivatePaneDown",
-      "alt-k": "workspace::ActivatePaneUp",
-      "alt-l": "workspace::ActivatePaneRight",
-      "ctrl-h": "workspace::ActivatePaneLeft",
-      "ctrl-j": "workspace::ActivatePaneDown",
-      "ctrl-k": "workspace::ActivatePaneUp",
-      "ctrl-l": "workspace::ActivatePaneRight",
-    },
-  },
-  // {
-  //   "context": "Editor && vim_mode == insert",
-  //   "bindings": {
-  //     "alt-h": "workspace::ActivatePaneLeft",
-  //     "alt-j": "workspace::ActivatePaneDown",
-  //     "alt-k": "workspace::ActivatePaneUp",
-  //     "alt-l": "workspace::ActivatePaneRight",
-  //   },
-  // },
-  {
-    "context": "Dock",
-    "bindings": {
-      "alt-h": "workspace::ActivatePaneLeft",
-      "alt-j": "workspace::ActivatePaneDown",
-      "alt-k": "workspace::ActivatePaneUp",
-      "alt-l": "workspace::ActivatePaneRight",
-    },
-  },
-  {
-    "context": "Dock && !Terminal",
-    "bindings": {
-      "ctrl-h": "workspace::ActivatePaneLeft",
-      "ctrl-j": "workspace::ActivatePaneDown",
-      "ctrl-k": "workspace::ActivatePaneUp",
-      "ctrl-l": "workspace::ActivatePaneRight",
-      "ctrl-w h": "workspace::ActivatePaneLeft",
-      "ctrl-w j": "workspace::ActivatePaneDown",
-      "ctrl-w k": "workspace::ActivatePaneUp",
-      "ctrl-w l": "workspace::ActivatePaneRight",
-    },
-  },
-  // --- Rebanked defaults ---
-  {
-    "context": "Editor && VimControl && !menu",
-    "bindings": {
-      "ctrl-shift-h": "buffer_search::DeployReplace",
-      "alt-shift-l": "editor::SelectLine",
-    },
-  },
-  {
-    "bindings": {
-      "ctrl-alt-shift-j": "workspace::ToggleBottomDock",
-    },
-  },
-  // {
-  //   "context": "Workspace",
-  //   "bindings": {
-  //     ":": "command_palette::Toggle"
-  //   }
-  // },
-  // {
-  //   "context": "Workspace",
-  //   "unbind": {
-  //     "ctrl-shift-p": "command_palette::Toggle"
-  //   }
-  // },
+
+  // --- Previews ---
   {
     "context": "Editor && extension == md",
     "bindings": {
-      ", p": "markdown::OpenPreviewToTheSide",
-    },
+      ", p": "markdown::OpenPreviewToTheSide"
+    }
   },
   {
     "context": "Editor && (extension == csv || extension == tsv || extension == ssv || extension == psv || extension == jsonl || extension == ndjson)",
     "bindings": {
-      ", p": "tabular_data::OpenPreviewToTheSide",
-    },
+      ", p": "tabular_data::OpenPreviewToTheSide"
+    }
   },
   {
     "context": "Editor && extension == svg",
     "bindings": {
-      ", p": "svg::OpenPreviewToTheSide",
-    },
+      ", p": "svg::OpenPreviewToTheSide"
+    }
   },
-  {
-    "context": "(VimControl && !menu) || (!Editor && !Terminal)",
-    "bindings": {
-      ", q": "pane::CloseActiveItem",
-    },
-  },
-  // {
-  //   "context": "(VimControl && !menu) || (!Editor && !Terminal)",
-  //   "unbind": {
-  //     "ctrl-w q": "pane::CloseActiveItem"
-  //   }
-  // }
 
+  // --- Workspace ---
+  {
+    "context": "Workspace",
+    "bindings": {
+      ", ]": "workspace::ToggleRightDock",
+      ", [": "workspace::ToggleLeftDock",
+      ", q": "pane::CloseActiveItem",
+      ", shift-t": "workspace::NewTerminal"
+    }
+  },
   {
     "context": "Workspace",
     "unbind": {
+      "ctrl-alt-b": "workspace::ToggleRightDock",
+      "ctrl-b": "workspace::ToggleLeftDock",
       "ctrl-r": "projects::OpenRecent",
-    },
+      "ctrl-~": "workspace::NewTerminal"
+    }
   },
 ]

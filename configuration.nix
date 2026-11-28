@@ -57,6 +57,7 @@ in
 
   # Installs the graphical user interface for managing your VMs
   programs.virt-manager.enable = true;
+  programs.tack.enable = true;
 
   # Force Intel Nested Virtualization so you can run Docker/minikube inside your VMs
   boot.extraModprobeConfig = ''
@@ -132,6 +133,7 @@ in
     isNormalUser = true;
     description = "Ademuyiwa Afolabi";
     shell = pkgs.bash;
+    linger = true; # NOTE: Enables user sessions to persist after logout(Required for Superlogical-Rex).
     extraGroups = [
       "networkmanager"
       "wheel"
@@ -175,6 +177,13 @@ in
         ;
     })
   ];
+
+  nix.settings = {
+    extra-substituters = [ "https://cache.manic.systems" ];
+    extra-trusted-public-keys = [
+      "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
+    ];
+  };
 
   nix = {
     package = pkgs.lix;

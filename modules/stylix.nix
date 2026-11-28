@@ -4,8 +4,7 @@
     enable = true;
     polarity = "dark"; # "either"/"dark"/"light"
 
-    # The qt target is left at its default (autoEnable). The rofi font
-    # option was renamed upstream: see programs.rofi.settings.font.
+    # The qt target is left at its default (autoEnable).
     # This warning is expected and harmless:
     #   stylix: qt: `config.stylix.targets.qt.platform` other than 'qtct'
     #   are currently unsupported: kde.
@@ -48,7 +47,8 @@
     # the Kvantum style and blanks Plasma: KWin and plasmashell abort with
     # `module "kvantum" is not installed`.
     # Override `targets.qt.platform` instead if the detected value is wrong.
-    # targets.rofi.enable = false;
+    # Rofi is not configured in this repo; its Stylix HM target is disabled
+    # in home.nix to avoid the deprecated `programs.rofi.font` warning.
     opacity.terminal = 0.75;
 
     cursor = {

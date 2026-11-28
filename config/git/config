@@ -100,6 +100,7 @@
 	autostash = true
 	updateRefs = true
 	missingCommitsCheck = warn
+	stat = true
 
 [rerere]
 	enabled = true
@@ -118,6 +119,7 @@
 	colorMovedWs = allow-indentation-change
 	mnemonicPrefix = true
 	compactionHeuristic = true
+	statGraphWidth = 40
 	tool = nvimdiff
 
 [difftool "nvimdiff"]
@@ -318,6 +320,7 @@
 
 	# Remote operations
 	pl = pull --rebase --autostash
+	up = "!f() { git fetch --prune || exit 1; n=$(git rev-list --count HEAD..@{u} 2>/dev/null) || { echo '● no upstream configured'; exit 0; }; if [ \"$n\" = \"0\" ]; then echo '● up to date'; exit 0; fi; echo \"● $n incoming commit(s)\"; git --no-pager log --graph --pretty=format:'%C(yellow)●%Creset %C(dim yellow)%h%Creset %C(white)%s%Creset %C(magenta)%d%Creset %C(dim white)· %an, %ar%Creset' --color=always HEAD..@{u}; echo; git pull --rebase --autostash; }; f"
 	ps = push origin HEAD
 	sync = !git pull --rebase && git push
 	update = !git fetch origin -p && git merge --ff-only origin/$(git branch --show-current)

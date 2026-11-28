@@ -24,8 +24,9 @@
 
     bat
     chafa
+    croc
     fd
-    delta
+    delta #NOTE: essential for git diffs
     ripgrep
     jq
     eza
@@ -50,10 +51,16 @@
     vlc
     mpv
     ffmpeg
+    wl-clipboard
 
     # Runtime libs for prebuilt/non-Nix binaries (e.g. zeron via nix-ld)
     alsa-lib
     stdenv.cc.cc.lib
+
+    # AppImage launcher. Provides an FHS environment (fontconfig, X11,
+    # GTK, etc.) so prebuilt AppImages work on NixOS. Run with:
+    #   appimage-run ./path/to/app.AppImage
+    appimage-run
 
     libreoffice
     appflowy

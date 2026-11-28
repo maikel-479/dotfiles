@@ -1,91 +1,95 @@
 // See docs/zed/settings.md.
 {
-  "lsp": {
-    "rust-analyzer": {
-      "binary": {
-        "path": "/home/maikel/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/bin/rust-analyzer"
-      },
-      "initialization_options": {
-        "linkedProjects": ["/home/maikel/Projects/zed-projects/anchors/Cargo.toml"]
-      }
-    },
-    "canc": {
-      "binary": {
-        "path": "/home/maikel/.cargo/bin/canc"
-      }
-    }
+  // ── Appearance ──────────────────────────────────────────────────────────────
+  "theme": {
+    "mode": "system",
+    "light": "Hadal Shallows",
+    "dark": "Hadal Midnight",
   },
-  "languages": {
-    "C++": {
-      "show_edit_predictions": false,
-    },
+  "icon_theme": {
+    "mode": "system",
+    "light": "Hadal Shallows",
+    "dark": "Hadal Midnight",
   },
-  "format_on_save": "modifications",
-  "tab_size": 2,
-  "agent": {
-    "default_model": {
-      "provider": "opencode",
-      "model": "zen/muse-spark-1.2",
-      "enable_thinking": true,
-      "effort": "xhigh",
-    },
-    "favorite_models": [],
-    "model_parameters": [],
-    "sandbox_permissions": {
-      "allow_unsandboxed": true,
-    },
-  },
-  "outline_panel": {
-    "dock": "left",
-    "multi_buffer_hide_symbols": false,
-  },
-  "buffer_line_height": "comfortable",
-  "buffer_font_weight": 400.0,
   "ui_font_family": "Lilex",
   "ui_font_size": 16,
   "buffer_font_family": "Lilex Nerd Font Mono",
   "buffer_font_size": 15,
-  "theme": {
-    "mode": "dark",
-    "light": "Hadal Shallows",
-    "dark": "Hadal Twilight",
+  "buffer_font_weight": 400.0,
+  "buffer_line_height": "comfortable",
+  "cursor_blink": true,
+  "cursor_animation": {
+    "enabled": true,
   },
-  "icon_theme": {
-    "mode": "dark",
-    "light": "Hadal Shallows",
-    "dark": "Hadal Twilight",
+  "show_whitespaces": "selection",
+  "indent_guides": {
+    "enabled": true,
+    "coloring": "fixed",
+    "background_coloring": "disabled",
   },
-  "vim_mode": true,
-  "vim": {
-    "use_system_clipboard": "on_yank",
-    "toggle_relative_line_numbers": true,
-    "use_smartcase_find": true,
+  "minimap": {
+    "show": "never",
   },
-  "show_completions_on_input": true,
-  "relative_line_numbers": "enabled",
-  "autosave": "on_focus_change",
+
+  // ── Window & chrome ─────────────────────────────────────────────────────────
+  "title_bar": {
+    "open_menus_on_hover": false,
+    "button_layout": "platform_default",
+    "show_menus": false,
+    "show_branch_status_icon": false,
+  },
+  "window_title_format": "${projectName}${fileName}",
+  "window_title_separator": " — ",
+  "tab_bar": {
+    "show_pinned_tabs_in_separate_row": false,
+    "show": true,
+  },
   "tabs": {
     "close_position": "right",
     "file_icons": false,
     "git_status": false,
     "activate_on_close": "history",
     "show_close_button": "hover",
-    "show_diagnostics": "off",
+    "show_diagnostics": "all",
   },
+
+  // ── Editor behavior ─────────────────────────────────────────────────────────
+  "autosave": "on_focus_change",
+  "format_on_save": "modifications",
+  "tab_size": 2,
+  "show_completions_on_input": true,
+  "relative_line_numbers": "enabled",
+  "diff_view_style": "unified",
+  "semantic_tokens": "combined",
+
+  // ── Vim ─────────────────────────────────────────────────────────────────────
+  "vim_mode": true,
+  "vim": {
+    "use_system_clipboard": "on_yank",
+    "toggle_relative_line_numbers": true,
+    "use_smartcase_find": true,
+  },
+
+  // ── Edit predictions ────────────────────────────────────────────────────────
+  "show_edit_predictions": true,
   "edit_predictions": {
     "mode": "subtle",
     "provider": "mercury",
   },
-  "show_edit_predictions": true,
-  "cursor_blink": true,
-  "cursor_animation": {
-    "enabled": true,
-  },
+
+  // ── Panels ──────────────────────────────────────────────────────────────────
   "project_panel": {
+    "sticky_scroll": true,
+    "button": true,
     "bold_folder_labels": false,
     "entry_spacing": "comfortable",
     "file_icons": true,
   },
+  "outline_panel": {
+    "dock": "left",
+  },
+
+  // ── Terminal ────────────────────────────────────────────────────────────────
   "terminal": {
     "font_family": "GeistMono Nerd Font Mono",
     "toolbar": {
@@ -103,28 +107,49 @@
       },
     },
   },
-  "agent_servers": {
-    "mistral-vibe": {
-      "type": "registry",
+
+  // ── Languages & LSP ─────────────────────────────────────────────────────────
+  "languages": {
+    "C++": {
+      "show_edit_predictions": false,
     },
-    "Opencode": {
-      "default_config_options": {
-        "model": "opencode/iceman-free",
+  },
+  "lsp": {
+    "rust-analyzer": {
+      "binary": {
+        "path": "/home/maikel/.rustup/toolchains/1.98.1-x86_64-unknown-linux-gnu/bin/rust-analyzer",
       },
-      "command": "/home/maikel/.opencode/bin/opencode2",
-      "args": ["acp"],
-      "type": "custom",
+      "initialization_options": {
+        "linkedProjects": [
+          "/home/maikel/Projects/zed-projects/anchors/Cargo.toml",
+        ],
+      },
+    },
+    "canc": {
+      "binary": {
+        "path": "/home/maikel/.cargo/bin/canc",
+      },
+    },
+    "nil": {
+      "settings": {
+        "nil": {
+          "nix": {
+            "flake": {
+              "autoArchive": true,
+            },
+          },
+        },
+      },
     },
   },
-  "proxy": "",
-  "session": {
-    "trust_all_worktrees": true,
-  },
-  "cli_default_open_behavior": "existing_window",
-  "load_direnv": "shell_hook",
-  "semantic_tokens": "combined",
   "global_lsp_settings": {
     "semantic_token_rules": [
+      {
+        "font_weight": "bold",
+        "foreground_color": "#7aa2f7",
+        "token_modifiers": ["Challenge"],
+        "token_type": "keyword",
+      },
       {
         "font_weight": "bold",
         "foreground_color": "#7aa2f7",
@@ -184,5 +209,33 @@
         "token_type": "comment",
       },
     ],
+  },
+
+  // ── Agent servers ───────────────────────────────────────────────────────────
+  "agent_servers": {
+    "mistral-vibe": {
+      "type": "registry",
+    },
+    "Opencode": {
+      "default_config_options": {
+        "model": "opencode/iceman-free",
+      },
+      "command": "/home/maikel/.opencode/bin/opencode2",
+      "args": ["acp"],
+      "type": "custom",
+    },
+  },
+
+  // ── Environment & session ───────────────────────────────────────────────────
+  "cli_default_open_behavior": "existing_window",
+  "load_direnv": "shell_hook",
+  "proxy": "",
+  "session": {
+    "trust_all_worktrees": true,
+  },
+  "telemetry": {
+    "anthropic_retention": false,
+    "diagnostics": true,
+    "metrics": false,
   },
 }

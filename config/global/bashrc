@@ -18,7 +18,16 @@ eval "$(rex completion bash)"
 . "/home/maikel/.config/vite-plus/env"
 
 alias ls=eza
+# ---
+up() { local p=; for ((i=0;i<${1:-1};i++)); do p+=../; done; cd "$p"; }
+  alias ..='up 1'
+  alias ...='up 2'
+  alias ....='up 3'
+  alias .....='up 4'
+# ---
+alias cls=clear
 alias devsh="devenv shell"
+alias ..="cd .."
 alias oc=opencode2
 alias ai="atuin ai inline"
 alias config="nvim /home/${USER}/.config/system/config/global/bashrc"
