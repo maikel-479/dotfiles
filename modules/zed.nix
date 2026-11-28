@@ -23,6 +23,10 @@ in
     ninja
   ];
 
+  # Zed downloads a wasi-sdk to compile extension grammars; its clang binary
+  # needs libtinfo.so.6 at runtime on NixOS.
+  programs.nix-ld.libraries = with pkgs; [ ncurses ];
+
   home-manager.users.maikel.xdg.configFile = {
     "zed/settings.json".source = linkOutOfStore "zed-settings-symlink" "config/zed/settings.json";
 
