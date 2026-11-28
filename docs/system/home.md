@@ -21,8 +21,8 @@ reading the release notes.
 ## Files
 
 - `home.file`: dotfile map (store copy symlinked into place — never edit
-  in place; edit the source and rebuild). Only `.bashrc` plus a
-  commented `nvim` template today.
+  in place; edit the source and rebuild). Only `.bashrc` is managed today;
+  the commented `nvim` template was removed.
 - `xdg.configFile."hypr"`: live link into the repo
   (`mkOutOfStoreSymlink /home/maikel/.config/system/config/hypr`) —
   Hyprland reloads on save, no rebuild. Absolute path on purpose: Nix

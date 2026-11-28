@@ -18,12 +18,12 @@ symlink outside the store, linked into place on activation.
   tools).
 - `xdg.configFile."zed/settings.json"`: live link — Zed can write it, so
   the theme toggle/settings editor work and land as repo edits (`git diff`
-  + commit). Accepted cost: the first save rewrites the file and drops
-  every comment; surviving rationale lives here and in
-  `docs/zed/settings.md`.
+  + commit). The file is intentionally comment-free: Zed's settings editor
+  rewrites it from its in-memory model and would discard any comment.
+  Rationale lives here and in `docs/zed/settings.md`.
 - `xdg.configFile."zed/keymap.json"`: live link, no activation needed.
-  Zed never rewrites it, so its comments are safe (see
-  `docs/zed/keymap.md`).
+  Zed never rewrites it; it is comment-free like the rest of the config
+  (see `docs/zed/keymap.md`).
 
 ## Zen Browser (`modules/zen-browser.nix`)
 
@@ -49,7 +49,7 @@ repo source, see `docs/shell.md`). `config.nu`: no banner, `buffer_editor
 zed`, sqlite history (`max_size 1_000_000`, `sync_on_enter`, `isolation`),
 `alias ai = atuin ai inline`; it prepends `~/.cargo/bin` so the
 cargo-installed starship wins (the prompt timeout fix is not in
-nixpkgs — see the comment in `config.nu`) and sources the vendor
+nixpkgs — see `docs/shell.md`) and sources the vendor
 autoload entries for starship and atuin. `env.nu`: `std/util path
 add` for `~/.local/bin`, `/run/current-system/sw/bin`, and
 `~/.cargo/bin`, then boots up x-cmd.

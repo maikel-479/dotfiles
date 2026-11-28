@@ -1,4 +1,3 @@
--- See docs/hypr/bindings.md.
 local browser     = "zen-beta"
 local editor      = "zeditor"
 local terminal    = "kitty"

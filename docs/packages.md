@@ -73,12 +73,13 @@ system process calls them.
 `ninja` are its compilers and build tools.
 
 `github-copilot-cli` is the exception: it is not a language server,
-compiler, or build tool. The Zed settings file sets the edit
-prediction provider to `copilot`. Zed runs this binary, so the
-binary must be on the system.
+compiler, or build tool. `config/zed/settings.json` currently sets the
+edit-prediction provider to `mercury`, not `copilot`, so Zed does not
+call this binary for predictions today; it remains installed for
+Copilot CLI workflows.
 
-`kate` is absent from that list. The Plasma module installs it
-system-wide. A second entry duplicates it.
+`kate` is absent from that list and is not installed by any module;
+adding it here would be a new installation, not a duplicate.
 
 `devenv` also lives in `users.users.maikel.packages`, from
 `modules/dev.nix`. `direnv` is in no list: `programs.direnv`

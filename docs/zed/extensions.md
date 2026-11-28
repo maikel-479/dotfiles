@@ -8,8 +8,8 @@ Two things live on disk:
 - `~/.local/share/zed/extensions/` — installed extensions, the work dir, and
   `build/wasi-sdk/`.
 - `~/.config/zed/settings.json` — where `lsp` entries that pass arguments to
-  a language server live, keyed by language server id; there are none in the
-  file right now.
+  a language server live, keyed by server id; this system pins
+  `rust-analyzer` and `canc` and configures `nil` there.
 
 ## Installing
 

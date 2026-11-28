@@ -20,16 +20,18 @@ Gestures page.
 
 Ref: https://wiki.hypr.land/Configuring/Advanced-and-Cool/Permissions/.
 Permission changes require a Hyprland **restart**, not reload, for
-security reasons. `ecosystem.enforce_permissions` stays commented (off).
+security reasons. `ecosystem.enforce_permissions` is not set, so the
+default applies.
 
 Allowed: `grim` + `xdg-desktop-portal-hyprland` for `screencopy`
 (screenshots/screencast in `bind.lua`), `hyprpm` for `plugin`.
 
 ## Autostart
 
-Ref: https://wiki.hypr.land/Configuring/Basics/Autostart/. A template for
-launch-on-login apps (notification daemons, status bars,
-`nm-applet`, `waybar & hyprpaper & firefox`) remains commented out.
+Ref: https://wiki.hypr.land/Configuring/Basics/Autostart/. No
+launch-on-login app template is kept in the file (notification daemons,
+status bars, `nm-applet`, `waybar & hyprpaper & firefox` were examples);
+add `hl.exec_cmd` calls to the handler below if needed.
 
 The `hyprland.start` handler is **live** for one purpose: starting
 `nixos-fake-graphical-session.target`, which is what activates

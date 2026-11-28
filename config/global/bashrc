@@ -1,14 +1,7 @@
-# Load NixOS's system-wide interactive shell setup. It is not sourced
-# automatically for a Home Manager-provided ~/.bashrc, and without it
-# `programs.bash.interactiveShellInit` hooks (direnv) and the NixOS
-# aliases never run in terminals.
 [ -f /etc/bashrc ] && . /etc/bashrc
 
 export PATH=/home/maikel/.opencode/bin:$PATH
 export PATH=/home/maikel/.mimocode/bin:$PATH
-# starship is installed with `cargo install` because the prompt timeout fix
-# is not in nixpkgs; it is intentionally not in `pkgs.nix`. The PATH entry
-# below makes the cargo copy win over any system copy.
 export PATH="$HOME/.cargo/bin:$PATH"
 eval -- "$(/home/maikel/.cargo/bin/starship init bash --print-full-init)"
 eval "$(zoxide init --cmd cd bash)"
@@ -18,13 +11,11 @@ eval "$(rex completion bash)"
 . "/home/maikel/.config/vite-plus/env"
 
 alias ls=eza
-# ---
 up() { local p=; for ((i=0;i<${1:-1};i++)); do p+=../; done; cd "$p"; }
   alias ..='up 1'
   alias ...='up 2'
   alias ....='up 3'
   alias .....='up 4'
-# ---
 alias cls=clear
 alias devsh="devenv shell"
 alias ..="cd .."
@@ -38,11 +29,8 @@ alias y=yazi
 
 export PATH="$HOME/.local/bin:$PATH"
 eval "$(but completions bash)"
-# NvChad in ~/.config/nvimrc. NVIM_APPNAME makes nvim use that config plus
-# ~/.local/{share,state}/nvimrc and ~/.cache/nvimrc, leaving ~/.config/nvim alone.
 alias chad='NVIM_APPNAME=nvimrc nvim'
 
-# npm publish auth: export the personal secrets file (NPM_TOKEN_API_KEY etc.)
 if [ -f "$HOME/.config/system/.env" ]; then
   set -a
   . "$HOME/.config/system/.env"

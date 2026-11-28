@@ -1,4 +1,3 @@
-# See docs/system/nvidia.md.
 {
   services.xserver.videoDrivers = [
     "modesetting"

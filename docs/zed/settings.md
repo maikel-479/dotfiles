@@ -4,13 +4,12 @@ Source: `config/zed/settings.json` — live-linked to `~/.config/zed/settings.js
 via `modules/zed.nix`. See https://zed.dev/docs/configuring-zed and
 `zed: open default settings` for defaults.
 
-## Comment volatility
+## Comment-free by design
 
-Comments here are hand-written and do **not** survive a save from Zed's own
-settings editor, which rewrites the file from its in-memory model and drops
-every comment. Rationale that must survive lives in `modules/zed.nix` and
-here, not in `settings.json`. The keymap (`keymap.json`) is immune — Zed
-never rewrites it.
+`settings.json` carries no comments: Zed's settings editor rewrites the
+file from its in-memory model and would drop any hand-written comment on
+the first save. Rationale lives in `modules/zed.nix` and on this page.
+`keymap.json` is likewise comment-free, though Zed never rewrites it.
 
 ## Fonts and metrics
 
@@ -46,13 +45,14 @@ Ref: https://zed.dev/docs/configuring-zed
 
 ## Window and chrome
 
-- `title_bar.show = "never"` — hides Zed's title bar. The other title bar keys
-  (`open_menus_on_hover`, `button_layout`, `show_menus`,
-  `show_branch_status_icon`) are present but only matter when the title bar is
-  shown.
+- `title_bar`: `open_menus_on_hover: false`, `button_layout:
+  "platform_default"`, `show_menus: false`, `show_branch_status_icon:
+  false`. There is no `show` key, so Zed's default title-bar visibility
+  applies; these keys only matter while the title bar is shown.
 - `window_title_format = "${projectName}${fileName}"`,
   `window_title_separator = " — "` — controls the OS/window-manager title.
-- `tab_bar.show = false` — hides the tab bar.
+- `tab_bar`: `show: true` (visible), `show_pinned_tabs_in_separate_row:
+  false`.
 - `tabs` — `close_position: right`, `file_icons: false`, `git_status: false`,
   `activate_on_close: history`, `show_close_button: hover`,
   `show_diagnostics: all`. Ref: all-settings `tabs`.
@@ -105,7 +105,7 @@ Ref: https://zed.dev/docs/configuring-zed
   `bold_folder_labels: false`, `entry_spacing: comfortable`,
   `file_icons: true`.
 - `outline_panel.dock = "left"` — docks the outline panel on the left.
-  `multi_buffer_hide_symbols` is left commented out at its default; it only
+  `multi_buffer_hide_symbols` is not set, so its default applies; it only
   matters while an outline panel is bound to a multibuffer.
 
 ## Terminal

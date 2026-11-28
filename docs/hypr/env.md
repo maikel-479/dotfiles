@@ -3,15 +3,16 @@
 Source: `config/hypr/config/env.lua`. Ref:
 https://wiki.hypr.land/configuring/core/environment-variables/.
 
-## Hyprland session (all commented — keep it that way)
+## Hyprland session variables (not set)
 
-Only uncomment for debugging or overrides. This session runs under
+`HYPRLAND_TRACE`, `HYPRLAND_NO_RT`, `HYPRLAND_NO_SD_NOTIFY`,
+`HYPRLAND_NO_SD_VARS`, and `HYPRLAND_CONFIG` are deliberately absent.
+Add them only for debugging or overrides. This session runs under
 UWSM/systemd (see `modules/desktop/hyprland.nix`); the `HYPRLAND_NO_SD_*`
-vars would break `graphical-session.target` integration.
-`HYPRLAND_TRACE`/`NO_RT`/`NO_SD_NOTIFY`/`NO_SD_VARS` enable verbose
-logging / disable realtime priority / sd_notify / systemd+D-Bus variable
-management respectively. `HYPRLAND_CONFIG` is redundant — Hyprland already
-loads this file by default.
+vars would break `graphical-session.target` integration. They enable
+verbose logging / disable realtime priority / sd_notify / systemd+D-Bus
+variable management respectively. `HYPRLAND_CONFIG` is redundant —
+Hyprland already loads this file by default.
 
 ## Aquamarine (renderer)
 
@@ -22,8 +23,9 @@ loads this file by default.
   stable udev symlinks from `services.udev.extraRules` because
   `/dev/dri/card*` numbers change across boots and by-path names contain
   colons, which clash with the `:` separator used here.
-- Workarounds (enable only for the stated issue): `AQ_FORCE_LINEAR_BLIT`
-  (multi-GPU linear modifiers / NVIDIA), `AQ_MGPU_NO_EXPLICIT`
+- Workarounds (none are set; enable only for the stated issue):
+  `AQ_FORCE_LINEAR_BLIT` (multi-GPU linear modifiers / NVIDIA),
+  `AQ_MGPU_NO_EXPLICIT`
   (multi-GPU explicit fences), `AQ_NO_MODIFIERS` (DRM modifiers),
   `AQ_NO_KMS_REQUIREMENT` (headless/vGPU only — not applicable, this
   machine has real outputs), `AQ_NO_ATOMIC` (disables atomic modesetting,

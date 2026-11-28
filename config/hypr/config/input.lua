@@ -1,4 +1,3 @@
--- See docs/hypr/input.md.
 hl.config({
     input = {
         kb_layout  = "us",

@@ -51,7 +51,8 @@ master); `SHIFT+G` flip-flops between master and the previous window.
 | `SUPER+CTRL+1/2/3` | `mfact exact 0.50/0.65/0.80` | pair (even) / focus (master dominates) / present (stack = sidebar) |
 
 Defaults live in `look.lua` (`mfact 0.55`, `orientation left`,
-`new_status slave`, `focus_master_on_close`). Workspace 2 pins
+`focus_master_on_close`); `new_status` is left at its default.
+Workspace 2 pins
 `orientation top` in `rules.lua`.
 
 ## Workspaces

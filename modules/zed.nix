@@ -1,4 +1,3 @@
-# See docs/system/apps.md (Zed section).
 { pkgs, ... }:
 let
   repository = "/home/maikel/.config/system";
@@ -16,15 +15,13 @@ in
     python315FreeThreading
     lua-language-server
     clang
-    clang-tools # provides clangd, clang-format, etc.
+    clang-tools
     gcc
     gdb
     cmake
     ninja
   ];
 
-  # Zed downloads a wasi-sdk to compile extension grammars; its clang binary
-  # needs libtinfo.so.6 at runtime on NixOS.
   programs.nix-ld.libraries = with pkgs; [ ncurses ];
 
   home-manager.users.maikel.xdg.configFile = {

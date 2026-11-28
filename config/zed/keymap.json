@@ -1,6 +1,4 @@
-// See docs/zed/keymap.md.
 [
-  // --- Vim: escape alternatives ---
   {
     "context": "vim_mode == insert || vim_mode == replace",
     "bindings": {
@@ -9,18 +7,14 @@
     }
   },
 
-  // --- Vim: normal/visual mode ---
   {
     "context": "VimControl && !menu",
     "bindings": {
-      // Help / hover
       "g h": "editor::Hover",
 
-      // Move lines
       "shift-k": "editor::MoveLineUp",
       "shift-j": "editor::MoveLineDown",
 
-      // Leader (`,`)
       "alt-;": "command_palette::Toggle",
       ", =": "editor::Format",
       ", f": "file_finder::Toggle",
@@ -34,7 +28,6 @@
       ", L": "language_selector::Toggle",
       ", o": "outline_panel::Toggle",
 
-      // Git
       ", g": "git_panel::ToggleFocus",
       ", g b": "git::Branch",
       ", g w": "git::Worktree",
@@ -53,19 +46,16 @@
       ", g n": "git::CreatePullRequest",
       ", g i": "git::Init",
 
-      // Splits / docks
       ", \\": "pane::SplitRight",
       ", -": "pane::SplitDown",
       ", ]": "workspace::ToggleRightDock",
       ", [": "workspace::ToggleLeftDock",
 
-      // UI toggles
       ", u t": "theme::ToggleMode",
       ", u h": "theme_selector::Toggle",
       ", u i": "icon_theme_selector::Toggle",
       ", u p": "workspace::ToggleEditPrediction",
 
-      // Pane navigation
       "alt-h": "workspace::ActivatePaneLeft",
       "alt-j": "workspace::ActivatePaneDown",
       "alt-k": "workspace::ActivatePaneUp",
@@ -75,13 +65,11 @@
       "ctrl-k": "workspace::ActivatePaneUp",
       "ctrl-l": "workspace::ActivatePaneRight",
 
-      // Rebanked defaults
       "ctrl-shift-h": "buffer_search::DeployReplace",
       "alt-shift-l": "editor::SelectLine"
     }
   },
 
-  // --- Global ---
   {
     "bindings": {
       ", z": "workspace::ToggleZoom",
@@ -89,7 +77,6 @@
     }
   },
 
-  // --- Terminal ---
   {
     "context": "Workspace && !Terminal",
     "bindings": {
@@ -97,7 +84,6 @@
     }
   },
 
-  // --- Docks / panels ---
   {
     "context": "Dock",
     "bindings": {
@@ -122,7 +108,6 @@
     }
   },
 
-  // --- Project panel ---
   {
     "context": "ProjectPanel && not_editing",
     "bindings": {
@@ -139,7 +124,6 @@
     }
   },
 
-  // --- Git panel ---
   {
     "context": "GitPanel && ChangesList && !GitBranchSelector && !GitRepositorySelector",
     "bindings": {
@@ -150,7 +134,6 @@
     }
   },
 
-  // --- Previews ---
   {
     "context": "Editor && extension == md",
     "bindings": {
@@ -170,7 +153,6 @@
     }
   },
 
-  // --- Workspace ---
   {
     "context": "Workspace",
     "bindings": {
