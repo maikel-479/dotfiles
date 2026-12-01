@@ -1,5 +1,9 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 {
+  home-manager.users.maikel.disabledModules = [
+    "${inputs.stylix}/modules/wayprompt/hm.nix"
+  ];
+
   stylix = {
     enable = true;
     polarity = "dark";
