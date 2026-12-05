@@ -87,6 +87,23 @@ table replaces the built-in bind set — add one only as a full
 replacement. To hand-edit the config live, switch it to an
 out-of-store symlink like `config/hypr` instead of `settings`.
 
+## Secrets / keyring (`modules/desktop/secrets.nix`)
+
+Desktop secret storage uses **OO7** (`services.oo7.enable = true`), a modern
+Rust Secret Service provider (`org.freedesktop.secrets`). It is
+desktop-agnostic, so it works on Hyprland and other non-KDE/GNOME sessions,
+and it can be used alongside Plasma when KWallet is not the active provider.
+
+Notes:
+
+- Only one provider should own `org.freedesktop.secrets`. Check with
+  `busctl --user status org.freedesktop.secrets`.
+- OO7 can migrate existing keyring data (KWallet/GNOME Keyring) on first use,
+  but back up `~/.local/share/kwalletd/` before switching.
+- For KDE Plasma, prefer a recent Plasma (6.6+) when using OO7 as the backend
+  through `ksecretd`/SecretService integration.
+- The `oo7` CLI is installed for inspecting Secret Service items.
+
 ## Theming and fonts (`modules/stylix.nix`)
 
 Stylix owns theming and fonts: a custom monochrome Base16 scheme sampled

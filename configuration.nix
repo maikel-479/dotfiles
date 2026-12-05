@@ -18,6 +18,7 @@ in
     ./modules/zen-browser.nix
     ./modules/dev.nix
     ./pkgs.nix
+    ./modules/desktop/secrets.nix
   ];
 
   boot.loader = {
