@@ -91,8 +91,11 @@ out-of-store symlink like `config/hypr` instead of `settings`.
 
 Desktop secret storage uses **OO7** (`services.oo7.enable = true`), a modern
 Rust Secret Service provider (`org.freedesktop.secrets`). It is
-desktop-agnostic, so it works on Hyprland and other non-KDE/GNOME sessions,
-and it can be used alongside Plasma when KWallet is not the active provider.
+desktop-agnostic, so it works on Hyprland, Plasma, Sway, and other DEs/WMs.
+
+This module also disables other Secret Service providers/PAM hooks
+(GNOME Keyring, KWallet PAM unlock, `pass-secret-service`) so OO7 owns
+`org.freedesktop.secrets`.
 
 Notes:
 
