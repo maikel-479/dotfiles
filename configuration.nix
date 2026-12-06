@@ -8,6 +8,7 @@ let
 in
 {
   imports = [
+    # ./modules/ai.nix
     ./hardware-configuration.nix
     ./modules/desktop/nvidia.nix
     ./modules/stylix.nix
@@ -31,6 +32,8 @@ in
     efi.canTouchEfiVariables = true;
   };
 
+  boot.kernelPackages = pkgs.linuxPackages_cachyos;
+
   networking = {
     networkmanager.enable = true;
     hostName = "volundr";
@@ -44,6 +47,9 @@ in
       swtpm.enable = true;
     };
   };
+
+  # act runs the local GitHub Actions workflows against this daemon.
+  virtualisation.docker.enable = true;
 
   programs.virt-manager.enable = true;
   programs.tack.enable = true;
@@ -81,6 +87,7 @@ in
     blueman.enable = true;
     pulseaudio.enable = false;
     libinput.enable = true;
+    cloudflare-warp.enable = true;
     pipewire = {
       enable = true;
       alsa = {
@@ -119,6 +126,7 @@ in
       "video"
       "libvirtd"
       "kvm"
+      "docker"
     ];
   };
 
@@ -134,6 +142,8 @@ in
         libxkbcommon
         libGL
         vulkan-loader
+        freetype
+        fontconfig
       ];
     };
   };
