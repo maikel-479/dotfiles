@@ -38,6 +38,10 @@ wired up in `configuration.nix` (`nixpkgs.overlays` +=
 `inputs.helium-flake.overlays.default`); without that overlay the
 `systemPackages` list fails to evaluate.
 
+`lan-mouse_git` comes from the Chaotic Nyx overlay (`nyx-overlay`),
+which is imported in `flake.nix`. If Chaotic is removed, replace it
+with a nixpkgs alternative or drop it.
+
 ## How to add a package
 
 Add the package to the applicable group in `pkgs.nix`.

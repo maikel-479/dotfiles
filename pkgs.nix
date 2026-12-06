@@ -14,7 +14,9 @@
     nushell
     kitty
     ghostty
-    inputs.rio.packages.${pkgs.stdenv.hostPlatform.system}.default
+    rio
+
+    lan-mouse_git
 
     qt6Packages.qtstyleplugin-kvantum
 
@@ -42,12 +44,16 @@
     paper-mono
 
     aria2
-    ani-cli
+    cloudflare-warp
 
     vlc
     mpv
     ffmpeg
     wl-clipboard
+    ollama
+    lmstudio
+    lmstudio-bionic
+    fabric-ai
 
     alsa-lib
     stdenv.cc.cc.lib

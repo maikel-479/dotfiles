@@ -1,17 +1,17 @@
 {
   "theme": {
-    "mode": "system",
+    "mode": "dark",
     "light": "Hadal Shallows",
     "dark": "Hadal Midnight",
   },
   "icon_theme": {
-    "mode": "system",
+    "mode": "dark",
     "light": "Hadal Shallows",
     "dark": "Hadal Midnight",
   },
-  "ui_font_family": "Lilex",
+  "ui_font_family": "Paper Mono",
   "ui_font_size": 16,
-  "buffer_font_family": "Lilex Nerd Font Mono",
+  "buffer_font_family": "Paper Mono",
   "buffer_font_size": 15,
   "buffer_font_weight": 400.0,
   "buffer_line_height": "comfortable",
@@ -67,6 +67,9 @@
 
   "show_edit_predictions": true,
   "edit_predictions": {
+    "open_ai_compatible_api": {
+      "api_url": ""
+    },
     "mode": "subtle",
     "provider": "mercury",
   },
@@ -101,8 +104,42 @@
   },
 
   "languages": {
+    "C": {
+      "document_symbols": "language_server",
+    },
     "C++": {
       "show_edit_predictions": false,
+      "document_symbols": "language_server",
+    },
+    "CSS": {
+      "document_symbols": "language_server",
+    },
+    "Go": {
+      "document_symbols": "language_server",
+    },
+    "HTML": {
+      "document_symbols": "language_server",
+    },
+    "JavaScript": {
+      "document_symbols": "language_server",
+    },
+    "JSON": {
+      "document_symbols": "language_server",
+    },
+    "Markdown": {
+      "document_symbols": "language_server",
+    },
+    "Python": {
+      "document_symbols": "language_server",
+    },
+    "Rust": {
+      "document_symbols": "language_server",
+    },
+    "TSX": {
+      "document_symbols": "language_server",
+    },
+    "TypeScript": {
+      "document_symbols": "language_server",
     },
   },
   "lsp": {
@@ -132,49 +169,60 @@
         },
       },
     },
+    "nixd": {
+      "settings": {
+        "autoArchive": true,
+      },
+    },
   },
   "global_lsp_settings": {
     "semantic_token_rules": [
       {
         "font_weight": "bold",
-        "foreground_color": "#7aa2f7",
-        "token_modifiers": ["Challenge"],
-        "token_type": "keyword",
-      },
-      {
-        "font_weight": "bold",
-        "foreground_color": "#7aa2f7",
-        "token_modifiers": ["note"],
-        "token_type": "keyword",
-      },
-      {
-        "font_weight": "bold",
-        "foreground_color": "#e0af68",
-        "token_modifiers": ["todo"],
-        "token_type": "keyword",
-      },
-      {
-        "font_weight": "bold",
         "foreground_color": "#f7768e",
-        "token_modifiers": ["fixme"],
-        "token_type": "keyword",
-      },
-      {
-        "font_weight": "bold",
-        "foreground_color": "#f7768e",
-        "token_modifiers": ["bug"],
-        "token_type": "keyword",
-      },
-      {
-        "font_weight": "bold",
-        "foreground_color": "#bb9af7",
-        "token_modifiers": ["hack"],
+        "token_modifiers": ["canc.tag.BUG"],
         "token_type": "keyword",
       },
       {
         "font_weight": "bold",
         "foreground_color": "#9aa5f4",
-        "token_modifiers": ["perf"],
+        "token_modifiers": ["canc.tag.Challenge"],
+        "token_type": "keyword",
+      },
+      {
+        "font_weight": "bold",
+        "foreground_color": "#f7768e",
+        "token_modifiers": ["canc.tag.FIXME"],
+        "token_type": "keyword",
+      },
+      {
+        "font_weight": "bold",
+        "foreground_color": "#bb9af7",
+        "token_modifiers": ["canc.tag.HACK"],
+        "token_type": "keyword",
+      },
+      {
+        "font_weight": "bold",
+        "foreground_color": "#7aa2f7",
+        "token_modifiers": ["canc.tag.NOTE"],
+        "token_type": "keyword",
+      },
+      {
+        "font_weight": "bold",
+        "foreground_color": "#9aa5f4",
+        "token_modifiers": ["canc.tag.PERF"],
+        "token_type": "keyword",
+      },
+      {
+        "font_weight": "bold",
+        "foreground_color": "#e0af68",
+        "token_modifiers": ["canc.tag.TODO"],
+        "token_type": "keyword",
+      },
+      {
+        "font_weight": "bold",
+        "foreground_color": "#9aa5f4",
+        "token_modifiers": ["canc.tag.custom"],
         "token_type": "keyword",
       },
       {
@@ -203,6 +251,9 @@
   },
 
   "agent_servers": {
+    "pi-acp": {
+      "type": "registry"
+    },
     "mistral-vibe": {
       "type": "registry",
     },

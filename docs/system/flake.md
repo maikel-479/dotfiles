@@ -26,7 +26,7 @@ when the flakes keep their own nixpkgs pin — see Inputs below.
 ## Inputs
 
 `nixpkgs` (`nixos-unstable`). Everything else follows it except `zed`,
-`spotatui`, `noctalia`, and `umbriel`: `zen-browser` (also follows
+`spotatui`, `noctalia`, `umbriel`, and `chaotic`: `zen-browser` (also follows
 `home-manager`), `darkly`, `helium-flake`, `quickshell` (upstream HEAD —
 nixpkgs lags), `home-manager`, `stylix`, `toofan`. `darkly` follows nixpkgs
 because Qt6 plugins are locked to the Qt minor they were built against: a
@@ -39,13 +39,20 @@ the prebuilt binaries on their Cachix caches, while a `follows` would
 guarantee local compiles (see `docs/system/desktop.md`, Noctalia
 section).
 
+`chaotic` tracks `chaotic-cx/nyx` (`nyxpkgs-unstable`) and keeps its
+own nixpkgs pin. The system imports `nyx-cache`, `nyx-overlay`, and
+`nyx-registry` from it, which provides the Chaotic binary cache and
+exposes packages/kernels such as `linuxPackages_cachyos` and
+`lan-mouse_git`.
+
 ## Outputs
 
 `nixosConfigurations.volundr` (`x86_64-linux`, `specialArgs.inputs`).
-Modules: `stylix.nixosModules.stylix`, `./configuration.nix` + Home
+Modules: `stylix.nixosModules.stylix`, `./configuration.nix`, Chaotic
+Nyx modules (`nyx-cache`, `nyx-overlay`, `nyx-registry`) + Home
 Manager module with
 `useGlobalPkgs`/`useUserPackages` (see `docs/packages.md`),
-`sharedModules` (Rex, Zen beta), `users.maikel = import ./home.nix`,
+`sharedModules` (Rex, Zen beta, Umbriel), `users.maikel = import ./home.nix`,
 `extraSpecialArgs.inputs`. Home Manager never clobbers unmanaged files;
 `backupFileExtension` alone fails again on the next activation (Zen
 rewrites `~/.gtkrc-2.0` on every run, and an existing `*.backup` blocks

@@ -31,10 +31,20 @@ alias oc = opencode2
 
 source ~/.local/share/nushell/vendor/autoload/completion/atuin.nu
 
-source ~/.local/share/nushell/vendor/autoload/starship.nu
-source ~/.local/share/nushell/vendor/autoload/atuin.nu
+# source ~/.local/share/nushell/vendor/autoload/starship.nu
 source ~/.local/share/nushell/vendor/autoload/rio.nu
 source ~/.local/share/nushell/vendor/autoload/zoxide.nu
+
+# --- compl: JSON-backed coreutils completions --------------------------------
+# Sets $env.COMPL_DATA_DIR and installs the external completer closure.
+# completer.nu captures and delegates to any previous completer (e.g. the
+# vendor-autoload tack.nu legacy wrapper), in either load order.
+source /home/maikel/Projects/compl/config/completer.nu
+source /home/maikel/Projects/compl/config/menu.nu
+
+# (Older tack-fix block removed: delegation + legacy-bridge handling now live
+# inside config/completer.nu, which works whether tack.nu loads before or
+# after this config.)
 
 $env.config = ($env.config | upsert hooks.pre_prompt (
   $env.config | get -o hooks.pre_prompt | default [] | append {||
