@@ -36,27 +36,15 @@ source ~/.local/share/nushell/vendor/autoload/rio.nu
 source ~/.local/share/nushell/vendor/autoload/zoxide.nu
 
 # --- compl: JSON-backed coreutils completions --------------------------------
-# Sets $env.COMPL_DATA_DIR and installs the external completer closure. The
-# tack fix below wraps this completer (as `previous`), so tack still works.
+# Sets $env.COMPL_DATA_DIR and installs the external completer closure.
+# completer.nu captures and delegates to any previous completer (e.g. the
+# vendor-autoload tack.nu legacy wrapper), in either load order.
 source /home/maikel/Projects/compl/config/completer.nu
 source /home/maikel/Projects/compl/config/menu.nu
 
-# --- Fix deprecated external completer (Nushell 0.117) -----------------------
-# NixOS's vendor autoload `tack.nu` registers a legacy `{|spans| ...}` completer,
-# which Nushell 0.117 warns about (`spans` is deprecated in favour of the
-# `place`/`buffer` record). Re-wrap it with the modern signature, preserving
-# tack's behavior and delegating everything else to the previous completer.
-let previous_completer = ($env.config.completions.external.completer? | default null)
-if $previous_completer != null {
-    $env.config.completions.external.completer = {|place, buffer|
-        let spans = $place.command
-        if ($spans | first | default '') == 'tack' {
-            COMPLETE=nu ^tack -- ...($spans | skip 1) | from json
-        } else {
-            do $previous_completer $spans
-        }
-    }
-}
+# (Older tack-fix block removed: delegation + legacy-bridge handling now live
+# inside config/completer.nu, which works whether tack.nu loads before or
+# after this config.)
 
 $env.config = ($env.config | upsert hooks.pre_prompt (
   $env.config | get -o hooks.pre_prompt | default [] | append {||
