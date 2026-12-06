@@ -26,7 +26,7 @@ in
       enable = true;
       efiSupport = true;
       devices = [ "nodev" ];
-      configurationLimit = 10;
+      configurationLimit = 5;
       useOSProber = true;
     };
     efi.canTouchEfiVariables = true;
