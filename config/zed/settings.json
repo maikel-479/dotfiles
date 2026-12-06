@@ -169,6 +169,11 @@
         },
       },
     },
+    "nixd": {
+      "settings": {
+        "autoArchive": true,
+      },
+    },
   },
   "global_lsp_settings": {
     "semantic_token_rules": [
