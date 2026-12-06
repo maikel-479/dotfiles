@@ -67,6 +67,9 @@
 
   "show_edit_predictions": true,
   "edit_predictions": {
+    "open_ai_compatible_api": {
+      "api_url": ""
+    },
     "mode": "subtle",
     "provider": "mercury",
   },
