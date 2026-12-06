@@ -37,11 +37,12 @@ Live-linked `config/hypr/` (no rebuild; see [system/home.md](system/home.md)).
 ## Legacy short versions
 
 **`flake.nix`** declares the inputs (nixpkgs, Home Manager, Stylix,
-Zed, Zen Browser, Quickshell, Darkly, Toofan, Noctalia, Umbriel). It
-defines the `volundr` system. It lists the modules that form the
-system. A new file must enter this list, or enter the list of another
-module. The file must also enter git tracking. Flakes ignore files
-without git tracking.
+Zed, Zen Browser, Quickshell, Darkly, Toofan, Noctalia, Umbriel,
+Chaotic Nyx). It defines the `volundr` system. It lists the modules
+that form the system, including Chaotic's cache/overlay/registry
+modules. A new file must enter this list, or enter the list of
+another module. The file must also enter git tracking. Flakes ignore
+files without git tracking.
 
 **`configuration.nix`** is the system configuration: bootloader,
 networking, audio, user account, fonts, login shell. It imports

@@ -19,6 +19,7 @@ inactive), `nvidia`,
 - GRUB (EFI, `nodev`, os-prober) + EFI variables; `configurationLimit 10`.
   `boot.extraModprobeConfig` forces `kvm_intel nested=1` for the libvirt
   stack below.
+- Kernel: `pkgs.linuxPackages_cachyos` from the Chaotic Nyx overlay.
 - Host `volundr`. Wi-Fi via NetworkManager with wpa_supplicant backend;
   nixpkgs enables `networking.wireless` itself for this (manages nothing,
   no conflict). Only set `networking.wireless.networks` alongside
@@ -44,7 +45,10 @@ CUPS printing, Bluetooth (+ `blueman` for KDE tray), PipeWire
 (ALSA incl. 32-bit, Pulse; JACK is not enabled), libinput touchpad.
 Libvirtd VM stack: `qemu_kvm`, `runAsRoot`, `swtpm` (emulates TPM 2.0 —
 needed for a Windows 11 VM) + `programs.virt-manager`; `maikel` is in
-the `libvirtd` and `kvm` groups.
+the `libvirtd` and `kvm` groups. Docker is enabled for local
+container workflows (e.g. `act` against a local daemon) and `maikel` is
+in the `docker` group. Cloudflare WARP is enabled via
+`services.cloudflare-warp`.
 
 ## Shells, user, tools
 
@@ -73,7 +77,9 @@ the `libvirtd` and `kvm` groups.
   don't repeat `root`): without it the Zed cache is silently dropped for
   non-sudo builds and Zed compiles from source.
 - `max-jobs 4`, `cores 4` for 16c/16GB: `auto` (= 16) OOMs heavy builds.
-- 16 GB `/swapfile` safety net. `nix-ld` enabled. GC weekly,
+- 16 GB `/swapfile` safety net. `nix-ld` enabled with common
+  graphics/font libraries (`freetype`, `fontconfig`, Wayland/X/GL/Vulkan/ALSA,
+  `stdenv.cc.cc.lib`) for unpackaged binaries. GC weekly,
   `--delete-older-than 14d` (generations stay rollbackable).
 
 ## Optional settings (not enabled)
