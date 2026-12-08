@@ -48,6 +48,31 @@ in
   programs.virt-manager.enable = true;
   programs.tack.enable = true;
 
+  # tack 2.0.0 ships a Nushell vendor-autoload script using the legacy
+  # `{|spans|}` external completer, which Nushell 0.117 deprecates. Vendor
+  # autoloads run AFTER config.nu, so this can't be fixed from user config.
+  # Patch the package's autoload file to the modern `[place, buffer]` API
+  # (behavior preserved, delegation kept for any previously-registered
+  # completer, e.g. nu_plugin_compl).
+  programs.tack.package = pkgs.tack.overrideAttrs (old: {
+    postInstall = (old.postInstall or "") + ''
+      cat > $out/share/nushell/vendor/autoload/tack.nu <<'NU'
+      $env.config.completions.external.enable = true
+      $env.config.completions.external.completer = do {
+          let previous = $env.config.completions.external.completer?
+          {|place, buffer|
+              let spans = $place.command
+              if ($spans | first) == "tack" {
+                  COMPLETE=nu ^tack -- ...($spans | skip 1) | from json
+              } else if $previous != null {
+                  try { do $previous $spans } catch { do $previous $place $buffer }
+              }
+          }
+      }
+      NU
+    '';
+  });
+
   boot.extraModprobeConfig = ''
     options kvm_intel nested=1
   '';
