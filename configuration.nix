@@ -8,6 +8,7 @@ let
 in
 {
   imports = [
+    # ./modules/ai.nix
     ./hardware-configuration.nix
     ./modules/desktop/nvidia.nix
     ./modules/stylix.nix
@@ -18,6 +19,7 @@ in
     ./modules/zen-browser.nix
     ./modules/dev.nix
     ./pkgs.nix
+    ./modules/desktop/secrets.nix
   ];
 
   boot.loader = {
@@ -25,11 +27,13 @@ in
       enable = true;
       efiSupport = true;
       devices = [ "nodev" ];
-      configurationLimit = 10;
+      configurationLimit = 5;
       useOSProber = true;
     };
     efi.canTouchEfiVariables = true;
   };
+
+  boot.kernelPackages = pkgs.linuxPackages_cachyos;
 
   networking = {
     networkmanager.enable = true;
@@ -45,8 +49,39 @@ in
     };
   };
 
+  # act runs the local GitHub Actions workflows against this daemon.
+  virtualisation.docker.enable = true;
+
   programs.virt-manager.enable = true;
   programs.tack.enable = true;
+
+  documentation.dev.enable = true;
+  documentation.man.enable = true;
+
+  # tack 2.0.0 ships a Nushell vendor-autoload script using the legacy
+  # `{|spans|}` external completer, which Nushell 0.117 deprecates. Vendor
+  # autoloads run AFTER config.nu, so this can't be fixed from user config.
+  # Patch the package's autoload file to the modern `[place, buffer]` API
+  # (behavior preserved, delegation kept for any previously-registered
+  # completer, e.g. nu_plugin_compl).
+  programs.tack.package = pkgs.tack.overrideAttrs (old: {
+    postInstall = (old.postInstall or "") + ''
+      cat > $out/share/nushell/vendor/autoload/tack.nu <<'NU'
+      $env.config.completions.external.enable = true
+      $env.config.completions.external.completer = do {
+          let previous = $env.config.completions.external.completer?
+          {|place, buffer|
+              let spans = $place.command
+              if ($spans | first) == "tack" {
+                  COMPLETE=nu ^tack -- ...($spans | skip 1) | from json
+              } else if $previous != null {
+                  try { do $previous $spans } catch { do $previous $place $buffer }
+              }
+          }
+      }
+      NU
+    '';
+  });
 
   boot.extraModprobeConfig = ''
     options kvm_intel nested=1
@@ -81,6 +116,7 @@ in
     blueman.enable = true;
     pulseaudio.enable = false;
     libinput.enable = true;
+    cloudflare-warp.enable = true;
     pipewire = {
       enable = true;
       alsa = {
@@ -119,6 +155,7 @@ in
       "video"
       "libvirtd"
       "kvm"
+      "docker"
     ];
   };
 
@@ -134,6 +171,8 @@ in
         libxkbcommon
         libGL
         vulkan-loader
+        freetype
+        fontconfig
       ];
     };
   };
@@ -184,6 +223,21 @@ in
       size = 16384;
     }
   ];
+
+  # Swap only under real memory pressure. The kernel default is 60; a
+  # runtime tweak had raised it to 100, paging out RAM while it sat free.
+  boot.kernel.sysctl."vm.swappiness" = 10;
+
+  # 238G ext4 partition: /home lives here, freeing ~119G on root.
+  # nofail keeps the old /home on root usable if the mount ever fails.
+  fileSystems."/home" = {
+    device = "/dev/disk/by-uuid/1c6cba23-ffb3-4f7e-bd45-4f221dea992f";
+    fsType = "ext4";
+    options = [
+      "noatime"
+      "nofail"
+    ];
+  };
 
   system.stateVersion = "26.05";
 }

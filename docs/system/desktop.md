@@ -87,6 +87,121 @@ table replaces the built-in bind set — add one only as a full
 replacement. To hand-edit the config live, switch it to an
 out-of-store symlink like `config/hypr` instead of `settings`.
 
+## Secrets / keyring (`modules/desktop/secrets.nix`)
+
+Desktop secret storage uses **OO7** (`services.oo7.enable = true`), a modern
+Rust Secret Service provider (`org.freedesktop.secrets`). It is
+desktop-agnostic, so it works on Hyprland, Plasma, Sway, and other DEs/WMs.
+
+This module also disables other Secret Service providers/PAM hooks
+(GNOME Keyring, KWallet PAM unlock, `pass-secret-service`) so OO7 owns
+`org.freedesktop.secrets`.
+
+Notes:
+
+- Only one provider should own `org.freedesktop.secrets`. Check with
+  `busctl --user status org.freedesktop.secrets`.
+- OO7 can migrate existing keyring data (KWallet/GNOME Keyring) on first use,
+  but back up `~/.local/share/kwalletd/` before switching.
+- For KDE Plasma, prefer a recent Plasma (6.6+) when using OO7 as the backend
+  through `ksecretd`/SecretService integration.
+- The `oo7` CLI is installed for inspecting Secret Service items. The
+  binary is `oo7-cli`, not `oo7`.
+
+### Multiple secrets for one service (multiple accounts)
+
+A secret's identity is `(service, account)`, never just the service:
+two OpenRouter keys from two accounts are two entries, not one entry
+and a commented-out spare. Environment variables complicate this — a
+process env holds one value per name — so keep two layers apart:
+
+- **Vault layer (oo7):** one entry per account. Attributes:
+  `service=<service>`, `account=<stable nickname>` (e.g. `main`,
+  `afolabi`, `work` — pick names you recognise, not emails),
+  `status=active|inactive`, and `var=<ENV_NAME>` for env-backed
+  secrets so they can be looked up by the name shells/tools expect.
+  Labels should read well in a keyring UI, e.g.
+  `env OPENROUTER_AFOLABI_API_KEY (inactive account)`.
+- **Env layer (the canonical variable):** the plain name
+  (`OPENROUTER_API_KEY`) mirrors whichever account is active. Only
+  the active account is loaded into shell environments (see below);
+  inactive accounts stay in oo7 only. Env is inherited by every
+  child process, so inactive secrets should not be loaded routinely
+  "just in case".
+
+Do not keep spare keys as commented lines in `.env`: a comment is
+still plaintext — readable by editors, backups, and anything else
+that touches the file — and uncommenting by accident silently
+switches accounts. Store the spare in oo7 instead.
+
+Adding an account (prompted, value never echoed):
+
+```sh
+oo7-cli store 'env OPENROUTER_AFOLABI_API_KEY (inactive account)' \
+  var=OPENROUTER_AFOLABI_API_KEY service=openrouter \
+  account=afolabi status=inactive
+```
+
+Switching the active account updates the canonical entry (storing
+with matching attributes replaces the secret):
+
+```sh
+oo7-cli lookup --secret-only var=OPENROUTER_AFOLABI_API_KEY \
+  | oo7-cli store 'env OPENROUTER_API_KEY' var=OPENROUTER_API_KEY
+```
+
+Then restart the shell/app: already-running processes keep the
+value they inherited. Rotating a key updates its account entry,
+plus the canonical mirror if that account is active. Deleting the
+oo7 entry does not revoke the key at the provider — do that there.
+
+Prefer an app's native account switching where it has one (`gh auth
+switch`, Zed's per-URL keyring entries, pi/opencode providers):
+each account entry is then fetched directly and no env mirror is
+needed. The mirror is the fallback for env-only tools. Beware
+duplicated copies drifting: pi's `auth.json` google/MiMo keys happen
+to equal `GOOGLE_API_KEY`/`MIMO_API_KEY` here, while its OpenRouter
+key is a third, different key. When the same provider exists in
+several tools, decide which copy is authoritative instead of
+assuming they stay in sync.
+
+### Env vars from oo7 (`config/nushell/env.nu`)
+
+`env.nu` is the allowlist bridge from oo7 to shells: every name in
+its `secret_vars` list is fetched with
+`oo7-cli lookup --secret-only var=<NAME>` at shell startup and
+`load-env`ed. Inactive account variables are deliberately excluded
+from that list. (Transitional state: a legacy `.env` fallback block
+runs first and the oo7 overlay wins; remove the fallback and delete
+`.env` only after a rebuild has activated the overlay and a fresh
+shell verified without it.)
+
+Adding a new env-backed secret:
+
+1. Store it: `oo7-cli store 'env <NAME>' var=<NAME>`.
+2. Add `<NAME>` to `secret_vars` in `config/nushell/env.nu`.
+3. Rebuild (`sudo nixos-rebuild switch --flake ~/.config/system#volundr`;
+   `env.nu` reaches `~/.config/nushell/` as an in-store symlink via
+   `home.nix`, so repo edits alone do nothing) and open a new shell.
+
+Verify by length only, never by printing the value:
+`$env.<NAME> | str length` in Nushell should match the stored
+secret's length. If oo7 is locked or unreachable at shell startup
+the lookup yields nothing and the variable is simply absent —
+shells must keep starting.
+
+### Secrets that cannot connect to oo7 directly
+
+- **Zen/Firefox logins** live in the profile (`logins.json` +
+  `key4.db`), not in Secret Service. Use the browser's Primary
+  Password, or a password-manager extension; an oo7 entry will not
+  autofill.
+- **OAuth refresh-token stores** (pi `openai-codex`/`radius`,
+  opencode `openai`, in their own `auth.json` files, mode `0600`)
+  have no env equivalent. Leave them in the tool's file, or switch
+  that provider to an API key supplied from oo7 if API billing is
+  acceptable. Do not copy OAuth tokens into env vars.
+
 ## Theming and fonts (`modules/stylix.nix`)
 
 Stylix owns theming and fonts: a custom monochrome Base16 scheme sampled

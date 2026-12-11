@@ -14,6 +14,8 @@ in
       EDITOR = "zed";
       CC = "clang";
       CXX = "clang++";
+      OLLAMA_MODELS = "/data/models/ollama";
+      HF_HOME = "/data/models/huggingface";
     };
   };
 
@@ -30,6 +32,9 @@ in
   };
 
   xdg.configFile = {
+    # Plasma pulls this in from plasma-workspace.target even without a PAM
+    # hook. Mask it so KWallet is never unlocked behind oo7's back.
+    "systemd/user/plasma-kwallet-pam.service".source = config.lib.file.mkOutOfStoreSymlink "/dev/null";
     "hypr".source = config.lib.file.mkOutOfStoreSymlink "/home/${name}/.config/system/config/hypr";
     "nushell/config.nu".source = ./config/nushell/config.nu;
     "nushell/env.nu".source = ./config/nushell/env.nu;

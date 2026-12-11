@@ -2,7 +2,7 @@ local browser     = "zen-beta"
 local editor      = "zeditor"
 local terminal    = "kitty"
 local fileManager = "dolphin"
-local menu        = "hyprlauncher"
+local menu        = "vicinae toggle"
 local lock        = "hyprlock"
 
 local mainMod = "SUPER"

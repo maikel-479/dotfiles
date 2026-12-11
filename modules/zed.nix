@@ -24,6 +24,10 @@ in
 
   programs.nix-ld.libraries = with pkgs; [ ncurses ];
 
+  environment.variables = {
+    MANPAGER = "sh -c 'col -bx | zeditor -'";
+  };
+
   home-manager.users.maikel.xdg.configFile = {
     "zed/settings.json".source = linkOutOfStore "zed-settings-symlink" "config/zed/settings.json";
 

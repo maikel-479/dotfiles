@@ -1,122 +1,39 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 add_newline = true
+
+# Keep the prompt on the budget we designed: each command is bounded, and so
+# is their total per prompt.
 command_timeout = 500
-palette = "aion"
+command_budget = 2000
 
 format = """
-$shell\
-$hostname\
 $directory\
 $git_branch\
-$git_state\
 $git_status\
 $nix_shell\
-$rust\
-$nodejs\
-$golang\
-$lua\
-$cmd_duration\
 $line_break\
 $character"""
 
-[palettes.aion]
-cosmic = "blue"
-amber  = "yellow"
-gold   = "bright-yellow"
-teal   = "cyan"
-violet = "purple"
-dim    = "bright-black"
-
-[shell]
-disabled = false
-style = "dim"
-format = "[$indicator]($style) "
-bash_indicator = "\uebca"
-fish_indicator = "\U000f023a"
-pwsh_indicator = "\U000f0a0a"
-zsh_indicator = "zsh"
-nu_indicator = "nu"
-unknown_indicator = "\uf489"
-
-[hostname]
-ssh_only = true
-ssh_symbol = ""
-format = "[$hostname](bold amber) "
-
 [directory]
-style = "bold cosmic"
+style = "bold blue"
 truncation_length = 3
-truncation_symbol = "…/"
-truncate_to_repo = true
-read_only = " ro"
-format = "[$path]($style)[$read_only]($read_only_style) "
 
 [git_branch]
-symbol = ""
-style = "violet"
-truncation_length = 24
-truncation_symbol = "…"
-format = "[$symbol$branch(:$remote_branch)]($style) "
-
-[git_state]
-style = "gold"
-format = '\([$state( $progress_current/$progress_total)]($style)\) '
+style = "purple"
 
 [git_status]
-style = "amber"
-format = '([\[$all_status$ahead_behind\]]($style) )'
-conflicted = "="
-ahead = "⇡${count}"
-behind = "⇣${count}"
-diverged = "⇕⇡${ahead_count}⇣${behind_count}"
-up_to_date = ""
-untracked = "?${count}"
-stashed = "⚑${count}"
-modified = "!${count}"
-staged = "+${count}"
-renamed = "»${count}"
-deleted = "✘${count}"
+style = "yellow"
 
 [nix_shell]
-heuristic = false
+# Packages and nesting depth, with package names linked to their store path.
+format = '[$symbol( $packages)( L$level)]($style) '
 symbol = "\uf313"
-pure_msg = "pure"
-impure_msg = ""
-unknown_msg = ""
-style = "cosmic"
-format = '[$symbol( $state)( $name)]($style) '
-
-[rust]
-symbol = ""
-version_format = "${raw}"
-style = "teal"
-format = "[rs $version]($style) "
-
-[nodejs]
-symbol = ""
-version_format = "${raw}"
-style = "teal"
-format = "[node $version]($style) "
-
-[golang]
-symbol = ""
-version_format = "${raw}"
-style = "teal"
-format = "[go $version]($style) "
-
-[lua]
-symbol = ""
-version_format = "${raw}"
-style = "teal"
-format = "[lua $version]($style) "
-
-[cmd_duration]
-min_time = 2000
-style = "dim"
-format = "[$duration]($style) "
+style = "bold blue"
+packages_limit = 3
+packages_link = "file"
+package_format = "$name(-$version)"
 
 [character]
-success_symbol = "[❯](bold teal)"
+success_symbol = "[❯](bold green)"
 error_symbol = "[❯](bold red)"
-vimcmd_symbol = "[❮](bold violet)"
