@@ -55,6 +55,8 @@
       ", u h": "theme_selector::Toggle",
       ", u i": "icon_theme_selector::Toggle",
       ", u p": "workspace::ToggleEditPrediction",
+      
+      ", r n": "editor::ToggleRelativeLineNumbers",
 
       "alt-h": "workspace::ActivatePaneLeft",
       "alt-j": "workspace::ActivatePaneDown",
@@ -171,4 +173,9 @@
       "ctrl-~": "workspace::NewTerminal"
     }
   },
+  {
+    "bindings": {
+      "shift-d": "project_panel::RemoveFromProject"
+    }
+  }
 ]
