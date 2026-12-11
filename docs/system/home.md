@@ -39,8 +39,10 @@ reading the release notes.
   Zen's own chrome; Zen ships its own mods, and its Sine engine handles
   userChrome under `chrome/sine-mods/`.
 - `home.sessionVariables`: `EDITOR = zed`, `CC = clang`,
-  `CXX = clang++`. Reaches login-session processes only; for
-  `sudo`/services use `environment.variables` in `configuration.nix`.
+  `CXX = clang++`, `OLLAMA_MODELS = /data/models/ollama`,
+  `HF_HOME = /data/models/huggingface`. Reaches login-session processes
+  only; for `sudo`/services use `environment.variables` in
+  `configuration.nix`. See `docs/system/configuration.md` for `/data`.
 - `programs.rex` + `services.rex`: Rex's personal server runs as a
   systemd user service ("systemctl --user start rex" to restart after
   "rex server stop"). The service stops at logout, ending its sessions;

@@ -16,6 +16,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     zed.url = "github:zed-industries/zed";
     darkly = {
       url = "github:Bali10050/Darkly";
@@ -55,9 +56,6 @@
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
     };
-    rio = {
-      url = "github:raphamorim/rio";
-    };
     spotatui.url = "github:LargeModGames/spotatui";
   };
 
@@ -66,6 +64,7 @@
       self,
       stylix,
       nixpkgs,
+      chaotic,
       home-manager,
       zen-browser,
       helium-flake,
@@ -78,6 +77,9 @@
         modules = [
           stylix.nixosModules.stylix
           ./configuration.nix
+          chaotic.nixosModules.nyx-cache
+          chaotic.nixosModules.nyx-overlay
+          chaotic.nixosModules.nyx-registry
           home-manager.nixosModules.home-manager
           {
             home-manager = {
