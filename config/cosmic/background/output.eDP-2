@@ -1,0 +1,9 @@
+(
+    output: "eDP-2",
+    source: Path("/home/maikel/.config/system/assets/wallpapers/catppuccin-mocha.png"),
+    filter_by_theme: false,
+    rotation_frequency: 900,
+    filter_method: Lanczos,
+    scaling_mode: Zoom,
+    sampling_method: Alphanumeric,
+)
