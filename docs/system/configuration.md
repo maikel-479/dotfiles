@@ -77,10 +77,38 @@ in the `docker` group. Cloudflare WARP is enabled via
   don't repeat `root`): without it the Zed cache is silently dropped for
   non-sudo builds and Zed compiles from source.
 - `max-jobs 4`, `cores 4` for 16c/16GB: `auto` (= 16) OOMs heavy builds.
-- 16 GB `/swapfile` safety net. `nix-ld` enabled with common
-  graphics/font libraries (`freetype`, `fontconfig`, Wayland/X/GL/Vulkan/ALSA,
-  `stdenv.cc.cc.lib`) for unpackaged binaries. GC weekly,
-  `--delete-older-than 14d` (generations stay rollbackable).
+- 16 GB `/swapfile` safety net; `vm.swappiness = 10` (kernel default
+  is 60) so anonymous pages are not paged out while RAM sits free.
+  `nix-ld` enabled with common graphics/font libraries (`freetype`,
+  `fontconfig`, Wayland/X/GL/Vulkan/ALSA, `stdenv.cc.cc.lib`) for
+  unpackaged binaries. GC weekly, `--delete-older-than 14d`
+  (generations stay rollbackable).
+
+## Storage layout and `/data`
+
+Disk `nvme0n1` (954G): p1 EFI (`/boot`), p2 root ext4 (`/`), p3
+Microsoft reserved, p4 Windows (NTFS), p5 `/home` ext4 (238G), p6/p7
+Windows recovery. Windows is kept for gaming, so root cannot grow past
+p4 and `/home` cannot reach root's free space.
+
+`/data` is **not a mount point**: it is a plain directory on the root
+filesystem, owned by `maikel:users`. It holds large, disposable data so
+the smaller home partition stays free for code:
+
+| Path | Contents | Configured by |
+|---|---|---|
+| `/data/cargo-target` | Cargo build artifacts | `[build] target-dir` in `~/.cargo/config.toml` |
+| `/data/models/ollama` | Ollama model store | `OLLAMA_MODELS` in `home.nix` |
+| `/data/models/huggingface` | Hugging Face hub/datasets cache | `HF_HOME` in `home.nix` |
+| `/data/models/lmstudio` | LM Studio models | LM Studio setting (My Models → Change) |
+
+Everything here is redownloadable, so none of it is backed up. Prune
+with `cargo sweep -t 14 /data/cargo-target`, `ollama rm <model>`, or by
+deleting models in the app.
+
+History: p5 used to be mounted at `/data` (label `videos`); after the
+`/home` migration its content lives at `/home/maikel/Videos`. The empty
+`/data/Videos` left on root can be removed.
 
 ## Optional settings (not enabled)
 

@@ -21,6 +21,7 @@
     qt6Packages.qtstyleplugin-kvantum
 
     bat
+    btop
     chafa
     croc
     fd
@@ -42,6 +43,8 @@
     uv
     uv-sort
     paper-mono
+    man-pages
+    man-pages-posix
 
     aria2
     cloudflare-warp

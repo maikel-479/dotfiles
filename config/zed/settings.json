@@ -2,16 +2,24 @@
   "theme": {
     "mode": "dark",
     "light": "Hadal Shallows",
-    "dark": "Hadal Midnight",
+    "dark": "Hadal Deep",
   },
   "icon_theme": {
     "mode": "dark",
     "light": "Hadal Shallows",
-    "dark": "Hadal Midnight",
+    "dark": "Hadal Deep",
   },
   "ui_font_family": "Paper Mono",
   "ui_font_size": 16,
   "buffer_font_family": "Paper Mono",
+  "buffer_font_features": {
+    "ss01": true,
+    "ss02": true,
+    "ss03": true,
+    "ss04": true,
+    "cv01": true,
+    "zero": true,
+  },
   "buffer_font_size": 15,
   "buffer_font_weight": 400.0,
   "buffer_line_height": "comfortable",
@@ -65,10 +73,10 @@
     "use_smartcase_find": true,
   },
 
-  "show_edit_predictions": true,
+  "show_edit_predictions": false,
   "edit_predictions": {
     "open_ai_compatible_api": {
-      "api_url": ""
+      "api_url": "",
     },
     "mode": "subtle",
     "provider": "mercury",
@@ -252,16 +260,24 @@
 
   "agent_servers": {
     "pi-acp": {
-      "type": "registry"
+      "type": "registry",
     },
     "mistral-vibe": {
       "type": "registry",
     },
     "Opencode": {
       "default_config_options": {
-        "model": "opencode/iceman-free",
+        "model": "opencode/hy4-flash-free",
       },
       "command": "/home/maikel/.opencode/bin/opencode2",
+      "args": ["acp"],
+      "type": "custom",
+    },
+    "fx": {
+      "default_config_options": {
+        "model": "subq-savant-latest",
+      },
+      "command": "fx",
       "args": ["acp"],
       "type": "custom",
     },

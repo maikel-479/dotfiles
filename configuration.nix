@@ -55,6 +55,9 @@ in
   programs.virt-manager.enable = true;
   programs.tack.enable = true;
 
+  documentation.dev.enable = true;
+  documentation.man.enable = true;
+
   # tack 2.0.0 ships a Nushell vendor-autoload script using the legacy
   # `{|spans|}` external completer, which Nushell 0.117 deprecates. Vendor
   # autoloads run AFTER config.nu, so this can't be fixed from user config.
@@ -220,6 +223,21 @@ in
       size = 16384;
     }
   ];
+
+  # Swap only under real memory pressure. The kernel default is 60; a
+  # runtime tweak had raised it to 100, paging out RAM while it sat free.
+  boot.kernel.sysctl."vm.swappiness" = 10;
+
+  # 238G ext4 partition: /home lives here, freeing ~119G on root.
+  # nofail keeps the old /home on root usable if the mount ever fails.
+  fileSystems."/home" = {
+    device = "/dev/disk/by-uuid/1c6cba23-ffb3-4f7e-bd45-4f221dea992f";
+    fsType = "ext4";
+    options = [
+      "noatime"
+      "nofail"
+    ];
+  };
 
   system.stateVersion = "26.05";
 }

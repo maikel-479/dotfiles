@@ -42,3 +42,7 @@ for name in $secret_vars {
     if ($value | str length) > 0 { $oo7_loaded = $oo7_loaded | insert $name $value }
 }
 if not ($oo7_loaded | is-empty) { load-env $oo7_loaded }
+
+# Local starship build with the warm prompt daemon.
+$env.STARSHIP_DAEMON = 1
+$env.STARSHIP_DAEMON_MAX_AGE_MS = 2000

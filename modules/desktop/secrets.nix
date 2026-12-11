@@ -12,6 +12,18 @@
   security.pam.services.login.kwallet.enable = lib.mkForce false;
   security.pam.services.sddm.kwallet.enable = lib.mkForce false;
   security.pam.services.greetd.kwallet.enable = lib.mkForce false;
+  # Plasma's own PAM service (session/screen locker) still loaded pam_kwallet5.
+  security.pam.services.kde.kwallet.enable = lib.mkForce false;
+
+  # KDE ships kde-portals.conf with Secret=kwallet, so sandboxed apps still
+  # reached KWallet even though OO7 owns org.freedesktop.secrets. Keep KDE's
+  # other portal choices and point only the Secret interface at OO7.
+  xdg.portal.config.kde = {
+    default = "kde";
+    "org.freedesktop.impl.portal.Settings" = "kde;gtk";
+    "org.freedesktop.impl.portal.Secret" = "oo7";
+    "org.freedesktop.impl.portal.Notification" = "plasmanotify";
+  };
 
   # Disable GNOME Keyring PAM hooks.
   security.pam.services.login.enableGnomeKeyring = lib.mkForce false;

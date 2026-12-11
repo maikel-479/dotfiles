@@ -31,8 +31,8 @@ alias oc = opencode2
 
 source ~/.local/share/nushell/vendor/autoload/completion/atuin.nu
 
-# source ~/.local/share/nushell/vendor/autoload/starship.nu
-source ~/.local/share/nushell/vendor/autoload/rio.nu
+source ~/.local/share/nushell/vendor/autoload/starship.nu
+# source ~/.local/share/nushell/vendor/autoload/rio.nu
 source ~/.local/share/nushell/vendor/autoload/zoxide.nu
 
 # --- compl: JSON-backed coreutils completions --------------------------------
