@@ -29,14 +29,15 @@ shells also break `ssh host command` and tools that expect `sh`.
 
 ```nix
 xdg.configFile = {
-  "nushell/config.nu".source = ./config/nushell/config.nu;
-  "nushell/env.nu".source = ./config/nushell/env.nu;
+  "nushell/config.nu".source = ../config/nushell/config.nu;
+  "nushell/env.nu".source = ../config/nushell/env.nu;
 };
 ```
 
 With a syntax error in this file, nushell does not start. Under Nix
 management, `nix flake check` finds the error before activation, and
-`nixos-rebuild switch --rollback` restores a version that works.
+`nix run home-manager -- switch --flake .#maikel --rollback` restores a
+version that works.
 
 Never change `config.nu` directly. It is a link into `/nix/store`.
 The next activation discards direct changes. Change `config/nushell/`
@@ -51,6 +52,28 @@ sudo chsh -s /run/current-system/sw/bin/bash maikel
 ```
 
 Log out and log in again, or reopen the terminal.
+
+## Starship prompt
+
+`config/starship.toml` comes from `home/home.nix` via `xdg.configFile`,
+next to the shell dotfiles. It is comment-free; the key intent is:
+
+- `command_timeout = 500` and `command_budget = 2000` bound each module
+  and the whole prompt, so a slow module is skipped instead of stalling
+  the shell.
+- The format is `directory`, `git_branch`, `git_status`, `nix_shell`, a
+  line break, then `character`.
+- `directory.truncation_length = 3`. `nix_shell` shows the package count
+  and nesting level (`L$level`), with package names linked to their store
+  paths and at most three packages (`packages_limit = 3`).
+- The `nix_shell` symbol is a Nerd Font glyph (`\uf313`). It needs a
+  Nerd Font; `home/modules/stylix.nix` installs `nerd-fonts.lilex` and
+  `nerd-fonts.geist-mono` in `home.packages` because
+  `stylix.fonts.packages` is read-only.
+
+The prompt is initialized in `config/bash/bashrc` (`starship init bash`,
+guarded) and in nushell from the vendor autoload (`starship.nu`, see
+`docs/system/apps.md`).
 
 ## Bash aliases do not work in terminals
 

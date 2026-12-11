@@ -1,6 +1,7 @@
 use std/util "path add"
 
 path add "~/.local/bin"
+path add ($nu.home-dir | path join ".opencode" "bin")
 # Home Manager profile: where `home.packages` lands on a system whose Nix
 # is not managed by NixOS (NixOS also has /run/current-system/sw/bin).
 path add ($nu.home-dir | path join ".local" "state" "nix" "profiles" "home-manager" "bin")
@@ -25,3 +26,26 @@ if ($dot_env | path exists) {
         | transpose -r -d
     )
 }
+
+# Secrets live in oo7 (Secret Service) on main; overlay them when the CLI is
+# present. Each lookup is guarded, so systems without oo7 keep working.
+const secret_vars = [
+    ATUIN_API_KEY
+    CARGO_API_KEY
+    FLOWICON_LICENSE_KEY
+    GITHUB_API_KEY
+    GOOGLE_API_KEY
+    INCEPTION_API_KEY
+    MIMO_API_KEY
+    MISTRAL_API_KEY
+    NPM_TOKEN_API_KEY
+    OPENROUTER_API_KEY
+    SOFA_API_KEY
+    VERCEL_API_KEY
+]
+mut oo7_loaded = {}
+for name in $secret_vars {
+    let value = try { (^oo7-cli lookup --secret-only $"var=($name)" | str trim) } catch { "" }
+    if ($value | str length) > 0 { $oo7_loaded = $oo7_loaded | insert $name $value }
+}
+if not ($oo7_loaded | is-empty) { load-env $oo7_loaded }

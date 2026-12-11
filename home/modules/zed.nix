@@ -36,6 +36,8 @@ in
     ninja
   ];
 
+  home.sessionVariables.MANPAGER = "sh -c 'col -bx | zeditor -'";
+
   xdg.configFile = {
     "zed/settings.json".source = linkOutOfStore "zed-settings-symlink" "config/zed/settings.json";
 

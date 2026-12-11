@@ -28,33 +28,28 @@ files add to `home.packages` only what is tied to their purpose:
   recovery set too): compiler wrappers all ship `bin/cc` and `bin/c++`,
   so two wrappers collide in the merged profile env — GNU-specific
   builds pull gcc from their project dev shells.
-- `home/modules/stylix.nix`: `nerd-fonts.lilex` and `peano-font`
-  (`stylix.fonts.packages` is read-only, so extra fonts go through
-  `home.packages`). Peano is Corca's math typeface; the skip is absent
-  because Stylix has no "math" slot — it is installed for fontconfig so
-  any math consumer can select "Peano" by name.
-- `home/modules/dev.nix`: `devenv`.
+- `home/modules/stylix.nix`: `nerd-fonts.lilex` and
+  `nerd-fonts.geist-mono` (`stylix.fonts.packages` is read-only, so extra
+  fonts go through `home.packages`). Both are Nerd Font builds for glyph
+  coverage alongside the Stylix font slots.
+- `home/modules/dev.nix`: `devenv`, `jdk21`, `tlaplus` (plus the linked
+  `tla2tools.jar`, see [system/dev.md](system/dev.md)).
 
 ## Overlay packages (`flake.nix`)
 
-Three custom packages are defined in the `pkgs` overlay of `flake.nix`
+Two custom packages are defined in the `pkgs` overlay of `flake.nix`
 and never appear in `home/pkgs.nix`:
 
 - `geist-font`: nixpkgs pins 1.7.0 (Geist + Geist Mono only) — the
   overlay overrides `version`/`srcs` to the current release, which also
-  ships Geist Serif and Geist Pixel. The Geist slots in
-  `home/modules/stylix.nix` consume it; Pixel has no slot today.
-- `breezex-cursor` (2.0.1): ful1e5's extended KDE cursor, not in
-  nixpkgs. Builds into Xcursor's layout (`share/icons/BreezeX-*`) for
-  `stylix.cursor`; Dark, Light and Black are installed, the cutover
-  name is one line in `home/modules/stylix.nix`.
+  ships Geist Serif and Geist Pixel. The Geist Sans slot in
+  `home/modules/stylix.nix` consumes it; Pixel has no slot today.
 - `peano-font` (1.093): Corca's Peano math typeface. Distributed only
   through corca.app (no GitHub repo, no release file), but the site
   serves the complete font as a static web asset, which `fetchurl`
   pins; the woff2 is decompressed to TTF with fonttools during the
   build because fontconfig cannot use woff2. No upstream license text
-  exists, so it is marked unfree.
-- `home/modules/dev.nix`: `devenv`.
+  exists, so it is marked unfree. No module references it today.
 
 ## Flake-input packages
 
@@ -80,10 +75,10 @@ why. Two entries deserve their own note:
 
 ## Deferred GUI packages
 
-`kitty`, `ghostty`, `zed`, `libreoffice`, `appflowy`, `mpv`, `vlc`,
-`helium` are installed through `deferToSystem` (`home/pkgs.nix`): the profile
-binary is a
-small launcher that execs the host's copy when `which` would find one —
+`kitty`, `ghostty`, `rio`, `zed`, `libreoffice`, `appflowy`, `mpv`, `vlc`,
+`helium` are installed through
+`deferToSystem` (`home/pkgs.nix`): the profile binary is a small launcher
+that execs the host's copy when `which` would find one —
 that is, when the name exists in `/run/current-system/sw/bin`,
 `/usr/local/bin`, `/usr/bin`, or `/bin` — and the Nix copy otherwise.
 Whether the host already ships the app is therefore a run-time fact,

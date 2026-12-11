@@ -28,9 +28,16 @@ in
   # chrome/userContent.css into the profile, overriding Zen's own
   # chrome. Zen ships its own mods for this; the Sine engine handles
   # userChrome under chrome/sine-mods/ instead.
-  stylix.targets.zen-browser = {
-    enable = false;
-    profileNames = [ ];
+  stylix.targets = {
+    zen-browser = {
+      enable = false;
+      profileNames = [ ];
+    };
+    rofi.enable = false;
+    qt = {
+      enable = false;
+      platform = "qtct";
+    };
   };
 
   xdg.configFile = {
@@ -49,7 +56,22 @@ in
   # or runit will keep the binary from programs.rex but not the service.
   programs.rex.enable = true;
   services.rex.enable = true;
-  programs.ssh.enable = true;
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    settings."*" = {
+      ForwardAgent = false;
+      AddKeysToAgent = "no";
+      Compression = false;
+      ServerAliveInterval = 0;
+      ServerAliveCountMax = 3;
+      HashKnownHosts = false;
+      UserKnownHostsFile = "~/.ssh/known_hosts";
+      ControlMaster = "no";
+      ControlPath = "~/.ssh/master-%r@%n:%p";
+      ControlPersist = "no";
+    };
+  };
 
   programs = {
     home-manager.enable = true;

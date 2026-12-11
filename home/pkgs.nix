@@ -64,9 +64,12 @@ in
     # Deferred terminals/GUI apps: host copy wins, Nix copy as fallback.
     (deferToSystem kitty)
     (deferToSystem ghostty)
+    (deferToSystem rio)
 
     bat
+    btop
     chafa
+    croc
     fd
     delta
     ripgrep
@@ -85,13 +88,21 @@ in
     starship
     uv
     uv-sort
+    paper-mono
+    man-pages
+    man-pages-posix
 
     aria2 # cmd: aria2c
-    ani-cli
+    cloudflare-warp
 
     (deferToSystem vlc)
     (deferToSystem mpv)
     ffmpeg
+    wl-clipboard
+    ollama
+    fabric-ai
+
+    appimage-run
 
     (deferToSystem libreoffice)
     (deferToSystem appflowy)
@@ -106,11 +117,16 @@ in
   # still available on the `main` branch):
   # - qt6Packages.qtstyleplugin-kvantum, darkly: Qt style plumbing wired
   #   through the Plasma NixOS module; nothing on Qt reads them here.
-  # - nix-ld: shims /lib64 for prebuilt Linux binaries; the setting is a
+  # - nix-ld (and its alsa-lib/stdenv.cc.cc.lib shims): the setting is a
   #   NixOS program module and cannot be driven from a user profile.
   # - the Hyprland stack (hyprlock, hypridle, hyprsunset, hyprlauncher,
   #   quickshell, gamescope, playerctl, brightnessctl, grim, slurp): needs
   #   a Wayland session and NixOS desktop wiring (see modules/desktop/ on
   #   `main`).
   # - herdr: background-service CLI tied to the herd service manager.
+  # - lan-mouse_git: comes from main's Chaotic Nyx overlay, not in nixpkgs.
+  # - lmstudio, lmstudio-bionic: `deferToSystem` reads each package's bin at
+  #   eval time, which would force the 1 GB AppImage download here; use a
+  #   system install instead.
+  # - gcc: conflicts with clang in the merged profile (see above).
 }

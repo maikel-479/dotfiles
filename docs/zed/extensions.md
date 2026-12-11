@@ -8,8 +8,8 @@ Two things live on disk:
 - `~/.local/share/zed/extensions/` — installed extensions, the work dir, and
   `build/wasi-sdk/`.
 - `~/.config/zed/settings.json` — where `lsp` entries that pass arguments to
-  a language server live, keyed by language server id; there are none in the
-  file right now.
+  a language server live, keyed by server id; this configuration pins
+  `rust-analyzer` and `canc` and configures `nil` and `nixd` there.
 
 ## Installing
 
@@ -39,10 +39,10 @@ binary, not a Nix-patched one, so the dynamic loader cannot find
 `libstdc++.so.6` or `libtinfo.so.6`. Zed itself is fine — it is a Nix package
 with a correct RPATH. This hits any extension that ships a grammar.
 
-**Scope.** This is a NixOS-wide Zed problem, not a `quickshell-qml` one. The
-extension README carries the same fix for other NixOS users, and that is the
-public copy. The copy here is this system's working notes; keep the symptom
-and the diagnosis in both.
+**Scope.** This is a Nix-wide Zed problem, not a `quickshell-qml` one. The
+extension README carries the same fix for other Nix users, and that is the
+public copy. The copy here is this configuration's working notes; keep the
+symptom and the diagnosis in both.
 
 **`LD_LIBRARY_PATH` does not fix it.** Zed's launcher clears the variable
 before starting the server, so the extension host spawns `clang` with an
@@ -101,11 +101,9 @@ environment variable for the SDK path — the only `ZED_*` variables it reads ar
 
 ## Language servers
 
-A language server must be on `$PATH`; Zed does not install it. `qmlls` is
-already present via `qt6.qtdeclarative` in
-[modules/desktop/hyprland.nix](../../modules/desktop/hyprland.nix) — see
-[system/desktop.md](../system/desktop.md). An extension that needs a server
-this system does not provide fails at language-server start, not at install.
+A language server must be on `$PATH`; Zed does not install it. An extension
+that needs a server this configuration does not provide fails at
+language-server start, not at install.
 
 If a server needs extra arguments, set them in `~/.config/zed/settings.json`
 under `lsp`, keyed by the server id declared in the extension's

@@ -16,5 +16,13 @@
   # for tools used across the whole home, and because a per-project tool
   # that pins its own dependencies in `devenv.nix` should not shadow that
   # from the global profile.
-  home.packages = [ pkgs.devenv ];
+  home.packages = [
+    pkgs.devenv
+    pkgs.jdk21
+    pkgs.tlaplus
+  ];
+
+  # tests/tla reads the jar from ~/.local/share/tla unless TLA2TOOLS_JAR is set.
+  home.file.".local/share/tla/tla2tools.jar".source =
+    "${pkgs.tlaplus}/share/java/tla2tools.jar";
 }

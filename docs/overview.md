@@ -17,8 +17,8 @@ Nix.
 | `flake.nix` | inputs, Zed cache, the single `homeConfigurations.maikel` output |
 | `home/home.nix` | [system/apps.md](system/apps.md): dotfiles, session variables, live links |
 | `home/pkgs.nix` | [packages.md](packages.md): the full `home.packages` list and the NixOS-only removals |
-| `home/modules/stylix.nix` | [packages.md](packages.md): the Hadal theme set, fonts, cursor (Home Manager stylix module) |
-| `home/modules/dev.nix` | [system/dev.md](system/dev.md): per-project dev shells — direnv, nix-direnv, devenv |
+| `home/modules/stylix.nix` | [packages.md](packages.md): the monochrome base16 scheme, fonts, cursor (Home Manager stylix module) |
+| `home/modules/dev.nix` | [system/dev.md](system/dev.md): per-project dev shells — direnv, nix-direnv, devenv, TLA+ tooling |
 | `home/modules/zed.nix`, `home/modules/zen-browser.nix`, `config/nushell/`, `config/bash/` | [system/apps.md](system/apps.md) |
 
 ## Zed (`docs/zed/`)
@@ -34,7 +34,7 @@ the fix for the WASI SDK grammar build failing on `libtinfo.so.6`.
 ## Condensed version
 
 **`flake.nix`** declares the inputs (nixpkgs, Home Manager, Stylix,
-Zen Browser, Toofan, Rex, Zed). It defines the single
+Zen Browser, Helium, Toofan, Rex, Zed). It defines the single
 `homeConfigurations.maikel` output — `home-manager.lib.homeManagerConfiguration`
 with the rex and zen-browser Home Manager modules and `./home/home.nix`. A
 new file must enter this import list, or the list of another module.
@@ -58,18 +58,17 @@ configuration files from `config/zed/`, live-linked out of the store.
 flake's Home Manager module. It adopts the existing daily profile and
 turns on the Sine engine. Mod IDs come from the Sine store.
 
-**`home/modules/stylix.nix`** is the theming root: the Hadal base16
-palette (a base16 port of maikel's own Hadal theme set for Zed —
-`home/themes/hadal-{shallows,deep,twilight,midnight}.yaml`, Midnight
-active here), fonts, and cursor, applied to every Home Manager target.
-Hadal's window translucency is mirrored by `stylix.opacity` (0.9), and
-the custom Geist 1.9.0, BreezeX cursor and Peano math font packages
-come from the overlay in `flake.nix`.
+**`home/modules/stylix.nix`** is the theming root: a monochrome base16
+scheme, fonts, and cursor, applied to every Home Manager target. The
+cursor is `Bibata_Ghost` (24px, from `bibata-cursors-translucent`),
+terminal opacity is 0.75, and the font slots are Source Serif (serif),
+Geist Sans (sans), Paper Mono (monospace), and Noto Emoji. The Geist
+font package comes from the overlay in `flake.nix`.
 
 **`home/modules/dev.nix`** enables `direnv` with `nix-direnv`, so each
 project's own `flake.nix` / `devenv.nix` loads on `cd`, and installs
-`devenv`. No language runtime goes in the profile — projects pin their
-own. See [system/dev.md](system/dev.md).
+`devenv`, `jdk21`, and `tlaplus`. No language runtime goes in the
+profile — projects pin their own. See [system/dev.md](system/dev.md).
 
 **`flake.lock`** locks the exact version of each input. Commit the file.
 Never edit it directly.

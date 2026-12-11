@@ -1,8 +1,8 @@
 # Zed keymap
 
 Source: `config/zed/keymap.json` — live-linked to `~/.config/zed/keymap.json`
-via `home/modules/zed.nix`. Zed never rewrites this file, so comments here are
-safe (unlike `settings.json`).
+via `home/modules/zed.nix`. Zed never rewrites this file; like the rest of the
+config it is comment-free, and the rationale lives here.
 
 Refs: https://zed.dev/docs/key-bindings, https://zed.dev/docs/vim.
 
@@ -63,6 +63,7 @@ in the base keymap; Zed waits the 1s chord timeout before falling back.
 | Chord | Action | Base equivalent |
 |---|---|---|
 | `alt-;` | `command_palette::Toggle` | kept off `alt-,` (`editor::GoToPreviousHunk`) |
+| `, =` | `editor::Format` | format-on-save also runs (`modifications`) |
 | `, f` | `file_finder::Toggle` | `ctrl-p` |
 | `, d` | `diagnostics::Deploy` | `ctrl-shift-m` |
 | `, /` | `pane::DeploySearch` | project search |
@@ -71,6 +72,8 @@ in the base keymap; Zed waits the 1s chord timeout before falling back.
 | `, r` | `projects::OpenRecent` | `ctrl-alt-o` |
 | `, t` | `terminal_panel::Toggle` | `` ctrl-` `` |
 | `, l` | `lsp_tool::ToggleMenu` | `ctrl-alt-l` |
+| `, L` | `language_selector::Toggle` | — |
+| `, o` | `outline_panel::Toggle` | — |
 | `, g` | `git_panel::ToggleFocus` | `ctrl-shift-g` |
 | `, g b/w/c/a/f/p/l/s/u/d/m/h/r/t/n/i` | `git::Branch/Worktree/Commit/Amend/Fetch/Push/Pull/StageAll/UnstageAll/OpenFileDiff/OpenModifiedFiles/Blame/Restore/ViewStash/CreatePullRequest/Init` | see base git bindings |
 | `, \` | `pane::SplitRight` | `ctrl-\` |
@@ -149,9 +152,8 @@ select-line. New homes: `ctrl-shift-h = buffer_search::DeployReplace`
 - Tabular (`csv/tsv/ssv/psv/jsonl/ndjson`): `, p =
   tabular_data::OpenPreviewToTheSide`.
 - `Editor && extension == svg`: `, p = svg::OpenPreviewToTheSide`.
-- `(VimControl && !menu) || (!Editor && !Terminal)`: `, q =
-  pane::CloseActiveItem`.
+- `Workspace`: `, q = pane::CloseActiveItem`.
 
-Commented-out blocks (kept as drafts): `Workspace : →
-command_palette::Toggle` and its `ctrl-shift-p` unbind, plus the `ctrl-w q`
-unbind variant.
+Draft blocks previously kept commented (`Workspace : →
+command_palette::Toggle` with its `ctrl-shift-p` unbind, plus a `ctrl-w q`
+unbind) were removed with the config comments; add them here if wanted.

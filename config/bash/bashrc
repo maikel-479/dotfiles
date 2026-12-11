@@ -29,6 +29,13 @@ eval "$(rex completion bash)"
 [ -f "$HOME/.config/vite-plus/env" ] && . "$HOME/.config/vite-plus/env"
 
 alias ls=eza
+up() { local p=; for ((i=0;i<${1:-1};i++)); do p+=../; done; cd "$p"; }
+alias ..='up 1'
+alias ...='up 2'
+alias ....='up 3'
+alias .....='up 4'
+alias cls=clear
+alias devsh="devenv shell"
 alias oc=opencode2
 alias ai="atuin ai inline"
 alias config="nvim $HOME/.config/system/config/bash/bashrc"
@@ -36,6 +43,9 @@ alias reload="source $HOME/.config/system/config/bash/bashrc"
 alias gc="git clone --recurse-submodules"
 alias y=yazi
 [ ! -f "$HOME/.x-cmd.root/X" ] || . "$HOME/.x-cmd.root/X"
+
+export PATH="$HOME/.local/bin:$PATH"
+command -v but >/dev/null 2>&1 && eval "$(but completions bash)"
 
 # NvChad in ~/.config/nvimrc. NVIM_APPNAME makes nvim use that config plus
 # ~/.local/{share,state}/nvimrc and ~/.cache/nvimrc, leaving ~/.config/nvim alone.
@@ -46,4 +56,12 @@ if [ -f "$HOME/.config/system/.env" ]; then
   set -a
   . "$HOME/.config/system/.env"
   set +a
+fi
+
+# Silence direnv status logs globally (errors still show)
+export DIRENV_LOG_FORMAT=
+
+# Load per-directory environments from .envrc files
+if command -v direnv >/dev/null 2>&1; then
+  eval "$(direnv hook bash)"
 fi

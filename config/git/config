@@ -1,63 +1,32 @@
-# Git Configuration for v2.51.0+
-# Optimized for performance and modern workflows
-# Last updated: October 2025
 
-# ============================================================================
-# USER IDENTITY
-# ============================================================================
 [user]
 	name = maikel
 	email = 177664873+maikel-479@users.noreply.github.com
-	# Uncomment to sign commits by default
-  # signingkey = ed25519
 
-# [includeIf "gitdir:~/work/"]
-# 	path = ~/.gitconfig-work
-
-# ============================================================================
-# CORE SETTINGS
-# ============================================================================
 [core]
 	editor = nvim
 	autocrlf = input
 	safecrlf = true
 	compression = 9
 	whitespace = error
-  # excludesfile = /home/maikel/.config/git/ignore
 	quotePath = false
 	eol = lf
 	fileMode = true
 	pager = delta
 
-	# Performance optimizations (available in 2.51+)
 	splitIndex = true
 	untrackedCache = true
 	fsmonitor = true
 	preloadindex = true
 
-# ============================================================================
-# COMMIT SETTINGS
-# ============================================================================
 [commit]
 	verbose = true
 	cleanup = scissors
-	# Uncomment to sign all commits
-  # gpgSign = true
 	template = ~/.config/git/commit-template.txt
 
-# ============================================================================
-# INIT & DEFAULT SETTINGS
-# ============================================================================
 [init]
 	defaultBranch = main
-	# templateDir = ~/.config/git/templates
-	# Git 3.0 will default to reftable backend
-	# Uncomment to use it now:
-	# defaultRefFormat = reftable
 
-# ============================================================================
-# PULL, FETCH & PUSH
-# ============================================================================
 [pull]
 	rebase = true
 	ff = only
@@ -70,16 +39,12 @@
 	writeCommitGraph = true
 	recurseSubmodules = false
 	fsckObjects = false
-	# Git 2.51+ uses batched updates for better performance
 
 [push]
 	default = simple
 	autoSetupRemote = true
 	followTags = true
 
-# ============================================================================
-# BRANCH & MERGE
-# ============================================================================
 [branch]
 	autosetupmerge = always
 	autosetuprebase = always
@@ -92,22 +57,17 @@
 	log = true
 	stat = true
 
-# ============================================================================
-# REBASE & RERERE
-# ============================================================================
 [rebase]
 	autosquash = true
 	autostash = true
 	updateRefs = true
 	missingCommitsCheck = warn
+	stat = true
 
 [rerere]
 	enabled = true
 	autoupdate = true
 
-# ============================================================================
-# DIFF & DIFFTOOL
-# ============================================================================
 [diff]
 	context = 3
 	algorithm = histogram
@@ -118,6 +78,7 @@
 	colorMovedWs = allow-indentation-change
 	mnemonicPrefix = true
 	compactionHeuristic = true
+	statGraphWidth = 40
 	tool = nvimdiff
 
 [difftool "nvimdiff"]
@@ -129,9 +90,6 @@
 [difftool "code"]
 	cmd = code --wait --diff $LOCAL $REMOTE
 
-# ============================================================================
-# LOG & DISPLAY
-# ============================================================================
 [log]
 	abbrevCommit = true
 	graphColors = yellow,cyan,green,magenta,blue,red,white
@@ -140,9 +98,6 @@
 [tag]
 	sort = -taggerdate
 
-# ============================================================================
-# COLOR CONFIGURATION - Visual Redesign Edition
-# ============================================================================
 [color]
 	ui = auto
 
@@ -174,9 +129,6 @@
 	untracked = red
 	branch = cyan
 
-# ============================================================================
-# PAGER & INTERACTIVE
-# ============================================================================
 [pager]
 	branch = false
 	tag = false
@@ -203,15 +155,9 @@
 	zero-style = normal
 	syntax-theme = Dracula
 
-# ============================================================================
-# COLUMN DISPLAY
-# ============================================================================
 [column]
 	ui = auto
 
-# ============================================================================
-# ADVICE & HELP
-# ============================================================================
 [advice]
 	addEmptyPathspec = false
 	pushNonFastForward = false
@@ -222,63 +168,37 @@
 	browser = firefox
 	autocorrect = prompt
 
-# ============================================================================
-# URL SHORTCUTS
-# ============================================================================
 [url "https://github.com/"]
 	insteadOf = gh:
 
 [url "https://github.com/m4ikel79/"]
 	insteadOf = 4i:
 
-# ============================================================================
-# STATUS DISPLAY
-# ============================================================================
 [status]
 	branch = true
 	showStash = true
 	showUntrackedFiles = all
 
-# ============================================================================
-# REPACK OPTIMIZATION (Git 2.51+ Feature)
-# ============================================================================
 [repack]
-	# Exclude cruft packs from MIDX for better performance
-	# MIDXMustContainCruft = false
 	writeBitmaps = true
 
-# ============================================================================
-# PACK OPTIMIZATION
-# ============================================================================
 [pack]
-	# Use path-walk for smaller packs (Git 2.51+ feature)
-	# Can be enabled per-repack with --path-walk flag
 	threads = 0
 	windowMemory = 512m
 
-# ============================================================================
-# VISUAL REDESIGN - UI Settings
-# ============================================================================
 [ui]
-	# Enable modern visual output
 	color = auto
 
 [pretty]
-	# Custom format for visual log output
 	visual = %C(yellow)●%Creset %C(dim yellow)%h%Creset %C(white)%s%Creset %C(magenta)%d%Creset%n%C(dim white)│ %an · %ar%Creset
 
-# ============================================================================
-# ALIASES - Visual Redesign Edition
-# ============================================================================
 [alias]
-	# Basic operations
 	co = checkout -p
 	br = branch -vv
 	branches = branch -a --format='%(if)%(HEAD)%(then)● %(else)○ %(end)%(refname:short)%(if)%(upstream)%(then) ↑ %(upstream:short)%(end) · %(committerdate:relative)' --sort=-committerdate
 	ci = commit -v
 	d = diff --color-words
 
-	# Logs & History (Visual Redesign - Enhanced Tree)
 	l = log --pretty=format:'%C(yellow)●%Creset %C(dim yellow)%h%Creset %C(cyan)%s%Creset %C(magenta)%d%Creset %C(dim white)· %ar%Creset' --graph --all
 	ll = log --pretty=format:'%C(yellow)●%Creset %C(dim yellow)%h%Creset %C(white)%s%Creset %C(dim white)· %ar%Creset %C(dim green)%an%Creset' --graph --all
 	lp = log -p
@@ -287,13 +207,10 @@
 	graph = log --graph --pretty=format:'%C(yellow)●%Creset %C(dim yellow)%h%Creset %C(cyan)%s%Creset %C(magenta)%d%Creset %C(dim white)%ar%Creset' --all
 	tree = log --graph --pretty=format:'%C(yellow)●%Creset %C(dim yellow)%h%Creset %C(dim white)│%Creset %C(white)%s%Creset %C(dim white)· %ar%Creset' --all
 
-	# Visual Redesign - Enhanced Log (10 commits with tree view)
 	lg = log --graph --pretty=format:'%C(yellow)●%Creset %C(dim yellow)%h%Creset %C(white)%s%Creset %C(magenta)%d%Creset%C(dim white)%n│ %an · %ar%Creset' --all -10
 
-	# Visual Redesign - Compact one-liner log
 	lol = log --oneline --graph --decorate --all --pretty=format:'%C(yellow)●%Creset %C(dim yellow)%h%Creset %C(white)%s%Creset %C(dim white)· %ar%Creset'
 
-	# Branch management
 	new = checkout -b
 	sw = switch
 	del = branch -d
@@ -301,10 +218,8 @@
 	merged = branch --merged
 	unmerged = branch --no-merged
 
-	# Visual Redesign - Enhanced branch list
 	bl = branch -vv --format='%(if)%(HEAD)%(then)● %(else)○ %(end)%(refname:short)%(if)%(upstream)%(then) ↑ %(upstream:short)%(end) · %(committerdate:relative) · %(contents:subject)' --sort=-committerdate
 
-	# Workflow shortcuts
 	undo = reset --soft HEAD~1
 	amend = commit --amend --no-edit
 	continue = rebase --continue
@@ -313,16 +228,14 @@
 	squash = rebase -i --autosquash
 	wipe = !git reset --hard && git clean -df
 
-	# Visual Redesign - Enhanced status
 	st = !git status -sb && echo "● $(git branch --show-current) · $(git status --porcelain | grep -c '^[AMRD]') staged · $(git status --porcelain | grep -c '^.[MD]') modified · $(git status --porcelain | grep -c '^??') untracked · $(git rev-list --count HEAD..@{upstream} 2>/dev/null || echo 0)↑ commits"
 
-	# Remote operations
 	pl = pull --rebase --autostash
+	up = "!f() { git fetch --prune || exit 1; n=$(git rev-list --count HEAD..@{u} 2>/dev/null) || { echo '● no upstream configured'; exit 0; }; if [ \"$n\" = \"0\" ]; then echo '● up to date'; exit 0; fi; echo \"● $n incoming commit(s)\"; git --no-pager log --graph --pretty=format:'%C(yellow)●%Creset %C(dim yellow)%h%Creset %C(white)%s%Creset %C(magenta)%d%Creset %C(dim white)· %an, %ar%Creset' --color=always HEAD..@{u}; echo; git pull --rebase --autostash; }; f"
 	ps = push origin HEAD
 	sync = !git pull --rebase && git push
 	update = !git fetch origin -p && git merge --ff-only origin/$(git branch --show-current)
 
-	# Information
 	tags = tag -l
 	last = log -1 HEAD
 	ls = ls-files
@@ -331,20 +244,14 @@
 	changes = diff --name-status
 	root = rev-parse --show-toplevel
 
-	# Meta
 	alias = config --get-regexp ^alias
 	mine = !git log --author=\"$(git config user.name)\" --oneline
 	cleanup = !git fetch -p && git branch --merged | egrep -v \"(main|master|dev)\" | xargs git branch -d
 
-	# Visual Redesign - Enhanced stash list
 	stashes = stash list --pretty=format:'%C(magenta)◇%Creset %C(yellow)%gd%Creset %C(dim white)· %ar%Creset%n    %C(white)%s%Creset'
 
-	# Visual Redesign - Enhanced tags list
 	taglist = tag -l -n1 --format='◆ %(refname:short) · %(taggerdate:relative) · %(subject)'
 
-# ============================================================================
-# THIRD-PARTY TOOLS
-# ============================================================================
 [coderabbit]
 	machineId = cli/e86d2ef070d34c9b8417d55675eee467
 [credential "https://github.com"]
