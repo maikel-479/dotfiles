@@ -14,13 +14,12 @@ Existing file '/home/maikel/.bashrc' would be clobbered
 ```
 
 This occurs on the first switch after a file enters management. The
-activation fails at the conflict; the listed files stay unmanaged until
-it is resolved.
+system generation still activates. Only the Home Manager files stay
+unchanged.
 
-`flake.nix` does not set `home-manager.backupCommand`, so pass
-`-b backup` on the first switch (see [rebuilding.md](rebuilding.md)): the
-existing file moves to `*.backup` and the activation links the managed
-copy in place.
+`flake.nix` sets `home-manager.backupCommand = "true"`. The move to
+`*.backup` is then a no-op, and the activation links the managed copy
+in place.
 
 Do not set `backupFileExtension` for this. Zen writes `~/.gtkrc-2.0` on
 every run. The first activation moves that file to `*.backup`, and the
@@ -36,17 +35,17 @@ A module uses `inputs` but does not declare it in its argument list:
 { pkgs, inputs, ... }:    # correct
 ```
 
-The module system filters module arguments through each module's own signature.
+NixOS filters module arguments through each module's own signature.
 `specialArgs` in `flake.nix` provides `inputs`, but only modules that
 request it receive it. This defect once affected `home/pkgs.nix` when it
 used `inputs.zed`.
 
 The same rule applies to `config`, `pkgs`, `lib`, and other arguments.
 
-## `file 'home-manager/home.nix' was not found in the Nix search path`
+## `file 'nixos-config' was not found in the Nix search path`
 
 The command ran without `--flake`. See
-[rebuilding.md](rebuilding.md#--flake-maikel-is-mandatory).
+[rebuilding.md](rebuilding.md#--flake-volundr-is-mandatory).
 
 ## `getting status of '.../somefile.nix': No such file or directory`
 
@@ -56,8 +55,8 @@ Two different causes produce this error.
 `git add` on each new file that a module imports.
 
 **The file is imported but absent.** This follows deletion of a file
-without removal of its entry from `imports` in `home/home.nix` or
-another module. Nix reports the missing file, not the defective import.
+without removal of its entry from `imports` in `configuration.nix`.
+Nix reports the missing file, not the defective import.
 
 ## `git-lfs` errors
 
@@ -77,11 +76,10 @@ Two conditions must hold:
 1. `git-lfs` must be on `PATH` — it is, through `home/pkgs.nix`.
 2. The LFS smudge must download nothing.
 
-For the second condition, `GIT_LFS_SKIP_SMUDGE` must be set in the
-environment. Nothing in this branch sets it, so pass it explicitly:
+For the second condition, `configuration.nix` sets:
 
-```bash
-GIT_LFS_SKIP_SMUDGE=1 nix run home-manager -- switch --flake .#maikel
+```nix
+environment.variables.GIT_LFS_SKIP_SMUDGE = "1";
 ```
 
 The `.wav` files are example assets in `examples/play_from_disk/`.
@@ -94,16 +92,20 @@ git configuration. A global smudge setting has no effect here. It
 seems to work only because the fetch is already cached. The failure
 returns after the cache is cleared.
 
-If this error occurs, the variable is not active in that shell. Export
-it for the command, as in the example above, instead of relying on a
-previous activation.
+If this error occurs, the environment variable is not active yet. It
+reaches `/etc/set-environment` only after a successful switch. For
+the first rebuild, run:
+
+```bash
+GIT_LFS_SKIP_SMUDGE=1 sudo nixos-rebuild switch --flake .#volundr
+```
 
 ## Builds stall, or Zed compiles from source
 
 **Check the trust status.** Nix ignores restricted settings
 (`substituters`, `trusted-public-keys`) for users without trust. If
-`maikel` is absent from `trusted-users`, the Zed cache from `flake.nix`
-has no effect for a normal `nix build`:
+`maikel` is absent from `nix.settings.trusted-users`, the Zed cache
+from `flake.nix` has no effect for each non-`sudo` `nix build`:
 
 ```
 warning: ignoring untrusted substituter 'https://zed.cachix.org',
@@ -111,8 +113,8 @@ you are not a trusted user
 ```
 
 Check the active file with `grep trusted-users /etc/nix/nix.conf`.
-It must list `root` and `maikel`. It is the host's file, so a Home
-Manager switch does not change it.
+It must list `root` and `maikel`. This file changes only after a
+successful `switch`.
 
 **The binary cache block.** Nix reads `nixConfig` from the invoked
 flake only, never from its inputs. The flake of Zed declares its own
@@ -143,23 +145,23 @@ nix.settings.accept-flake-config = true;      # no more prompts
 nix.settings.trusted-users = [ "maikel" ];     # permit restricted settings
 ```
 
-This branch sets neither: on a non-NixOS host they belong to the host's
-Nix configuration, not the Home Manager profile. Verify them with:
+`configuration.nix` sets both. Both are active — verify them with:
 
 ```bash
 grep -E "accept-flake-config|trusted-users" /etc/nix/nix.conf
 ```
 
-`trusted-users` already contains `root` by default. List the additional
-users only.
+`trusted-users` joins its `[ "root" ]` default. List the additional
+users only. The entry `[ "root" "maikel" ]` produces
+`root root maikel`.
 
 Note that `trusted-users` grants the use of restricted settings,
 with substitution of store paths. An entry is close to root access.
 It is correct for your own account on a single-user machine.
 Consider each additional entry with care.
 
-Both settings take effect when the host's Nix configuration changes.
-On a new installation, the prompt stays until then.
+Both settings reach `/etc/nix/nix.conf` only after a successful
+`switch`. On a new installation, the prompt stays until then.
 
 ## Flake cache after deletion of a file
 
@@ -178,13 +180,14 @@ repositories. Removal forces a slow re-fetch.
 
 ```bash
 nix flake check          # does the configuration evaluate?
-nix build .#homeConfigurations.maikel.activationPackage --dry-run
-nix eval .#homeConfigurations.maikel.config.home.packages --json   # one option's value
+nixos-rebuild dry-build --flake .#volundr
+nix eval .#nixosConfigurations.volundr.config.warnings --json   # warning list
+nix build .#nixosConfigurations.volundr.config.system.build.toplevel --dry-run
 ```
 
-The `nix build --dry-run` command prints the full build plan. It shows
-how many derivations the build produces and how many it fetches. Use it
-to confirm the effect of a change before a commit.
+The last command prints the full build plan. It shows how many
+derivations the build produces and how many it fetches. Use it to
+confirm the effect of a change before a commit.
 
 ## Plasma boots to a blank screen
 
@@ -382,9 +385,8 @@ the handler in `auto.lua` entirely. This has not been tested.
 ## Rollback
 
 ```bash
-nix run home-manager -- switch --flake .#maikel --rollback
+sudo nixos-rebuild switch --rollback
 ```
 
-The command reverts dotfiles and packages together. There is no system
-generation here to pair it with (that pairing is the job of the `main`
-branch).
+The command reverts system and home configuration together. Both
+live in the same generation.

@@ -4,7 +4,7 @@ Source: `home/modules/dev.nix`.
 
 Per-project tooling. Each project carries its own `flake.nix` and is
 entered automatically; nothing project-specific is installed into the
-user profile.
+system profile.
 
 ## What the module sets
 
@@ -14,10 +14,7 @@ programs.direnv = {
   nix-direnv.enable = true;
 };
 
-home.packages = [ pkgs.devenv pkgs.jdk21 pkgs.tlaplus ];
-
-home.file.".local/share/tla/tla2tools.jar".source =
-  "${pkgs.tlaplus}/share/java/tla2tools.jar";
+home.packages = [ pkgs.devenv ];
 ```
 
 ### direnv
@@ -69,10 +66,6 @@ fails evaluation. There is no `dirtyState` option either;
 directly in `home/pkgs.nix`. It belongs to this user only, and is
 documented with its module. See `docs/packages.md` for the placement
 rule across files.
-
-`jdk21` and `tlaplus` are installed alongside it for TLA+ work.
-`tests/tla` reads the jar from `~/.local/share/tla` unless
-`TLA2TOOLS_JAR` is set, so the module links `tla2tools.jar` there.
 
 ## Project layout
 
