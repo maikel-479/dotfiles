@@ -21,7 +21,7 @@
   xdg.portal.config.kde = {
     default = "kde";
     "org.freedesktop.impl.portal.Settings" = "kde;gtk";
-    "org.freedesktop.impl.portal.Secret" = "oo7";
+    "org.freedesktop.impl.portal.Secret" = "oo7-portal";
     "org.freedesktop.impl.portal.Notification" = "plasmanotify";
   };
 

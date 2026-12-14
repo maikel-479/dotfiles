@@ -8,8 +8,8 @@ https://search.nixos.org/options, `nixos-help`. Full option index in
 ## Imports
 
 Hardware scan, `modules/stylix.nix`, `pkgs.nix`, desktops
-(`plasma`, `hyprland` and `noctalia`/Umbriel active; `gnome` present but
-inactive), `nvidia`,
+(`plasma`, `hyprland`, `cosmic` and `noctalia`/Umbriel active; `gnome`
+present but inactive), `nvidia`,
 `zed`, `zen-browser`, `dev`. See `docs/system/desktop.md`,
 `docs/system/apps.md`, `docs/system/nvidia.md`,
 [docs/system/dev.md](dev.md).

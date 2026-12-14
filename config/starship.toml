@@ -18,6 +18,7 @@ $character"""
 [directory]
 style = "bold blue"
 truncation_length = 3
+link = "file"
 
 [git_branch]
 style = "purple"

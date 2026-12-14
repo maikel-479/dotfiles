@@ -2,7 +2,8 @@
 
 ## Hyprland (`modules/desktop/hyprland.nix`)
 
-Session alongside Plasma and Umbriel; pick one at the SDDM login screen.
+Session alongside Plasma, COSMIC and Umbriel; pick one at the
+cosmic-greeter login screen.
 `inputs` is declared because NixOS filters module args by signature
 (value from `specialArgs` in `flake.nix` — see
 `docs/troubleshooting.md` `undefined variable`).
@@ -39,6 +40,36 @@ runs 5.15.19, so Qt5 apps could never load it. `qt.enable` +
 follow Plasma's System Settings, where Darkly is selected under Colors /
 Application Style / Window Decorations.
 
+## COSMIC (`modules/desktop/cosmic.nix`)
+
+System76's Rust/iced desktop (Wayland) with its own greeter.
+`services.desktopManager.cosmic.enable` (the wiki's option name; the
+older `services.displayManager.cosmic` path does not exist) and
+`services.displayManager.cosmic-greeter.enable`. Exactly one display
+manager may run, so SDDM is forced off here (`lib.mkForce false`)
+even though `noctalia.nix` still enables it. Also
+`services.system76-scheduler.enable` and
+`COSMIC_DATA_CONTROL_ENABLED=1` (background clients may own the
+clipboard; all windows then share clipboard access). Autologin is
+left commented out because it would skip the greeter. COSMIC stores
+its config as RON under `~/.config/cosmic/`; NixOS has no declarative
+options for it. `defaultSession` is still `"umbriel"` from
+`noctalia.nix`, so pick COSMIC in the greeter's session list or change
+it.
+
+Home-manager pins a curated subset of COSMIC's RON config
+(`config/cosmic/`, wired in `home.nix`): keyboard options, touchpad
+click method, wallpaper, and the Dark theme accent (`#89B4FA`,
+Catppuccin Mocha blue, written to both the theme Builder and the
+generated theme files, since editing the Builder does not regenerate
+the theme). The imported appearance is kept at
+`config/cosmic/themes/catppuccin-mocha-blue+round.ron` for COSMIC
+Settings' theme import. COSMIC Settings writes
+these files at runtime, so GUI changes to pinned settings are replaced
+on the next home-manager switch; everything unpinned stays imperative.
+Wallpaper must be raster: `cosmic-bg` cannot render SVG, so the
+Catppuccin SVG is pre-rendered to `assets/wallpapers/catppuccin-mocha.png`.
+
 ## GNOME (`modules/desktop/gnome.nix`) — inactive
 
 GDM (Wayland) + GNOME. Present but not imported; see `docs/overview.md`
@@ -46,7 +77,8 @@ for activation.
 
 ## Noctalia (`modules/desktop/noctalia.nix`)
 
-The Noctalia desktop stack: login screen (SDDM), shell, and the Umbriel
+The Noctalia desktop stack: login screen (SDDM, superseded by
+`cosmic-greeter` while `cosmic.nix` is imported), shell, and the Umbriel
 compositor.
 Two flake inputs, both pinned to their `cachix` branch (the latest
 commit CI has already cached) and deliberately **without**
