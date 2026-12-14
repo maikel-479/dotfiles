@@ -75,6 +75,10 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload"))
 hl.bind(mainMod .. " + ALT + L",   hl.dsp.exec_cmd(lock))
 
+-- Dismiss the nyxsplash AFK splash. Non-consuming, so escape still reaches
+-- the focused app; the call is a no-op when the splash is not running.
+hl.bind("escape", hl.dsp.exec_cmd("qs ipc -p ~/.config/quickshell/nyxsplash call nyxsplash dismiss 2>/dev/null || true"), { non_consuming = true, desc = "dismiss nyxsplash" })
+
 hl.bind("Print",             hl.dsp.exec_cmd("mkdir -p ~/Pictures/Screenshots && grim -g \"$(slurp)\" ~/Pictures/Screenshots/$(date +%F_%T).png"))
 hl.bind("SHIFT + Print",     hl.dsp.exec_cmd("mkdir -p ~/Pictures/Screenshots && grim ~/Pictures/Screenshots/$(date +%F_%T).png"))
 

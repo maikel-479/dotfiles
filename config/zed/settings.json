@@ -294,4 +294,12 @@
     "diagnostics": true,
     "metrics": false,
   },
+  "context_servers": {
+    "browse": {
+      "command": "/home/maikel/.local/bin/browse",
+      "args": [
+        "mcp"
+      ]
+    }
+  },
 }

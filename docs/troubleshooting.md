@@ -378,6 +378,80 @@ of the tty rather than of `uwsm`. Launching the session as
 establish the graphical session itself — which may remove the need for
 the handler in `auto.lua` entirely. This has not been tested.
 
+## Helium loads no page, and the browse extension stays offline
+
+**Symptoms.** Helium loads nothing: every address, even `google.com` or
+`127.0.0.1`, stays on a spinning tab with an empty title. The browse
+extension reports `paired-offline` even though its relay runs
+(`browse status` says `Relay: running`), and other applications on the
+machine have internet access.
+
+**Cause: the cookie store waits forever on the Secret Service.** Every
+navigation and every WebSocket handshake touches cookies. The cookie
+store asks the Secret Service (`org.freedesktop.secrets`) for the key
+that encrypts its database, and that call never returns. One cause
+explains both symptoms: the browse extension reaches its relay
+(`ws://127.0.0.1:19988`) over a WebSocket, which hangs as well.
+
+Evidence that rules out DNS, proxy, sandbox and profile problems:
+
+- A netlog (`--log-net-log`) shows `URL_REQUEST_START_JOB` for the
+  navigation with no host resolver and no socket events. The request
+  never reaches DNS.
+- An in-page `fetch` works with the default credentials mode or
+  `credentials: 'omit'`, and hangs with `credentials: 'include'`:
+  only requests that read cookies hang.
+- `Network.getCookies` over the DevTools protocol hangs as well.
+- `--no-proxy-server`, `--no-sandbox`, `--host-resolver-rules` and a
+  fresh profile change nothing, and Helium 0.23.1.1 behaves the same.
+  It is not a proxy, a sandbox, a DNS or a profile problem.
+- `dbus-run-session -- helium ...` loads pages: with no Secret Service
+  on the bus, the cookie store does not wait.
+
+**Which service.** On this machine `oo7-daemon` owns
+`org.freedesktop.secrets`:
+
+```bash
+busctl --user call org.freedesktop.DBus /org/freedesktop/DBus \
+  org.freedesktop.DBus GetNameOwner s org.freedesktop.secrets
+busctl --user status :1.<n>     # prints Comm=oo7-daemon
+```
+
+`ksecretd` (KWallet) runs too, but it does not own the name, so it is
+not the service that hangs. The hang is most likely a locked oo7
+collection that waits for an unlock prompt nobody shows.
+
+**Workaround.** Launch Helium with `--password-store=basic`. The cookie
+store then uses a fixed key and never asks the Secret Service. The
+tradeoff: saved cookies and passwords are unencrypted on disk.
+
+A user desktop entry overrides the system one, with the flag on every
+`Exec` line (normal, new window, incognito):
+
+```
+~/.local/share/applications/helium.desktop
+```
+
+Its `Exec` lines call `/run/current-system/sw/bin/helium`, not a Nix
+store path, so they survive system updates. A launch from a keybind or
+a terminal bypasses the desktop entry; add the flag there too if used.
+
+**Proper fix.** `configuration.nix` sets `services.oo7.enable = true`.
+That enables the daemon wrapper and adds `pam_oo7` to the `login`
+PAM stack, and the SDDM stack sub-stacks `login`, so a display-manager
+login unlocks the keyring too. A restart of `oo7-daemon` (a system
+switch does this) locks the collection again until the next login.
+Unlock the running session without logging out:
+
+```bash
+oo7-cli list-collections      # login must show (unlocked)
+oo7-cli unlock -c login       # prompts for the keyring password
+```
+
+The keyring password must match the login password for the PAM unlock
+to work. Change it with `oo7-cli change-secret` if it differs. Delete
+the desktop override once the default launch works again.
+
 ## Rollback
 
 ```bash

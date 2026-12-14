@@ -99,6 +99,7 @@ in
 
   services = {
     xserver.enable = true;
+    oo7.enable = true;
     printing.enable = true;
     blueman.enable = true;
     pulseaudio.enable = false;
