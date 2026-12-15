@@ -12,4 +12,5 @@
   ./modules/dev.nix
   ./pkgs.nix
   ./modules/desktop/secrets.nix
+  ./wayvibes.nix
 ]
