@@ -80,7 +80,11 @@ in
     fsType = "ntfs3";
     options = [ "uid=1000" "gid=100" "umask=022" "nofail" ];
   };
-
+  fileSystems."/tmp" = {
+    device = "tmpfs";
+    fsType = "tmpfs";
+    options = [ "mode=1777" "size=4G" ];
+  };
   time.timeZone = "Africa/Lagos";
 
   i18n = {

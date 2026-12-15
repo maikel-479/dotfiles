@@ -267,7 +267,7 @@
     },
     "Opencode": {
       "default_config_options": {
-        "model": "opencode/hy4-flash-free",
+        "model": "opencode/subq-savant-1.4-free",
       },
       "command": "/home/maikel/.opencode/bin/opencode2",
       "args": ["acp"],
