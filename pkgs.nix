@@ -17,6 +17,7 @@
     rio
 
     lan-mouse_git
+    ntfs3g
 
     qt6Packages.qtstyleplugin-kvantum
 

@@ -74,6 +74,12 @@ in
     options kvm_intel nested=1
   '';
 
+  fileSystems."/run/media/maikel/Carrier" = {
+    device = "/dev/disk/by-uuid/F41675131674D856";
+    fsType = "ntfs3";
+    options = [ "uid=1000" "gid=100" "umask=022" "nofail" ];
+  };
+
   time.timeZone = "Africa/Lagos";
 
   i18n = {
