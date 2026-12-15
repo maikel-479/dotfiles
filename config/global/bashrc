@@ -31,6 +31,12 @@ alias gc="git clone --recurse-submodules"
 alias y=yazi
 [ ! -f "$HOME/.x-cmd.root/X" ] || . "$HOME/.x-cmd.root/X"
 
+# Point at the systemd user ssh-agent socket (programs.ssh.startAgent) so
+# ssh/git can reuse a key added once with ssh-add.
+if [ -z "$SSH_AUTH_SOCK" ] && [ -S "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/ssh-agent.socket" ]; then
+  export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/ssh-agent.socket"
+fi
+
 export PATH="$HOME/.local/bin:$PATH"
 eval "$(but completions bash)"
 alias chad='NVIM_APPNAME=nvimrc nvim'

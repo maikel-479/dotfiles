@@ -17,6 +17,32 @@ shells also break `ssh host command` and tools that expect `sh`.
 `environment.shells` is the list that tools consult for a shell
 (editor integrations, git hooks, some build scripts).
 
+## SSH agent and passphrase reuse
+
+`configuration.nix` sets `programs.ssh.startAgent = true`. On current
+nixpkgs this is a systemd user service: the agent runs for the whole
+session and listens on `$XDG_RUNTIME_DIR/ssh-agent.socket`.
+
+The socket alone is not enough. The variable `SSH_AUTH_SOCK` is what
+`ssh`, `git` and `ssh-add` read, and shells started outside the
+graphical session do not inherit it. `config/global/bashrc` therefore
+exports it when it is unset and the socket exists:
+
+```bash
+if [ -z "$SSH_AUTH_SOCK" ] && [ -S "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/ssh-agent.socket" ]; then
+  export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/ssh-agent.socket"
+fi
+```
+
+Add a key once per boot, then git pushes do not ask for the passphrase
+again:
+
+```bash
+ssh-add ~/.ssh/id_mldsa44_ed25519
+```
+
+The key is only cached while the agent lives (until logout or reboot).
+
 ## Nix manages the nushell configuration
 
 `~/.config/nushell/config.nu` comes from `home.nix`:

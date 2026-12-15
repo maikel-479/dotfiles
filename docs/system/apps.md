@@ -61,7 +61,9 @@ Manages `~/.bashrc` from `bashrc`: the opencode and mimocode bins on
 `config.nu` above), `zoxide init --cmd cd`, atuin init
 (`--disable-up-arrow` + completions), `rex completion`, vite-plus env,
 aliases (`ls=eza`, `oc=opencode2`, `ai`, `config`, `reload`, `gc`, `y`,
-and `chad` = NvChad via `NVIM_APPNAME`), and `.env` secret exports. The
+and `chad` = NvChad via `NVIM_APPNAME`), `.env` secret exports, and
+`SSH_AUTH_SOCK` pointing at the systemd user ssh-agent socket (see
+`docs/shell.md`). The
 file sources `/etc/bashrc` for NixOS aliases and
 `programs.bash.interactiveShellInit` hooks in terminals — see
 `docs/shell.md`.

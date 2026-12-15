@@ -41,6 +41,7 @@ in
 
   programs.virt-manager.enable = true;
   programs.tack.enable = true;
+  programs.ssh.startAgent = true;
 
   documentation.dev.enable = true;
   documentation.man.enable = true;
