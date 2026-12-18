@@ -191,7 +191,12 @@ in
   ];
 
   nix.settings = {
-    extra-substituters = [ "https://cache.manic.systems" ];
+    # cache.nixos.org is unreachable from this network; the USTC mirror
+    # serves the same official-signed store paths.
+    extra-substituters = [
+      "https://cache.manic.systems"
+      "https://mirrors.ustc.edu.cn/nix-channels/store"
+    ];
     extra-trusted-public-keys = [
       "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
     ];

@@ -6,11 +6,14 @@
       "https://zed.cachix.org"
       "https://noctalia.cachix.org"
       "https://umbriel.cachix.org"
+      "https://cache.manic.systems"
+      "https://mirrors.ustc.edu.cn/nix-channels/store"
     ];
     extra-trusted-public-keys = [
       "zed.cachix.org-1:/pHQ6dpMsAZk2DiP4WCL0p9YDNKWj2Q5FL20bNmw1cU="
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
       "umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="
+      "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
     ];
   };
 
