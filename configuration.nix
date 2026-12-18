@@ -192,11 +192,15 @@ in
 
   nix.settings = {
     # cache.nixos.org is unreachable from this network; the USTC mirror
-    # serves the same official-signed store paths.
-    extra-substituters = [
+    # serves the same official-signed store paths. mkForce overrides the
+    # default list, which still contains cache.nixos.org.
+    substituters = pkgs.lib.mkForce [
       "https://cache.manic.systems"
+      "https://nyx-cache.chaotic.cx/"
       "https://mirrors.ustc.edu.cn/nix-channels/store"
     ];
+    # If a substituter is unreachable, build locally instead of failing.
+    fallback = true;
     extra-trusted-public-keys = [
       "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
     ];
