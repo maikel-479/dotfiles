@@ -1,0 +1,70 @@
+# <type>(<scope>)!: <subject>
+# |<-------------- aim for 50 ------------->|<-- hard limit 72 -->|
+
+# Body: why the change is needed, what it does, any side effects.
+# Leave one blank line after the subject. Wrap at 72.
+
+# Footers: last block, one per line, no blank lines between them.
+# Closes: #123
+# Refs: #123
+# BREAKING CHANGE: <what breaks and how to migrate>
+
+# ---------------------------- RULES --------------------------------
+# TYPE (required)
+#   feat      new feature                          (SemVer MINOR)
+#   fix       bug fix                              (SemVer PATCH)
+#   perf      performance improvement
+#   refactor  restructure, no behaviour change
+#   style     formatting only, no logic change
+#   test      add or correct tests
+#   docs      documentation only
+#   build     build system or dependencies
+#   ci        CI configuration and scripts
+#   chore     maintenance that fits nothing above
+#   revert    undo a commit (add "Refs: <sha>")
+#
+# SCOPE (optional): noun naming the area, e.g. auth, api, ui, config
+#
+# SUBJECT
+#   * imperative: "add", not "added" or "adds"
+#   * lowercase first letter, no trailing period
+#   * completes: "If applied, this commit will ..."
+#
+# BREAKING (any type, SemVer MAJOR)
+#   * mark with "!" before the colon, a BREAKING CHANGE footer, or both
+#   * "BREAKING CHANGE" must be uppercase
+#
+# BODY
+#   * explain WHY and WHAT; the diff already shows HOW
+#   * one logical change per commit; if you need "and", split it
+#   * lines starting with "#" are stripped, so don't begin one with #123
+#
+# ------------------------ OPTIONAL TRAILERS ------------------------
+# Signed-off-by: Name <email>   DCO; use `git commit -s`; humans only
+# Reviewed-by: Name <email>     only with that person's consent
+# Co-authored-by: Name <email>  human co-authors
+# Assisted-by: <tool/model>     AI help, if the project asks for it
+#
+# AI: the repo's CONTRIBUTING file overrides this template. You are
+# responsible for every line you commit, whoever or whatever wrote it.
+#
+# ---------------------------- EXAMPLES -----------------------------
+# feat(auth): add OAuth2 login
+#
+# Let users sign in with existing accounts instead of creating a new
+# password.
+#
+# Closes: #234
+#
+# fix(api): prevent duplicate user creation
+#
+# Concurrent requests could both pass the uniqueness check. Enforce
+# it atomically in the database.
+#
+# Closes: #456
+#
+# refactor(db)!: move from MongoDB to PostgreSQL
+#
+# BREAKING CHANGE: run the migration script before upgrading. See
+#   docs/migration-to-postgres.md
+# Refs: #789

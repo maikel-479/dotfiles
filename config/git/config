@@ -1,7 +1,8 @@
 
 [user]
 	name = maikel
-	email = 177664873+maikel-479@users.noreply.github.com
+	# email = 177664873+maikel-479@users.noreply.github.com # github
+	email = did:plc:ioelmsqpxddh4s5d3w25w7me # tangled
 
 [core]
 	editor = nvim
@@ -22,7 +23,7 @@
 [commit]
 	verbose = true
 	cleanup = scissors
-	template = ~/.config/git/commit-template.txt
+	template = ~/.config/git/gitmessage.txt
 
 [init]
 	defaultBranch = main

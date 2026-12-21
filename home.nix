@@ -40,7 +40,7 @@ in
     "nushell/env.nu".source = ./config/nushell/env.nu;
     "starship.toml".source = ./config/starship.toml;
     "git/config".source = ./config/git/config;
-    "git/commit-template.txt".source = ./config/git/commit-template.txt;
+    "git/gitmessage.txt".source = ./config/git/gitmessage.txt;
 
     # COSMIC: pinned subset. COSMIC Settings writes these files at runtime,
     # so GUI changes to them are replaced on the next home-manager switch.
