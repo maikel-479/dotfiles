@@ -7,6 +7,10 @@
 
     git-lfs
 
+    jujutsu
+    jj-starship
+    jjui
+
     rustup
     gcc
     gnumake
