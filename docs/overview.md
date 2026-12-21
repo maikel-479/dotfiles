@@ -10,7 +10,7 @@ pages below.
 |---|---|
 | `flake.nix` | [system/flake.md](system/flake.md): inputs, Zed cache, outputs |
 | `configuration.nix` | [system/configuration.md](system/configuration.md): boot, network, locale, shells, Nix tuning |
-| `home.nix` | [system/home.md](system/home.md): dotfiles, Hyprland live link, session vars |
+| `home.nix` | [system/home.md](system/home.md): live-linked dotfiles, session vars |
 | `modules/desktop/nvidia.nix` | [system/nvidia.md](system/nvidia.md): RTX 5050 + iGPU, PRIME offload |
 | `modules/desktop/hyprland.nix`, `plasma.nix`, `noctalia.nix`, `secrets.nix`, `gnome.nix`, `modules/stylix.nix` | [system/desktop.md](system/desktop.md) |
 | `modules/dev.nix` | [system/dev.md](system/dev.md): per-project dev shells — direnv, nix-direnv, devenv |
@@ -53,11 +53,11 @@ from `modules/`.
 because it uses Zed and Zen Browser from the flake inputs. This use is
 possible only if the file declares `inputs` in its own argument list.
 
-**`home.nix`** is the Home Manager configuration: dotfiles and
-session variables. It must not contain packages — see
-[packages.md](packages.md). Shell dotfiles (`config/nushell/`,
-`config/global/bashrc`) are wired directly here, with sources in
-`config/`.
+**`home.nix`** is the Home Manager configuration: live-linked dotfiles
+(`mkOutOfStoreSymlink`) and session variables. It must not contain
+packages — see [packages.md](packages.md). Shell dotfiles
+(`config/nushell/`, `config/global/bashrc`) are wired directly here,
+with sources in `config/`.
 
 **`modules/desktop/`** contains one file for each desktop session.
 `plasma.nix` (Plasma 6), `hyprland.nix` (Hyprland), and `noctalia.nix`

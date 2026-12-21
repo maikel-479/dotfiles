@@ -1,10 +1,7 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 let
   repository = "/home/maikel/.config/system";
-
-  linkOutOfStore =
-    name: path:
-    pkgs.runCommandLocal name { } "ln -s ${pkgs.lib.escapeShellArg "${repository}/${path}"} $out";
+  live = path: config.home-manager.users.maikel.lib.file.mkOutOfStoreSymlink "${repository}/${path}";
 in
 {
   users.users.maikel.packages = with pkgs; [
@@ -29,8 +26,7 @@ in
   };
 
   home-manager.users.maikel.xdg.configFile = {
-    "zed/settings.json".source = linkOutOfStore "zed-settings-symlink" "config/zed/settings.json";
-
-    "zed/keymap.json".source = linkOutOfStore "zed-keymap-symlink" "config/zed/keymap.json";
+    "zed/settings.json".source = live "config/zed/settings.json";
+    "zed/keymap.json".source = live "config/zed/keymap.json";
   };
 }

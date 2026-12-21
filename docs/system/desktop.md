@@ -212,9 +212,8 @@ Adding a new env-backed secret:
 
 1. Store it: `oo7-cli store 'env <NAME>' var=<NAME>`.
 2. Add `<NAME>` to `secret_vars` in `config/nushell/env.nu`.
-3. Rebuild (`sudo nixos-rebuild switch --flake ~/.config/system#volundr`;
-   `env.nu` reaches `~/.config/nushell/` as an in-store symlink via
-   `home.nix`, so repo edits alone do nothing) and open a new shell.
+3. Open a new shell (`env.nu` is live-linked to the repo by `home.nix`,
+   so no rebuild is needed; see `docs/system/home.md`).
 
 Verify by length only, never by printing the value:
 `$env.<NAME> | str length` in Nushell should match the stored

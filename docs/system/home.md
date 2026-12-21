@@ -3,9 +3,12 @@
 Source: `home.nix`, imported as `home-manager.users.maikel` in
 `flake.nix`. Scope: dotfiles and session state only. `pkgs` here is the
 system nixpkgs (`useGlobalPkgs`, see `docs/system/flake.md`), so no
-version skew. `config` is Home Manager's out-of-store helper — reachable
-here because this is a Home Manager module; NixOS modules (e.g.
-`modules/zed.nix`) inline the equivalent instead.
+version skew. Every repo-backed file uses
+`config.lib.file.mkOutOfStoreSymlink`: the Home Manager store path is a
+symlink to the absolute path under `/home/maikel/.config/system/`, so
+repo edits apply without a rebuild. NixOS modules (e.g. `modules/zed.nix`)
+reach the same helper through
+`config.home-manager.users.maikel.lib.file.mkOutOfStoreSymlink`.
 
 ## No packages here
 
@@ -20,20 +23,26 @@ reading the release notes.
 
 ## Files
 
-- `home.file`: dotfile map (store copy symlinked into place — never edit
-  in place; edit the source and rebuild). Only `.bashrc` is managed today;
-  the commented `nvim` template was removed.
-- `xdg.configFile."hypr"`: live link into the repo
-  (`mkOutOfStoreSymlink /home/maikel/.config/system/config/hypr`) —
-  Hyprland reloads on save, no rebuild. Absolute path on purpose: Nix
-  reads this module from a store copy, so a relative path would resolve
-  inside `/nix/store`. Update on repo move. Seed: default config Hyprland
-  generated on first run. No Home Manager Hyprland module on purpose —
-  its systemd integration conflicts with the UWSM launch in
-  `modules/desktop/hyprland.nix`. See `docs/hypr/overview.md`.
-- Shell and tool dotfiles wired directly here from `config/` sources:
-  nushell `config.nu`/`env.nu`, bash `bashrc`, `starship.toml`, git
-  `config` + `commit-template.txt`.
+- All repo-backed files are live links through the `live` helper, which
+  calls `mkOutOfStoreSymlink` with the absolute
+  `/home/maikel/.config/system` path (Nix reads modules from a store copy,
+  so a relative path would resolve inside `/nix/store`; update on repo
+  move). Editing a linked file in the repo applies immediately; adding or
+  removing a managed path still needs a rebuild.
+- `home.file`: only `.bashrc` (`config/global/bashrc`); the commented
+  `nvim` template was removed.
+- `xdg.configFile`: nushell `config.nu`/`env.nu`, `starship.toml`, git
+  `config` + `gitmessage.txt`, the pinned COSMIC subset, and `hypr`
+  (`config/hypr`). `systemd/user/plasma-kwallet-pam.service` is masked to
+  `/dev/null`. Zed's `settings.json`/`keymap.json` are live-linked from
+  `modules/zed.nix`.
+- `xdg.configFile."hypr"`: Hyprland reloads on save, no rebuild. Seed:
+  default config Hyprland generated on first run. No Home Manager Hyprland
+  module on purpose — its systemd integration conflicts with the UWSM
+  launch in `modules/desktop/hyprland.nix`. See `docs/hypr/overview.md`.
+- COSMIC: pinned subset. COSMIC Settings writes these files at runtime;
+  because they are live links, GUI changes land in the repo files instead
+  of being reverted on the next switch.
 - `stylix.targets.zen-browser.enable = false`. Stylix wrote
   `chrome/userChrome.css`/`userContent.css` into the profile, overriding
   Zen's own chrome; Zen ships its own mods, and its Sine engine handles

@@ -6,9 +6,9 @@ NixOS module that also feeds Home Manager via
 `home-manager.users.maikel`. `repository = /home/maikel/.config/system`
 is absolute on purpose (module is read from a store copy — a relative
 path would resolve inside `/nix/store`; update on repo move).
-`linkOutOfStore` inlines `config.lib.file.mkOutOfStoreSymlink` (only
-reachable from Home Manager modules): a store path whose content is a
-symlink outside the store, linked into place on activation.
+`live` calls `config.home-manager.users.maikel.lib.file.mkOutOfStoreSymlink`:
+a store path whose content is a symlink outside the store, linked into
+place on activation.
 
 - `users.users.maikel.packages`: `github-copilot-cli` (Zed edit-prediction
   provider — see `docs/zed/settings.md`), `nixd`, `nil`, `nixfmt`,
@@ -44,9 +44,10 @@ is gone.
 
 ## Nushell (`home.nix`, `config/nushell/`)
 
-`xdg.configFile` maps `config.nu` + `env.nu` (store copies — edit the
-repo source, see `docs/shell.md`). `config.nu`: no banner, `buffer_editor
-zed`, sqlite history (`max_size 1_000_000`, `sync_on_enter`, `isolation`),
+`xdg.configFile` maps `config.nu` + `env.nu` as live links
+(`mkOutOfStoreSymlink`, see `docs/system/home.md`). `config.nu`: no
+banner, `buffer_editor zed`, sqlite history (`max_size 1_000_000`,
+`sync_on_enter`, `isolation`),
 `alias ai = atuin ai inline`; it prepends `~/.cargo/bin` so the
 cargo-installed starship wins (the prompt timeout fix is not in
 nixpkgs — see `docs/shell.md`) and sources the vendor
@@ -56,8 +57,8 @@ add` for `~/.local/bin`, `/run/current-system/sw/bin`, and
 
 ## Bash (`home.nix`, `config/global/bashrc`)
 
-Manages `~/.bashrc` from `bashrc`: the opencode and mimocode bins on
-`PATH`, `~/.cargo/bin` (cargo-installed starship, same rationale as in
+Manages `~/.bashrc` as a live link to `bashrc`: the opencode and
+mimocode bins on `PATH`, `~/.cargo/bin` (cargo-installed starship, same rationale as in
 `config.nu` above), `zoxide init --cmd cd`, atuin init
 (`--disable-up-arrow` + completions), `rex completion`, vite-plus env,
 aliases (`ls=eza`, `oc=opencode2`, `ai`, `config`, `reload`, `gc`, `y`,
@@ -69,3 +70,4 @@ file sources `/etc/bashrc` for NixOS aliases and
 `docs/shell.md`.
 First activation replaces the unmanaged file (the `backupCommand` no-op,
 see `docs/system/flake.md` + troubleshooting).
+
