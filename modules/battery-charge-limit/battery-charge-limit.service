@@ -1,0 +1,13 @@
+[Unit]
+Description=Apply Dell battery charge thresholds (stop at 100%, resume at 95%)
+Documentation=file:///usr/local/share/doc/battery-charge-limit/README.md
+ConditionPathExists=/sys/class/firmware-attributes/dell-wmi-sysman/attributes/PrimaryBattChargeCfg
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/battery-charge-limit apply 95 100
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

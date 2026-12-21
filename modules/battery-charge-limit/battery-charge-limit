@@ -1,0 +1,131 @@
+#!/usr/bin/env bash
+# Dell battery charge thresholds: stop charging at STOP%, resume at START%.
+# The Dell embedded controller enforces this, so it works with the charger
+# connected. Run "battery-charge-limit --help" for usage.
+set -euo pipefail
+
+ATTRS=${ATTRS:-/sys/class/firmware-attributes/dell-wmi-sysman/attributes}
+BAT=${BAT:-/sys/class/power_supply/BAT0}
+AC=${AC:-/sys/class/power_supply/AC}
+MODE_ATTR=PrimaryBattChargeCfg
+START_ATTR=CustomChargeStart
+STOP_ATTR=CustomChargeStop
+START=${START:-95}
+STOP=${STOP:-100}
+
+die() { printf 'error: %s\n' "$*" >&2; exit 1; }
+
+need_root() {
+    [ "$(id -u)" -eq 0 ] || die "must run as root: sudo $0 $*"
+}
+
+require_hw() {
+    [ -d "$ATTRS/$MODE_ATTR" ] \
+        || die "Dell charge-control firmware attributes not found at $ATTRS"
+}
+
+attr() { cat "$ATTRS/$1/$2"; }
+
+write_attr() {
+    printf '%s' "$2" > "$ATTRS/$1/current_value"
+}
+
+set_attr() {
+    write_attr "$1" "$2" || die "failed to write $1=$2"
+}
+
+attr_readable() {
+    if ! cat "$ATTRS/$1/current_value" 2>/dev/null; then
+        printf 'unreadable (run as root)'
+    fi
+}
+
+usage() {
+    cat <<EOF
+usage: $0 [apply|status|reset] [START STOP]
+
+  apply   stop charging at STOP% and resume at START% (default: $START $STOP)
+  status  show the current battery charge configuration
+  reset   restore the BIOS default battery mode (usually Adaptive)
+
+The thresholds are enforced by the Dell embedded controller, so charging
+stops and resumes even while the charger stays connected.
+EOF
+}
+
+check_value() {
+    local name=$1 value=$2 min max
+    [[ $value =~ ^[0-9]+$ ]] || die "$name must be a number, got '$value'"
+    min=$(attr "$name" min_value)
+    max=$(attr "$name" max_value)
+    (( value >= min && value <= max )) \
+        || die "$name=$value is outside the hardware range $min..$max"
+}
+
+apply() {
+    need_root
+    require_hw
+    local start=${1:-$START} stop=${2:-$STOP}
+    check_value "$START_ATTR" "$start"
+    check_value "$STOP_ATTR" "$stop"
+    (( start < stop )) || die "START ($start) must be below STOP ($stop)"
+
+    local old_mode old_start old_stop
+    old_mode=$(attr "$MODE_ATTR" current_value)
+    old_start=$(attr "$START_ATTR" current_value)
+    old_stop=$(attr "$STOP_ATTR" current_value)
+
+    # Dell makes the thresholds read-only unless the mode is already Custom.
+    [ "$old_mode" = Custom ] || write_attr "$MODE_ATTR" Custom
+
+    if ! write_attr "$STOP_ATTR" "$stop" || ! write_attr "$START_ATTR" "$start"; then
+        echo "restoring previous settings..." >&2
+        write_attr "$STOP_ATTR" "$old_stop" || true
+        write_attr "$START_ATTR" "$old_start" || true
+        [ "$old_mode" = Custom ] || write_attr "$MODE_ATTR" "$old_mode" || true
+        die "could not apply the charge thresholds"
+    fi
+
+    local got_mode got_start got_stop
+    got_mode=$(attr "$MODE_ATTR" current_value)
+    got_start=$(attr "$START_ATTR" current_value)
+    got_stop=$(attr "$STOP_ATTR" current_value)
+    if [ "$got_mode" != Custom ] || [ "$got_start" != "$start" ] || [ "$got_stop" != "$stop" ]; then
+        die "verification failed: mode=$got_mode start=$got_start stop=$got_stop"
+    fi
+
+    printf 'ok: charging stops at %s%% and resumes at %s%% (mode %s)\n' \
+        "$got_stop" "$got_start" "$got_mode"
+}
+
+status() {
+    require_hw
+    printf '%-24s %s\n' "Battery mode:" "$(attr_readable "$MODE_ATTR")"
+    printf '%-24s %s\n' "Custom charge start:" "$(attr_readable "$START_ATTR")"
+    printf '%-24s %s\n' "Custom charge stop:" "$(attr_readable "$STOP_ATTR")"
+    printf '%-24s %s%%\n' "Battery level:" "$(cat "$BAT/capacity")"
+    printf '%-24s %s\n' "Charging state:" "$(cat "$BAT/status")"
+    [ -e "$AC/online" ] && printf '%-24s %s\n' "AC connected:" "$(cat "$AC/online")"
+    return 0
+}
+
+reset() {
+    need_root
+    require_hw
+    local mode=${1:-}
+    [ -n "$mode" ] || mode=$(attr "$MODE_ATTR" default_value)
+    set_attr "$MODE_ATTR" "$mode"
+    printf 'ok: battery mode restored to %s\n' "$mode"
+}
+
+cmd=${1:-status}
+if [ $# -gt 0 ]; then
+    shift
+fi
+case $cmd in
+    apply) apply "$@" ;;
+    status) status ;;
+    reset) reset "$@" ;;
+    -h|--help|help) usage ;;
+    *) usage >&2; exit 2 ;;
+esac

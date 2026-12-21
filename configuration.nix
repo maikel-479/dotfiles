@@ -7,8 +7,9 @@ let
   locale = "en_US.UTF-8";
 in
 {
-  imports = import ./imports.nix;
-
+  imports = (import ./imports.nix) ++ [
+    ./modules/battery-charge-limit/nixos-module.nix
+  ];
   boot.loader = {
     grub = {
       enable = true;
