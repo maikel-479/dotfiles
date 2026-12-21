@@ -17,6 +17,23 @@ unchanged.
 `*.backup` is then a no-op, and the activation links the managed copy
 in place.
 
+This only applies to regular files. Home Manager's collision check never
+honors the backup command for a symlink that points outside a Home Manager
+generation. COSMIC's `cosmic-settings-daemon` does exactly that on every
+COSMIC login: it writes `~/.config/gtk-4.0/cosmic/{dark,light}.css`,
+replaces `~/.config/gtk-3.0/gtk.css` and `~/.config/gtk-4.0/gtk.css` with
+symlinks to them, and saves the old links as `gtk.css.bak`. Since Stylix's
+GTK target also manages those two paths, the next switch fails with:
+
+```
+Existing file '/home/maikel/.config/gtk-3.0/gtk.css' would be clobbered
+Existing file '/home/maikel/.config/gtk-4.0/gtk.css' would be clobbered
+```
+
+`home.nix` sets `force = true` on both `xdg.configFile."gtk-3.0/gtk.css"`
+and `xdg.configFile."gtk-4.0/gtk.css"`, so Home Manager reclaims them
+instead of aborting. See `docs/system/desktop.md` (COSMIC).
+
 Do not set `backupFileExtension` for this. Zen writes `~/.gtkrc-2.0` on
 every run. The first activation moves that file to `*.backup`, and the
 next activation fails again because the backup exists. A file that the

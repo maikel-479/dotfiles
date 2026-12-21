@@ -67,6 +67,15 @@ the theme). The imported appearance is kept at
 Settings' theme import. COSMIC Settings writes
 these files at runtime, so GUI changes to pinned settings are replaced
 on the next home-manager switch; everything unpinned stays imperative.
+
+At every COSMIC login `cosmic-settings-daemon` regenerates
+`~/.config/gtk-4.0/cosmic/{dark,light}.css`, points
+`~/.config/gtk-3.0/gtk.css` and `~/.config/gtk-4.0/gtk.css` at them, and
+moves the previous links to `gtk.css.bak`. Stylix's GTK target also owns
+those two paths, so Home Manager's next activation refuses to clobber the
+foreign symlinks (its `backupCommand` only applies to regular files).
+`home.nix` sets `force = true` on both `gtk.css` entries so Home Manager
+reclaims them on switch; see `docs/troubleshooting.md`.
 Wallpaper must be raster: `cosmic-bg` cannot render SVG, so the
 Catppuccin SVG is pre-rendered to `assets/wallpapers/catppuccin-mocha.png`.
 

@@ -38,6 +38,8 @@ in
     # hook. Mask it so KWallet is never unlocked behind oo7's back.
     "systemd/user/plasma-kwallet-pam.service".source = config.lib.file.mkOutOfStoreSymlink "/dev/null";
     "hypr".source = live "config/hypr";
+    "gtk-3.0/gtk.css".force = true;
+    "gtk-4.0/gtk.css".force = true;
     "nushell/config.nu".source = live "config/nushell/config.nu";
     "nushell/env.nu".source = live "config/nushell/env.nu";
     "starship.toml".source = live "config/starship.toml";
