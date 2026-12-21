@@ -2,12 +2,12 @@
   "theme": {
     "mode": "dark",
     "light": "Hadal Shallows",
-    "dark": "Hadal Deep",
+    "dark": "Hadal Midnight",
   },
   "icon_theme": {
     "mode": "dark",
     "light": "Hadal Shallows",
-    "dark": "Hadal Deep",
+    "dark": "Hadal Midnight",
   },
   "ui_font_family": "Paper Mono",
   "ui_font_size": 16,
@@ -267,7 +267,7 @@
     },
     "Opencode": {
       "default_config_options": {
-        "model": "opencode/subq-savant-1.4-free",
+        "model": "inception/mercury-3",
       },
       "command": "/home/maikel/.opencode/bin/opencode2",
       "args": ["acp"],
