@@ -38,6 +38,11 @@ wired up in `configuration.nix` (`nixpkgs.overlays` +=
 `inputs.helium-flake.overlays.default`); without that overlay the
 `systemPackages` list fails to evaluate.
 
+`crush` is installed by `modules/crush.nix` through Charm's NixOS
+module (`programs.crush`), which adds the `charmbracelet` input's
+package to `environment.systemPackages`. Do not add it to `pkgs.nix`
+as well. See [system/apps.md](system/apps.md).
+
 `lan-mouse_git` comes from the Chaotic Nyx overlay (`nyx-overlay`),
 which is imported in `flake.nix`. If Chaotic is removed, replace it
 with a nixpkgs alternative or drop it.

@@ -89,6 +89,27 @@
         "type": "github"
       }
     },
+    "charmbracelet": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "treefmt-nix": "treefmt-nix"
+      },
+      "locked": {
+        "lastModified": 1797569410,
+        "narHash": "sha256-llsi5r7+mBI/uk1CLNhzIQxtbxlQZDIObwVNhdL5bdk=",
+        "owner": "charmbracelet",
+        "repo": "nur",
+        "rev": "25d392db294baa2ab86b9aae23ca260eb0099a2b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "charmbracelet",
+        "repo": "nur",
+        "type": "github"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1769737823,
@@ -525,6 +546,7 @@
     "root": {
       "inputs": {
         "chaotic": "chaotic",
+        "charmbracelet": "charmbracelet",
         "darkly": "darkly",
         "helium-flake": "helium-flake",
         "home-manager": "home-manager_2",
@@ -726,6 +748,27 @@
       "original": {
         "owner": "vyrx-dev",
         "repo": "toofan",
+        "type": "github"
+      }
+    },
+    "treefmt-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "charmbracelet",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1769353635,
+        "narHash": "sha256-J0G1ACrUK29M0THPAsz429eZX07GmR9Bs/b0pB3N0dQ=",
+        "owner": "numtide",
+        "repo": "treefmt-nix",
+        "rev": "f46bb205f239b415309f58166f8df6919fa88377",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "treefmt-nix",
         "type": "github"
       }
     },

@@ -27,8 +27,8 @@ when the flakes keep their own nixpkgs pin — see Inputs below.
 
 `nixpkgs` (`nixos-unstable`). Everything else follows it except `zed`,
 `spotatui`, `noctalia`, `umbriel`, and `chaotic`: `zen-browser` (also follows
-`home-manager`), `darkly`, `helium-flake`, `quickshell` (upstream HEAD —
-nixpkgs lags), `home-manager`, `stylix`, `toofan`. `darkly` follows nixpkgs
+`home-manager`), `charmbracelet`, `darkly`, `helium-flake`, `quickshell`
+(upstream HEAD — nixpkgs lags), `home-manager`, `stylix`, `toofan`. `darkly` follows nixpkgs
 because Qt6 plugins are locked to the Qt minor they were built against: a
 stale pin built `darkly6.so` for Qt 6.8.2 while the system runs 6.11.2, so
 the style could never load and apps selecting it aborted. `rex` fetches a
@@ -44,6 +44,11 @@ own nixpkgs pin. The system imports `nyx-cache`, `nyx-overlay`, and
 `nyx-registry` from it, which provides the Chaotic binary cache and
 exposes packages/kernels such as `linuxPackages_cachyos` and
 `lan-mouse_git`.
+
+`charmbracelet` tracks `charmbracelet/nur` and follows `nixpkgs`. It is
+the Crush CLI source: nixpkgs receives Crush releases late, while
+Charm's NUR repository publishes each release first (see
+`docs/system/apps.md`).
 
 ## Outputs
 

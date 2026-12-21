@@ -71,3 +71,42 @@ file sources `/etc/bashrc` for NixOS aliases and
 First activation replaces the unmanaged file (the `backupCommand` no-op,
 see `docs/system/flake.md` + troubleshooting).
 
+## Crush (`modules/crush.nix`)
+
+Enables Crush through `inputs.charmbracelet.nixosModules.crush`, the
+NixOS module from [Charm's NUR repository](https://github.com/charmbracelet/nur).
+The Home Manager module is deliberately not used. The NixOS module
+installs the package into `environment.systemPackages` and serializes
+`programs.crush.settings` into `/etc/crush/crush.json`, the system-wide
+config Crush reads below every user and project config.
+
+The `charmbracelet` flake input is the Crush CLI source because nixpkgs
+receives Crush releases late: the pinned nixpkgs had 0.105.0 while
+Charm's NUR repository already shipped 1.1.0. The input follows
+`nixpkgs`, so the system keeps one nixpkgs and only the package
+expression comes from the Charm repository.
+
+`providers.subq` points at SubQ's OpenAI-compatible endpoint. The API
+key is the literal `$SUBQ_API_KEY` reference, expanded by Crush at load
+time from the environment (see `config/global/bashrc`), so no secret is
+written into the world-readable `/etc/crush/crush.json`.
+
+The Charm NUR module fills every provider field with the Crush JSON
+schema defaults, and two of those defaults break a plain API-key
+provider: `auth.kind` defaults to `oauth` with no authorization server,
+which makes Crush skip the provider, and `catalog` defaults to
+`{ method = "GET" }`, which Crush rejects with `a catalog needs both a
+url and a program`. The module therefore pins `auth.kind = "api_key"`
+and declares the catalog explicitly. `catalog.url` is SubQ's Models API
+(`GET https://api.subq.ai/v1/models`); the jq program keeps only the
+`subq-savant-*` family (the `subq-snap-*` models are Decisions-only, not
+Chat Completions) and supplies the 4M context window, 32k default
+output, and the `low`/`high`/`max` reasoning effort levels SubQ
+documents, defaulting to `high`. `discover_models = false` stops the
+generic `/v1/models` probe from running alongside the catalog; the
+declared `subq-savant-latest` model stays as the fallback when the
+catalog cannot be fetched.
+
+The former `~/.config/crush/crush.json` is kept as `crush.json.bak`: a
+user config outranks the system-wide file and would silently shadow
+every setting made here.

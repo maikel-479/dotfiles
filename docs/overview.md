@@ -14,7 +14,7 @@ pages below.
 | `modules/desktop/nvidia.nix` | [system/nvidia.md](system/nvidia.md): RTX 5050 + iGPU, PRIME offload |
 | `modules/desktop/hyprland.nix`, `plasma.nix`, `noctalia.nix`, `secrets.nix`, `gnome.nix`, `modules/stylix.nix` | [system/desktop.md](system/desktop.md) |
 | `modules/dev.nix` | [system/dev.md](system/dev.md): per-project dev shells — direnv, nix-direnv, devenv |
-| `modules/zed.nix`, `modules/zen-browser.nix`, `config/nushell/`, `config/global/` | [system/apps.md](system/apps.md) |
+| `modules/zed.nix`, `modules/zen-browser.nix`, `modules/crush.nix`, `config/nushell/`, `config/global/` | [system/apps.md](system/apps.md) |
 
 ## Zed (`docs/zed/`)
 
@@ -77,6 +77,11 @@ project's own `flake.nix` / `devenv.nix` loads on `cd`, and installs
 `devenv` for the user. No language runtime goes in the system
 profile — projects pin their own. See
 [system/dev.md](system/dev.md).
+
+**`modules/crush.nix`** enables the Crush coding agent through Charm's
+NixOS module and keeps its provider settings in `/etc/crush/crush.json`.
+The package comes from the `charmbracelet` flake input. See
+[system/apps.md](system/apps.md).
 
 **`hardware-configuration.nix`** comes from the installer. Do not change it.
 

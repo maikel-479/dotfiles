@@ -10,6 +10,7 @@
   ./modules/zed.nix
   ./modules/zen-browser.nix
   ./modules/dev.nix
+  ./modules/crush.nix
   ./pkgs.nix
   ./modules/desktop/secrets.nix
   ./wayvibes.nix
