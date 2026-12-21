@@ -3,11 +3,10 @@
 export PATH=/home/maikel/.opencode/bin:$PATH
 export PATH=/home/maikel/.mimocode/bin:$PATH
 export PATH="$HOME/.cargo/bin:$PATH"
-# Use the locally built starship with the warm prompt daemon.
-export PATH="/data/cargo-target/release:$PATH"
+# Use the installed starship fork with the warm prompt daemon.
 export STARSHIP_DAEMON=1
 export STARSHIP_DAEMON_MAX_AGE_MS=2000
-eval -- "$(/data/cargo-target/release/starship init bash --print-full-init)"
+eval -- "$(starship init bash --print-full-init)"
 eval "$(zoxide init --cmd cd bash)"
 eval "$(atuin init bash --disable-up-arrow)"
 eval "$(atuin gen-completions --shell bash)"
