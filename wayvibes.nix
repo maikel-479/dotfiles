@@ -15,9 +15,10 @@ in
 
   systemd.user.services.wayvibes = {
     description = "Keyboard typing sounds";
-    # cosmic-session.target is added because COSMIC may not activate
-    # graphical-session.target; a missing unit is simply ignored elsewhere.
-    wantedBy = [ "graphical-session.target" "cosmic-session.target" ];
+    # Only graphical-session.target: cosmic-session.target BindsTo it, and
+    # being wanted by cosmic-session.target while also ordered after
+    # graphical-session.target makes systemd drop this start job as a cycle.
+    wantedBy = [ "graphical-session.target" ];
     partOf = [ "graphical-session.target" ];
     after = [ "graphical-session.target" "pipewire.service" ];
     serviceConfig = {
