@@ -4,6 +4,27 @@
 	# email = 177664873+maikel-479@users.noreply.github.com # github
 	email = did:plc:ioelmsqpxddh4s5d3w25w7me # tangled
 
+[includeIf "hasconfig:remote.*.url:*@tangled.org:*"]
+	path = ~/.config/git/tangled
+[includeIf "hasconfig:remote.*.url:*@tangled.org:*/*"]
+	path = ~/.config/git/tangled
+[includeIf "hasconfig:remote.*.url:ssh://*@tangled.org/**"]
+	path = ~/.config/git/tangled
+[includeIf "hasconfig:remote.*.url:https://tangled.org/**"]
+	path = ~/.config/git/tangled
+[includeIf "hasconfig:remote.*.url:git@github.com:*/*"]
+	path = ~/.config/git/github
+[includeIf "hasconfig:remote.*.url:ssh://git@github.com/*/*"]
+	path = ~/.config/git/github
+[includeIf "hasconfig:remote.*.url:https://github.com/**"]
+	path = ~/.config/git/github
+[includeIf "hasconfig:remote.*.url:gh:*/*"]
+	path = ~/.config/git/github
+[includeIf "hasconfig:remote.*.url:4i:*"]
+	path = ~/.config/git/github
+[includeIf "onbranch:maikel/nix-substituters-tangled"]
+	path = ~/.config/git/tangled
+
 [core]
 	editor = nvim
 	autocrlf = input

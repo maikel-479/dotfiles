@@ -44,6 +44,8 @@ in
     "nushell/env.nu".source = live "config/nushell/env.nu";
     "starship.toml".source = live "config/starship.toml";
     "git/config".source = live "config/git/config";
+    "git/github".source = live "config/git/github";
+    "git/tangled".source = live "config/git/tangled";
     "git/gitmessage.txt".source = live "config/git/gitmessage.txt";
 
     # COSMIC: pinned subset. COSMIC Settings writes these files at runtime;

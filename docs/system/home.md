@@ -32,9 +32,10 @@ reading the release notes.
 - `home.file`: only `.bashrc` (`config/global/bashrc`); the commented
   `nvim` template was removed.
 - `xdg.configFile`: nushell `config.nu`/`env.nu`, `starship.toml`, git
-  `config` + `gitmessage.txt`, the pinned COSMIC subset, and `hypr`
-  (`config/hypr`). `systemd/user/plasma-kwallet-pam.service` is masked to
-  `/dev/null`. Zed's `settings.json`/`keymap.json` are live-linked from
+  `config` + `github` + `tangled` + `gitmessage.txt`, the pinned COSMIC
+  subset, and `hypr` (`config/hypr`).
+  `systemd/user/plasma-kwallet-pam.service` is masked to `/dev/null`.
+  Zed's `settings.json`/`keymap.json` are live-linked from
   `modules/zed.nix`.
 - `xdg.configFile."hypr"`: Hyprland reloads on save, no rebuild. Seed:
   default config Hyprland generated on first run. No Home Manager Hyprland
@@ -58,3 +59,27 @@ reading the release notes.
   run "loginctl enable-linger" once to keep it alive while logged out.
 - `programs.ssh.enable = true`.
 - `programs.home-manager.enable = true` (self-management).
+
+## Git identities
+
+`config/git/config` is live-linked to `~/.config/git/config`. The default
+`user.email` is the Tangled DID (`did:plc:ioelmsqpxddh4s5d3w25w7me`);
+`includeIf` rules switch it by remote URL by including
+`~/.config/git/github`
+(`177664873+maikel-479@users.noreply.github.com`) or
+`~/.config/git/tangled` (the DID). Both include files are live links to
+`config/git/github` and `config/git/tangled`.
+
+- GitHub remotes: `git@github.com:*/*`,
+  `ssh://git@github.com/*/*`, `https://github.com/**`, and the `gh:` and
+  `4i:` insteadOf aliases.
+- Tangled remotes: `*@tangled.org:*`, `*@tangled.org:*/*`,
+  `ssh://*@tangled.org/**`, and `https://tangled.org/**`.
+- A repo with both remotes (this dotfiles repo) matches both groups; the
+  GitHub rules appear later and win, except on the
+  `maikel/nix-substituters-tangled` branch, where an `onbranch:` rule
+  points back at the Tangled identity.
+- Git's `hasconfig` glob does not let `*` cross `/`, so remote patterns
+  need `*/*` or `**`.
+- Check the effective identity with
+  `git config --show-origin --get user.email` inside a repo.
